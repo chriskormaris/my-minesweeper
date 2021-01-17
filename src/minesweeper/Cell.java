@@ -1,0 +1,129 @@
+package minesweeper;
+
+import enumerations.CellContent;
+import enumerations.CellType;
+
+public class Cell {
+	
+	private int row;
+	private int column;
+	
+	// MINE, OPEN, NUMBER
+	private CellContent cellContent;
+	
+	// Values
+	// -1: mine, 0: empty, 1-8: has neighbor mines
+	private int value;
+	
+	// UNPROBED, PROBED, FLAGGED, QUESTION_MARK
+	private CellType cellType;
+	
+	public Cell() {
+		
+	}
+	
+	public Cell(int row, int column, CellContent cellContent, int value, CellType cellType) {
+		this.row = row;
+		this.column = column;
+		this.cellContent = cellContent;
+		this.value = value;
+		this.cellType = cellType;
+	}
+	
+	public Cell(Cell otherCell) {
+		this.row = otherCell.getRow();
+		this.column = otherCell.getColumn();
+		this.cellContent = otherCell.getCellContent();
+		this.value = otherCell.getValue();
+		this.cellType = otherCell.getCellType();
+	}
+
+	public int getRow() {
+		return row;
+	}
+
+	public void setRow(int row) {
+		this.row = row;
+	}
+
+	public int getColumn() {
+		return column;
+	}
+
+	public void setColumn(int column) {
+		this.column = column;
+	}
+
+	public CellContent getCellContent() {
+		return cellContent;
+	}
+
+	public void setCellContent(CellContent cellType) {
+		this.cellContent = cellType;
+	}
+
+	public int getValue() {
+		return value;
+	}
+	
+	public void setValue(int value) {
+		this.value = value;
+	}
+	
+    public CellType getCellType() {
+		return cellType;
+	}
+
+	public void setCellType(CellType cellType) {
+		this.cellType = cellType;
+	}
+	
+	public String printCellContent() {
+		switch (value) {
+			case -1:
+				return "*";
+			case 0:
+				return " ";
+			case 1:
+				return "1";
+			case 2:
+				return "2";
+			case 3:
+				return "3";
+			case 4:
+				return "4";
+			case 5:
+				return "5";
+			case 6:
+				return "6";
+			case 7:
+				return "7";
+			case 8:
+				return "8";
+			default:
+				return "0";
+		}
+	}
+	
+	public String printCellType() {
+		switch (cellType) {
+			case UNPROBED:
+				return " ";
+			case PROBED:
+				return "P";
+			case FLAGGED:
+				return "F";
+			case QUESTION_MARK:
+				return "?";
+			default:
+				return " ";
+		}
+	}
+
+	@Override
+    public String toString() {
+		// return printCellContent();
+		return printCellType();
+    }
+    
+}

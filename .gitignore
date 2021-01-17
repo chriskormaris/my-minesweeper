@@ -17,7 +17,7 @@ dist/
 *.log
 
 # Package files
-*.jar
+# *.jar
 
 # Maven
 target/
@@ -25,6 +25,11 @@ dist/
 
 # JetBrains IDE
 .idea/
+
+# Eclipse
+.settings/
+.classpath
+.project
 
 # Unit test reports
 TEST*.xml
@@ -48,3 +53,5 @@ Thumbs.db
 *.mov
 *.wmv
 
+# added by user
+bin/

@@ -1,0 +1,247 @@
+package minesweeper_gui;
+
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerModel;
+import javax.swing.SpinnerNumberModel;
+
+import enumerations.AiType;
+import enumerations.GameMode;
+import enumerations.GuiStyle;
+import utilities.GameParameters;
+
+
+public class SettingsWindow extends JFrame {
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 6651737783332653136L;
+	
+	private JLabel guiStyleLabel;
+	private JLabel enableSoundsLabel;
+	private JLabel gameModeLabel;
+	private JLabel aiTypeLabel;
+	private JLabel maxDepthLabel;
+	private JLabel cellColorLabel;
+	private JLabel probedCellColorLabel;
+	private JLabel numOfRowsLabel;
+	private JLabel numOfColumnsLabel;
+	private JLabel numOfMinesLabel;
+
+	private JComboBox<String> gui_style_drop_down;
+	private JCheckBox enable_sounds_check_box;
+	private JComboBox<String> game_mode_drop_down;
+	private JComboBox<String> ai_type_drop_down;
+	private JComboBox<String> cell_color_drop_down;
+	private JComboBox<String> probed_cell_color_drop_down;
+	
+	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 4, 10, 1);     
+	private JSpinner num_of_rows_spinner = new JSpinner(numOfRowsSpinnerModel);
+
+	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 4, 10, 1);     
+	private JSpinner num_of_columns_spinner = new JSpinner(numOfColumnsSpinnerModel);
+	
+	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(16, 1, 20, 1);     
+	private JSpinner num_of_mines_spinner = new JSpinner(numOfMinesSpinnerModel);
+
+	private JButton apply;
+	private JButton cancel;
+	
+	private EventHandler handler;
+	
+	public static int width = 450;
+	public static int height = 470;
+	
+	
+	public SettingsWindow() {
+		super("Settings");
+		
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setLayout(null);
+		setSize(width, height);
+		setLocationRelativeTo(null);
+		setResizable(false);
+		
+		handler = new EventHandler();
+		
+		GuiStyle selectedGuiStyle = MineSweeperGUI.gameParameters.guiStyle;
+		boolean enableSounds = MineSweeperGUI.gameParameters.enableSounds;
+		GameMode selectedGameMode = MineSweeperGUI.gameParameters.gameMode;
+		AiType selectedAiMode = MineSweeperGUI.gameParameters.aiType;
+		int numOfRows = MineSweeperGUI.gameParameters.numOfRows;
+		int numOfColumns = MineSweeperGUI.gameParameters.numOfColumns;
+		int numOfMines = MineSweeperGUI.gameParameters.numOfMines;
+
+		
+		guiStyleLabel = new JLabel("GUI style");
+		enableSoundsLabel = new JLabel("Sounds");
+		gameModeLabel = new JLabel("Game mode");
+		aiTypeLabel = new JLabel("AI type");
+		maxDepthLabel = new JLabel("Minimax AI 1 depth");
+		cellColorLabel = new JLabel("Cell color");
+		probedCellColorLabel = new JLabel("Probed cell color");
+		numOfRowsLabel = new JLabel("Number of rows");
+		numOfColumnsLabel = new JLabel("Number of columns");
+		numOfMinesLabel = new JLabel("Number of mines");
+
+		
+		add(guiStyleLabel);
+		add(enableSoundsLabel);
+		add(gameModeLabel);
+		add(aiTypeLabel);
+		add(maxDepthLabel);
+		add(cellColorLabel);
+		add(probedCellColorLabel);
+		add(numOfRowsLabel);
+		add(numOfColumnsLabel);
+		add(numOfMinesLabel);
+
+		
+		gui_style_drop_down = new JComboBox<String>();
+		gui_style_drop_down.addItem("Cross-platform style");
+		gui_style_drop_down.addItem("Nimbus style");
+		
+		if (selectedGuiStyle == GuiStyle.CROSS_PLATFORM_STYLE)
+			gui_style_drop_down.setSelectedIndex(0);
+		else if (selectedGuiStyle == GuiStyle.NIMBUS_STYLE)
+			gui_style_drop_down.setSelectedIndex(1);
+		
+		
+		enable_sounds_check_box = new JCheckBox();
+		enable_sounds_check_box.setSelected(enableSounds);
+		
+		
+		game_mode_drop_down = new JComboBox<String>();
+		game_mode_drop_down.addItem("Solo");
+		game_mode_drop_down.addItem("AI");
+
+		if (selectedGameMode == GameMode.SOLO)
+			game_mode_drop_down.setSelectedIndex(0);
+		else if (selectedGameMode == GameMode.AI)
+			game_mode_drop_down.setSelectedIndex(1);
+		
+		ai_type_drop_down = new JComboBox<String>();
+		ai_type_drop_down.addItem("CNF AI");
+		ai_type_drop_down.addItem("Random AI");
+		
+		if (selectedAiMode == AiType.CNF_AI)
+			ai_type_drop_down.setSelectedIndex(0);
+		else if (selectedAiMode == AiType.RANDOM_AI)
+			ai_type_drop_down.setSelectedIndex(1);
+		
+		
+		cell_color_drop_down = new JComboBox<String>();
+		cell_color_drop_down.addItem("White");
+		cell_color_drop_down.addItem("Pink");
+		
+		probed_cell_color_drop_down = new JComboBox<String>();
+		probed_cell_color_drop_down.addItem("Dark Green");
+		probed_cell_color_drop_down.addItem("Black");
+		probed_cell_color_drop_down.addItem("Dark Gray");
+		probed_cell_color_drop_down.addItem("Gray");
+		
+		
+		numOfRowsSpinnerModel.setValue(numOfRows);
+		numOfColumnsSpinnerModel.setValue(numOfColumns);
+		numOfMinesSpinnerModel.setValue(numOfMines);
+
+		
+		add(gui_style_drop_down);
+		add(enable_sounds_check_box);
+//		add(game_mode_drop_down);
+//		add(ai_type_drop_down);
+//		add(cell_color_drop_down);
+//		add(probed_cell_color_drop_down);
+		add(num_of_rows_spinner);
+		add(num_of_columns_spinner);
+		add(num_of_mines_spinner);
+		
+
+		guiStyleLabel.setBounds(25, 25, 205, 20);
+		enableSoundsLabel.setBounds(25, 55, 205, 20);
+//		gameModeLabel.setBounds(25, 85, 205, 20);
+//		aiTypeLabel.setBounds(25, 115, 205, 20);
+//		cellColorLabel.setBounds(25, 145, 205, 20);
+//		probedCellColorLabel.setBounds(25, 175, 205, 20);
+		numOfRowsLabel.setBounds(25, 205, 235, 20);
+		numOfColumnsLabel.setBounds(25, 235, 205, 20);
+		numOfMinesLabel.setBounds(25, 265, 205, 20);
+		
+		gui_style_drop_down.setBounds(225, 25, 180, 20);
+		enable_sounds_check_box.setBounds(225, 55, 180, 20);
+//		game_mode_drop_down.setBounds(225, 85, 180, 20);
+//		ai_type_drop_down.setBounds(225, 115, 180, 20);
+//		cell_color_drop_down.setBounds(225, 145, 180, 20);
+//		probed_cell_color_drop_down.setBounds(225, 175, 180, 20);
+		num_of_rows_spinner.setBounds(225, 205, 180, 25);
+		num_of_columns_spinner.setBounds(225, 235, 180, 25);
+		num_of_mines_spinner.setBounds(225, 265, 180, 25);
+
+		apply = new JButton("Apply");
+		cancel = new JButton("Cancel");
+		add(apply);
+		add(cancel);
+		
+		int distance = 10;
+		apply.setBounds((int) (width / 2) - 110 - (int) (distance / 2), 340, 100, 30);
+		apply.addActionListener(handler);
+		cancel.setBounds((int) (width / 2) - 10 + (int) (distance / 2), 340, 100, 30);
+		cancel.addActionListener(handler);
+	}
+
+	
+	private class EventHandler implements ActionListener {
+		
+		@Override
+		public void actionPerformed(ActionEvent ev) {
+			
+			if (ev.getSource() == cancel) {
+				dispose();
+			}
+			
+			else if (ev.getSource() == apply) {
+				try {
+					
+					GuiStyle guiStyle = 
+						GuiStyle.valueOf(gui_style_drop_down.getSelectedItem().toString().toUpperCase().replace("-", "_").replace(" ", "_"));
+					boolean enableSounds = enable_sounds_check_box.isSelected();
+					GameMode gameMode = GameMode.valueOf(game_mode_drop_down.getSelectedItem().toString().toUpperCase().replace(" ", "_"));
+					AiType aiMode = AiType.valueOf(ai_type_drop_down.getSelectedItem().toString().toUpperCase().replace(" ", "_"));
+					int numOfRows = (int) num_of_rows_spinner.getValue();
+					int numOfColumns = (int) num_of_columns_spinner.getValue();
+					// numOfRows = (numOfRows >= 10) ? numOfRows : 10;
+					// numOfColumns = (numOfColumns >=10) ? numOfRows : 10;
+					int numOfMines = (int) num_of_mines_spinner.getValue();
+
+					// Change game parameters based on the settings.
+					MineSweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds, 
+							gameMode, aiMode, numOfRows, numOfColumns, numOfMines); 
+					
+					JOptionPane.showMessageDialog(MineSweeperGUI.frame,
+							"Game settings have been changed.\nThe changes will be applied in the next new game.",
+							"", JOptionPane.INFORMATION_MESSAGE);
+					dispose();
+				}
+				
+				catch(Exception e) {
+					System.err.println("ERROR : " + e.getMessage());
+				}
+				
+			}  // else if.
+			
+		}  // action performed.
+		
+	}  // inner class.
+	
+}  // class end.
+
