@@ -62,7 +62,7 @@ public class MineSweeperBoard {
     	this.gameBoard = new Cell[n1][n2];
         for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
-            	this.gameBoard[i][j] = new Cell(i, j, CellContent.OPEN, 0, CellType.UNPROBED);
+            	this.gameBoard[i][j] = new Cell(CellContent.OPEN, 0, CellType.UNPROBED);
             }
 		}
 
@@ -77,7 +77,7 @@ public class MineSweeperBoard {
 	    		int mineIndex = indices.get(i);
 	        	int row = mineIndex / numOfColumns;
 	        	int column = mineIndex % numOfColumns;
-	        	this.gameBoard[row][column] = new Cell(row, column, CellContent.MINE, -1, CellType.UNPROBED);
+	        	this.gameBoard[row][column] = new Cell(CellContent.MINE, -1, CellType.UNPROBED);
         	} catch (ArrayIndexOutOfBoundsException e) {
         		e.getMessage();
         	}

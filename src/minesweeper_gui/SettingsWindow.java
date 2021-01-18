@@ -14,7 +14,6 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 
-import enumerations.AiType;
 import enumerations.GameMode;
 import enumerations.GuiStyle;
 import utilities.GameParameters;
@@ -30,7 +29,6 @@ public class SettingsWindow extends JFrame {
 	private JLabel guiStyleLabel;
 	private JLabel enableSoundsLabel;
 	private JLabel gameModeLabel;
-	private JLabel aiTypeLabel;
 	private JLabel maxDepthLabel;
 	private JLabel cellColorLabel;
 	private JLabel probedCellColorLabel;
@@ -41,7 +39,6 @@ public class SettingsWindow extends JFrame {
 	private JComboBox<String> gui_style_drop_down;
 	private JCheckBox enable_sounds_check_box;
 	private JComboBox<String> game_mode_drop_down;
-	private JComboBox<String> ai_type_drop_down;
 	private JComboBox<String> cell_color_drop_down;
 	private JComboBox<String> probed_cell_color_drop_down;
 	
@@ -60,7 +57,7 @@ public class SettingsWindow extends JFrame {
 	private EventHandler handler;
 	
 	public static int width = 450;
-	public static int height = 470;
+	public static int height = 410;
 	
 	
 	public SettingsWindow() {
@@ -77,7 +74,6 @@ public class SettingsWindow extends JFrame {
 		GuiStyle selectedGuiStyle = MineSweeperGUI.gameParameters.guiStyle;
 		boolean enableSounds = MineSweeperGUI.gameParameters.enableSounds;
 		GameMode selectedGameMode = MineSweeperGUI.gameParameters.gameMode;
-		AiType selectedAiMode = MineSweeperGUI.gameParameters.aiType;
 		int numOfRows = MineSweeperGUI.gameParameters.numOfRows;
 		int numOfColumns = MineSweeperGUI.gameParameters.numOfColumns;
 		int numOfMines = MineSweeperGUI.gameParameters.numOfMines;
@@ -86,7 +82,6 @@ public class SettingsWindow extends JFrame {
 		guiStyleLabel = new JLabel("GUI style");
 		enableSoundsLabel = new JLabel("Sounds");
 		gameModeLabel = new JLabel("Game mode");
-		aiTypeLabel = new JLabel("AI type");
 		maxDepthLabel = new JLabel("Minimax AI 1 depth");
 		cellColorLabel = new JLabel("Cell color");
 		probedCellColorLabel = new JLabel("Probed cell color");
@@ -98,7 +93,6 @@ public class SettingsWindow extends JFrame {
 		add(guiStyleLabel);
 		add(enableSoundsLabel);
 		add(gameModeLabel);
-		add(aiTypeLabel);
 		add(maxDepthLabel);
 		add(cellColorLabel);
 		add(probedCellColorLabel);
@@ -130,15 +124,6 @@ public class SettingsWindow extends JFrame {
 		else if (selectedGameMode == GameMode.AI)
 			game_mode_drop_down.setSelectedIndex(1);
 		
-		ai_type_drop_down = new JComboBox<String>();
-		ai_type_drop_down.addItem("CNF AI");
-		ai_type_drop_down.addItem("Random AI");
-		
-		if (selectedAiMode == AiType.CNF_AI)
-			ai_type_drop_down.setSelectedIndex(0);
-		else if (selectedAiMode == AiType.RANDOM_AI)
-			ai_type_drop_down.setSelectedIndex(1);
-		
 		
 		cell_color_drop_down = new JComboBox<String>();
 		cell_color_drop_down.addItem("White");
@@ -159,7 +144,6 @@ public class SettingsWindow extends JFrame {
 		add(gui_style_drop_down);
 		add(enable_sounds_check_box);
 //		add(game_mode_drop_down);
-//		add(ai_type_drop_down);
 //		add(cell_color_drop_down);
 //		add(probed_cell_color_drop_down);
 		add(num_of_rows_spinner);
@@ -170,22 +154,20 @@ public class SettingsWindow extends JFrame {
 		guiStyleLabel.setBounds(25, 25, 205, 20);
 		enableSoundsLabel.setBounds(25, 55, 205, 20);
 //		gameModeLabel.setBounds(25, 85, 205, 20);
-//		aiTypeLabel.setBounds(25, 115, 205, 20);
-//		cellColorLabel.setBounds(25, 145, 205, 20);
-//		probedCellColorLabel.setBounds(25, 175, 205, 20);
-		numOfRowsLabel.setBounds(25, 205, 235, 20);
-		numOfColumnsLabel.setBounds(25, 235, 205, 20);
-		numOfMinesLabel.setBounds(25, 265, 205, 20);
+//		cellColorLabel.setBounds(25, 115, 205, 20);
+//		probedCellColorLabel.setBounds(25, 145, 205, 20);
+		numOfRowsLabel.setBounds(25, 175, 235, 20);
+		numOfColumnsLabel.setBounds(25, 205, 205, 20);
+		numOfMinesLabel.setBounds(25, 235, 205, 20);
 		
 		gui_style_drop_down.setBounds(225, 25, 180, 20);
 		enable_sounds_check_box.setBounds(225, 55, 180, 20);
 //		game_mode_drop_down.setBounds(225, 85, 180, 20);
-//		ai_type_drop_down.setBounds(225, 115, 180, 20);
-//		cell_color_drop_down.setBounds(225, 145, 180, 20);
-//		probed_cell_color_drop_down.setBounds(225, 175, 180, 20);
-		num_of_rows_spinner.setBounds(225, 205, 180, 25);
-		num_of_columns_spinner.setBounds(225, 235, 180, 25);
-		num_of_mines_spinner.setBounds(225, 265, 180, 25);
+//		cell_color_drop_down.setBounds(225, 115, 180, 20);
+//		probed_cell_color_drop_down.setBounds(225, 145, 180, 20);
+		num_of_rows_spinner.setBounds(225, 175, 180, 25);
+		num_of_columns_spinner.setBounds(225, 205, 180, 25);
+		num_of_mines_spinner.setBounds(225, 235, 180, 25);
 
 		apply = new JButton("Apply");
 		cancel = new JButton("Cancel");
@@ -193,9 +175,9 @@ public class SettingsWindow extends JFrame {
 		add(cancel);
 		
 		int distance = 10;
-		apply.setBounds((int) (width / 2) - 110 - (int) (distance / 2), 340, 100, 30);
+		apply.setBounds((int) (width / 2) - 110 - (int) (distance / 2), 280, 100, 30);
 		apply.addActionListener(handler);
-		cancel.setBounds((int) (width / 2) - 10 + (int) (distance / 2), 340, 100, 30);
+		cancel.setBounds((int) (width / 2) - 10 + (int) (distance / 2), 280, 100, 30);
 		cancel.addActionListener(handler);
 	}
 
@@ -216,7 +198,6 @@ public class SettingsWindow extends JFrame {
 						GuiStyle.valueOf(gui_style_drop_down.getSelectedItem().toString().toUpperCase().replace("-", "_").replace(" ", "_"));
 					boolean enableSounds = enable_sounds_check_box.isSelected();
 					GameMode gameMode = GameMode.valueOf(game_mode_drop_down.getSelectedItem().toString().toUpperCase().replace(" ", "_"));
-					AiType aiMode = AiType.valueOf(ai_type_drop_down.getSelectedItem().toString().toUpperCase().replace(" ", "_"));
 					int numOfRows = (int) num_of_rows_spinner.getValue();
 					int numOfColumns = (int) num_of_columns_spinner.getValue();
 					// numOfRows = (numOfRows >= 10) ? numOfRows : 10;
@@ -225,7 +206,7 @@ public class SettingsWindow extends JFrame {
 
 					// Change game parameters based on the settings.
 					MineSweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds, 
-							gameMode, aiMode, numOfRows, numOfColumns, numOfMines); 
+							gameMode, numOfRows, numOfColumns, numOfMines); 
 					
 					JOptionPane.showMessageDialog(MineSweeperGUI.frame,
 							"Game settings have been changed.\nThe changes will be applied in the next new game.",

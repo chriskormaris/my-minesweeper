@@ -37,7 +37,6 @@ import javax.swing.UIManager.LookAndFeelInfo;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
-import enumerations.AiType;
 import enumerations.CellContent;
 import enumerations.CellType;
 import enumerations.GameMode;
@@ -525,11 +524,7 @@ public class MineSweeperGUI {
 		System.out.println(mineSweeperBoard);
 		
 		if (gameParameters.gameMode == GameMode.AI) {
-			if (gameParameters.aiType == AiType.CNF_AI) {
-				aiMove();
-			} else if (gameParameters.aiType == AiType.RANDOM_AI) {
-				randomAiMove();
-			}
+			aiMove();
 		}
 		
 	}
@@ -592,11 +587,6 @@ public class MineSweeperGUI {
 			disableMineSweeperBoardSquares();
 		}
 		
-	}
-	
-	
-	public static void randomAiMove() {
-		// TODO
 	}
 	
 	
