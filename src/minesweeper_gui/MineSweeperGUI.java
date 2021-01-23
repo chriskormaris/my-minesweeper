@@ -16,7 +16,9 @@ import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.Set;
 import java.util.Stack;
+import java.util.Vector;
 
 import javax.imageio.ImageIO;
 import javax.swing.BoxLayout;
@@ -37,10 +39,12 @@ import javax.swing.UIManager.LookAndFeelInfo;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
+import ai.CNFSubClause;
 import enumerations.CellContent;
 import enumerations.CellType;
 import enumerations.GameMode;
 import enumerations.GuiStyle;
+import minesweeper.Cell;
 import minesweeper.MineSweeperBoard;
 import minesweeper.Move;
 import utilities.Constants;
@@ -524,7 +528,22 @@ public class MineSweeperGUI {
 		System.out.println(mineSweeperBoard);
 		
 		if (gameParameters.gameMode == GameMode.AI) {
-			aiMove();
+			while (!mineSweeperBoard.isTerminalState()) {
+				aiMove();
+				
+				try {
+					Thread.sleep(1000);
+					frame.paint(frame.getGraphics());
+					gui.paint(gui.getGraphics());
+					mineSweeperBoardPanel.paint(mineSweeperBoardPanel.getGraphics());
+					
+					frame.repaint();
+					gui.repaint();
+					mineSweeperBoardPanel.repaint();
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+			}
 		}
 		
 	}
@@ -590,9 +609,23 @@ public class MineSweeperGUI {
 	}
 	
 	
-	// Gets called after the human player makes a move. It makes a Minimax AI move.
+	// TODO
+	// Gets called after the human player makes a move.
+	// It makes a random or logical AI move, depending on the knowledge base.
 	public static void aiMove() {
-		// TODO
+        Vector<CNFSubClause> subClauses = new Vector<CNFSubClause>();
+        
+        if (subClauses.isEmpty()) {
+        	Set<Cell> unprobedCells = mineSweeperBoard.getAllUnprobedCells();
+        	Cell cellToProbe = null;
+        	for(Cell cell: unprobedCells) {
+        		cellToProbe = cell;
+        	    break;
+        	}
+        	
+        	probeCell(cellToProbe.getRow(), cellToProbe.getColumn());
+        }
+
 	}
 	
 

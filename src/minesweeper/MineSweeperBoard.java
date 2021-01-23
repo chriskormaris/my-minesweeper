@@ -2,7 +2,9 @@ package minesweeper;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import enumerations.CellContent;
 import enumerations.CellType;
@@ -62,7 +64,7 @@ public class MineSweeperBoard {
     	this.gameBoard = new Cell[n1][n2];
         for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
-            	this.gameBoard[i][j] = new Cell(CellContent.OPEN, 0, CellType.UNPROBED);
+            	this.gameBoard[i][j] = new Cell(i,j, CellContent.OPEN, 0, CellType.UNPROBED);
             }
 		}
 
@@ -77,7 +79,7 @@ public class MineSweeperBoard {
 	    		int mineIndex = indices.get(i);
 	        	int row = mineIndex / numOfColumns;
 	        	int column = mineIndex % numOfColumns;
-	        	this.gameBoard[row][column] = new Cell(CellContent.MINE, -1, CellType.UNPROBED);
+	        	this.gameBoard[row][column] = new Cell(row, column, CellContent.MINE, -1, CellType.UNPROBED);
         	} catch (ArrayIndexOutOfBoundsException e) {
         		e.getMessage();
         	}
@@ -363,33 +365,22 @@ public class MineSweeperBoard {
 	public boolean isTerminalState() {
 		return landedOnMine || win;
 	}
-
 	
-    public void emptyTheGameBoard() {
-        for (int i=0; i<numOfRows; i++) {
-            for (int j=0; j<numOfColumns; j++) {
-                gameBoard[i][j] = new Cell();
+	
+	public Set<Cell> getAllUnprobedCells() {
+		Set<Cell> unprobedCells = new HashSet<Cell>();
+		int n1 = this.numOfRows;
+    	int n2 = this.numOfColumns;
+		for (int i=0; i<n1; i++) {
+            for (int j=0; j<n2; j++) {
+            	if (this.gameBoard[i][j].getCellType() == CellType.UNPROBED) {
+            		unprobedCells.add(this.gameBoard[i][j]);
+            	}
             }
-        }
-    }
-    
-    
-    // This function is used for the Draw implementation.
-    // If the number of empty tiles before the halfmove, 
-    // is the same as the number of empty tiles after the halfmove, 
-    // the halfmoveClock increments by 1.
-    public int countNumberOfEmptyTiles() {
-    	int numEmptyTiles = 0;
-        for (int i=0; i<numOfRows; i++) {
-            for (int j=0; j<numOfColumns; j++) {
-                if (gameBoard[i][j].getCellContent() == CellContent.OPEN) {
-                	numEmptyTiles++;
-                }
-            }
-        }
-        return numEmptyTiles;
-    }
-    
+		}
+		return unprobedCells;
+	}
+
     
 	public Move getLastMove() {
 		return lastMove;

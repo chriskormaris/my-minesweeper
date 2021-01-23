@@ -5,6 +5,11 @@ import enumerations.CellType;
 
 public class Cell {
 	
+	
+	private int row;
+	
+	private int column;
+	
 	// MINE, OPEN, NUMBER
 	private CellContent cellContent;
 	
@@ -19,18 +24,38 @@ public class Cell {
 		
 	}
 	
-	public Cell(CellContent cellContent, int value, CellType cellType) {
+	public Cell(int row, int column, CellContent cellContent, int value, CellType cellType) {
+		this.row = row;
+		this.column = column;
 		this.cellContent = cellContent;
 		this.value = value;
 		this.cellType = cellType;
 	}
 	
 	public Cell(Cell otherCell) {
+		this.row = otherCell.getRow();
+		this.column = otherCell.getColumn();
 		this.cellContent = otherCell.getCellContent();
 		this.value = otherCell.getValue();
 		this.cellType = otherCell.getCellType();
 	}
 	
+	public int getRow() {
+		return row;
+	}
+
+	public void setRow(int row) {
+		this.row = row;
+	}
+
+	public int getColumn() {
+		return column;
+	}
+
+	public void setColumn(int column) {
+		this.column = column;
+	}
+
 	public CellContent getCellContent() {
 		return cellContent;
 	}
@@ -102,5 +127,39 @@ public class Cell {
 		// return printCellContent();
 		return printCellType();
     }
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((cellContent == null) ? 0 : cellContent.hashCode());
+		result = prime * result + ((cellType == null) ? 0 : cellType.hashCode());
+		result = prime * result + column;
+		result = prime * result + row;
+		result = prime * result + value;
+		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Cell other = (Cell) obj;
+		if (cellContent != other.cellContent)
+			return false;
+		if (cellType != other.cellType)
+			return false;
+		if (column != other.column)
+			return false;
+		if (row != other.row)
+			return false;
+		if (value != other.value)
+			return false;
+		return true;
+	}
     
 }

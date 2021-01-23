@@ -143,7 +143,7 @@ public class SettingsWindow extends JFrame {
 		
 		add(gui_style_drop_down);
 		add(enable_sounds_check_box);
-//		add(game_mode_drop_down);
+		add(game_mode_drop_down);
 //		add(cell_color_drop_down);
 //		add(probed_cell_color_drop_down);
 		add(num_of_rows_spinner);
@@ -153,7 +153,7 @@ public class SettingsWindow extends JFrame {
 
 		guiStyleLabel.setBounds(25, 25, 205, 20);
 		enableSoundsLabel.setBounds(25, 55, 205, 20);
-//		gameModeLabel.setBounds(25, 85, 205, 20);
+		gameModeLabel.setBounds(25, 85, 205, 20);
 //		cellColorLabel.setBounds(25, 115, 205, 20);
 //		probedCellColorLabel.setBounds(25, 145, 205, 20);
 		numOfRowsLabel.setBounds(25, 175, 235, 20);
@@ -162,7 +162,7 @@ public class SettingsWindow extends JFrame {
 		
 		gui_style_drop_down.setBounds(225, 25, 180, 20);
 		enable_sounds_check_box.setBounds(225, 55, 180, 20);
-//		game_mode_drop_down.setBounds(225, 85, 180, 20);
+		game_mode_drop_down.setBounds(225, 85, 180, 20);
 //		cell_color_drop_down.setBounds(225, 115, 180, 20);
 //		probed_cell_color_drop_down.setBounds(225, 145, 180, 20);
 		num_of_rows_spinner.setBounds(225, 175, 180, 25);
