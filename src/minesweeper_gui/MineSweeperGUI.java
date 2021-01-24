@@ -16,6 +16,7 @@ import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.Random;
 import java.util.Set;
 import java.util.Stack;
 import java.util.Vector;
@@ -617,11 +618,21 @@ public class MineSweeperGUI {
         
         if (subClauses.isEmpty()) {
         	Set<Cell> unprobedCells = mineSweeperBoard.getAllUnprobedCells();
+        	
+        	Random r = new Random();
+        	int randomNumber = r.nextInt(unprobedCells.size());
+        	
         	Cell cellToProbe = null;
+        	int i = 0;
         	for(Cell cell: unprobedCells) {
         		cellToProbe = cell;
-        	    break;
+        		if (i == randomNumber) {
+        			break;
+        		}
+        	    i++;
         	}
+        	
+        	// System.out.println("cell to probe row: " + cellToProbe.getRow() + ", column: " + cellToProbe.getColumn());
         	
         	probeCell(cellToProbe.getRow(), cellToProbe.getColumn());
         }
@@ -670,7 +681,8 @@ public class MineSweeperGUI {
 		if (mineSweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.OPEN) {			
 			mineSweeperBoard.probeOpenNeighborCells(row, column);
 			drawProbedCells();
-		} else if (mineSweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.MINE) {			
+		} else if (mineSweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.MINE) {
+			mineSweeperBoard.setLandedOnMine(true);
 			probeAllCells();
 			gameOver();
 		} else if (mineSweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.NUMBER) {

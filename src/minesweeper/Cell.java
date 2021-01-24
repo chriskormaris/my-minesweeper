@@ -85,7 +85,7 @@ public class Cell {
 			case -1:
 				return "*";
 			case 0:
-				return " ";
+				return "0";
 			case 1:
 				return "1";
 			case 2:
@@ -112,7 +112,8 @@ public class Cell {
 			case UNPROBED:
 				return " ";
 			case PROBED:
-				return "P";
+				// return "P";
+				return printCellContent();
 			case FLAGGED:
 				return "F";
 			case QUESTION_MARK:
@@ -124,7 +125,6 @@ public class Cell {
 
 	@Override
     public String toString() {
-		// return printCellContent();
 		return printCellType();
     }
 
