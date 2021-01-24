@@ -212,10 +212,9 @@ public class MineSweeperBoard {
 		
 		this.gameBoard[move.getRow()][move.getColumn()].setCellType(move.getCellType());
 		
-		if (move.getCellType() == CellType.FLAGGED) {
-			this.numOfRemainingFlags--;
-		} else if (move.getCellType() == CellType.QUESTION_MARK) {
-			this.numOfRemainingFlags++;
+		if (move.getCellType() == CellType.FLAGGED
+				|| move.getCellType() == CellType.QUESTION_MARK) {
+			this.numOfRemainingFlags = this.numOfMines - countNumberOfFlaggedCells();
 		}
 
 		this.turn++;
@@ -379,6 +378,21 @@ public class MineSweeperBoard {
             }
 		}
 		return unprobedCells;
+	}
+	
+	public int countNumberOfFlaggedCells() {
+		int numOfFlags = 0;
+		
+		int n1 = this.numOfRows;
+    	int n2 = this.numOfColumns;
+		for (int i=0; i<n1; i++) {
+            for (int j=0; j<n2; j++) {
+            	if (this.gameBoard[i][j].getCellType() == CellType.FLAGGED) {
+            		numOfFlags++;
+            	}
+            }
+		}
+		return numOfFlags;
 	}
 
     

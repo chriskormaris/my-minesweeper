@@ -19,7 +19,6 @@ import java.io.IOException;
 import java.util.Random;
 import java.util.Set;
 import java.util.Stack;
-import java.util.Vector;
 
 import javax.imageio.ImageIO;
 import javax.swing.BoxLayout;
@@ -40,7 +39,9 @@ import javax.swing.UIManager.LookAndFeelInfo;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
+import ai.CNFClause;
 import ai.CNFSubClause;
+import ai.Literal;
 import enumerations.CellContent;
 import enumerations.CellType;
 import enumerations.GameMode;
@@ -477,7 +478,13 @@ public class MineSweeperGUI {
 			        @Override
 			        public void mouseClicked(MouseEvent e) {
 			             if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() == 1) {
-							placeFlag(row, column);
+			     			if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.UNPROBED) {
+			     				placeFlag(row, column);
+			     			} else if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.FLAGGED) {
+			     				placeQuestionMark(row, column);
+			     			} else if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.QUESTION_MARK) {
+			     				clearCell(row, column);
+			     			}
 			            }
 			        }
 			    });
@@ -529,18 +536,19 @@ public class MineSweeperGUI {
 		System.out.println(mineSweeperBoard);
 		
 		if (gameParameters.gameMode == GameMode.AI) {
-			while (!mineSweeperBoard.isTerminalState()) {
-				aiMove();
+			// This is our knowledge base.
+	        CNFClause KB = new CNFClause();
+	        
+			while (!mineSweeperBoard.isTerminalState()
+					&& mineSweeperBoard.getAllUnprobedCells().size() != 0) {  // TODO: Remove this!
+				aiMove(KB);
 				
 				try {
 					Thread.sleep(1000);
+					// TODO: The paint doesn't work at the moment.
 					frame.paint(frame.getGraphics());
 					gui.paint(gui.getGraphics());
 					mineSweeperBoardPanel.paint(mineSweeperBoardPanel.getGraphics());
-					
-					frame.repaint();
-					gui.repaint();
-					mineSweeperBoardPanel.repaint();
 				} catch (InterruptedException e) {
 					e.printStackTrace();
 				}
@@ -613,32 +621,234 @@ public class MineSweeperGUI {
 	// TODO
 	// Gets called after the human player makes a move.
 	// It makes a random or logical AI move, depending on the knowledge base.
-	public static void aiMove() {
-        Vector<CNFSubClause> subClauses = new Vector<CNFSubClause>();
+	public static void aiMove(CNFClause KB) {
+        Literal literalForCellToProbeOrFlag = getLiteralForCellToProbeOrFlag(KB);
         
-        if (subClauses.isEmpty()) {
+        int row = -1, column = -1;
+        if (literalForCellToProbeOrFlag != null) {
+        	row = Character.getNumericValue(literalForCellToProbeOrFlag.getName().charAt(1));
+        	column = Character.getNumericValue(literalForCellToProbeOrFlag.getName().charAt(2));        	
+        }
+        
+        if (literalForCellToProbeOrFlag == null) {
         	Set<Cell> unprobedCells = mineSweeperBoard.getAllUnprobedCells();
         	
         	Random r = new Random();
         	int randomNumber = r.nextInt(unprobedCells.size());
         	
         	Cell cellToProbe = null;
-        	int i = 0;
+        	int k = 0;
         	for(Cell cell: unprobedCells) {
         		cellToProbe = cell;
-        		if (i == randomNumber) {
+        		if (k == randomNumber) {
         			break;
         		}
-        	    i++;
+        	    k++;
         	}
         	
-        	// System.out.println("cell to probe row: " + cellToProbe.getRow() + ", column: " + cellToProbe.getColumn());
-        	
+        	System.out.println("cell to probe row: " + cellToProbe.getRow() + ", column: " + cellToProbe.getColumn());
         	probeCell(cellToProbe.getRow(), cellToProbe.getColumn());
-        }
+    	} else if (literalForCellToProbeOrFlag.getNeg() == true) {
+    		System.out.println("cell to probe row: " + row + ", column: " + column);
+        	probeCell(row, column);
+    	} else if (literalForCellToProbeOrFlag.getNeg() == false) {
+    		System.out.println("cell to flag row: " + row + ", column: " + column);
+        	placeFlag(row, column);
+    	}
+        
 
+        constructCNFSubClauses(KB);
+        
+        placeQuestionMarks(KB);
+        
+//        System.out.println("KB.getSubclauses().size(): " + KB.getSubclauses().size());
+//    	for (int i = 0; i < KB.getSubclauses().size(); i++) {
+//    		KB.getSubclauses().get(i).print();
+//        }
+        		
 	}
 	
+
+	// Check for mine cells or safe cells.
+	private static Literal getLiteralForCellToProbeOrFlag(CNFClause KB) {
+		for (int i=0; i<gameParameters.numOfRows; i++) {
+			for (int j=0; j<gameParameters.numOfColumns; j++) {
+				
+				if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED) {
+					
+					// A mine certainly exists on (i, j).
+					Literal Xij = new Literal("X" + i + j, false);
+					
+					// A mine certainly does not exist on (i, j).
+					Literal notXij = new Literal("X" + i + j, true);
+					
+					
+					for (CNFSubClause cnfSubClause: KB.getSubclauses()) {
+						if (cnfSubClause.getLiterals().size() == 1) {
+							for (Literal literal: cnfSubClause.getLiterals()) {
+								if (literal.getName().equals("X" + i + j) && literal.getNeg() == false) {
+									return Xij;
+								} else if (literal.getName().equals("X" + i + j) && literal.getNeg() == true) {
+									return notXij;
+								}
+							}
+						}
+					}
+				
+				}
+				
+			}
+		}		
+		
+		return null;
+	}
+	
+
+	// Check for candidate mine cells and place question marks.
+	private static void placeQuestionMarks(CNFClause KB) {
+		for (CNFSubClause cnfSubClause: KB.getSubclauses()) {
+			if (cnfSubClause.getLiterals().size() == 1) {
+				for (Literal literal: cnfSubClause.getLiterals()) {
+					if (literal.getName().charAt(0) == ('Q') && literal.getNeg() == false) {
+						int row = Character.getNumericValue(literal.getName().charAt(1));
+			        	int column = Character.getNumericValue(literal.getName().charAt(2));  
+						placeQuestionMark(row, column);
+					}
+				}
+			}
+		}
+	}
+	
+
+	// TODO
+	// Find the CNF clauses I must make to make the AI work.
+	// It checks only the new cells.
+	// "Xij" is a literal that means that a mine certainly exists in row "i" and column "j".
+	// "Qij" is a literal that means that a mine may exist in row "i" and column "j".
+	private static void constructCNFSubClauses(CNFClause KB) {		
+
+		for (int i=0; i<gameParameters.numOfRows; i++) {
+			for (int j=0; j<gameParameters.numOfColumns; j++) {
+				
+				if (mineSweeperBoard.getGameBoard()[i][j].getCellType() 
+						!= previousMineSweeperBoards.lastElement().getGameBoard()[i][j].getCellType()) {
+					
+					if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED
+		    			&& mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
+//		    			&& mineSweeperBoard.getGameBoard()[i][j].getValue() == 1) {  // TODO: Uncomment this!
+						
+						System.out.println("Setting literals for i: " + i + ", j: " + j);
+						
+						/* |-|-|-|
+		            	 * |*|x|-|
+		            	 * |-|-|-|
+		            	 */
+		            	if (j > 0 && mineSweeperBoard.getGameBoard()[i][j-1].getCellType() == CellType.UNPROBED) {
+		            		System.out.println("CASE1 Q" + i + (j-1));
+							CNFSubClause subClause = new CNFSubClause();
+		            		subClause.getLiterals().add(new Literal("Q" + i + (j-1), false));
+		            		
+		            		KB.getSubclauses().add(subClause);
+		            	}
+		            	
+		            	/* |-|-|-|
+		            	 * |-|x|*|
+		            	 * |-|-|-|
+		            	 */
+		            	if (j < gameParameters.numOfColumns-1 
+		            			&& mineSweeperBoard.getGameBoard()[i][j+1].getCellType() == CellType.UNPROBED) {
+		            		System.out.println("CASE2 Q" + i + (j+1));
+							CNFSubClause subClause = new CNFSubClause();
+		            		subClause.getLiterals().add(new Literal("Q" + i + (j+1), false));
+		            		
+		            		KB.getSubclauses().add(subClause);
+		            	}
+		            	
+		            	/* |-|-|-|
+		            	 * |-|x|-|
+		            	 * |-|*|-|
+		            	 */
+		            	if (i > 0 && mineSweeperBoard.getGameBoard()[i-1][j].getCellType() == CellType.UNPROBED) {
+		            		System.out.println("CASE3 Q" + (i-1) + j);
+							CNFSubClause subClause = new CNFSubClause();
+		            		subClause.getLiterals().add(new Literal("Q" + (i-1) + j, false));
+		            		
+		            		KB.getSubclauses().add(subClause);
+		            	}
+		            	
+		            	/* |-|*|-|
+		            	 * |-|x|-|
+		            	 * |-|-|-|
+		            	 */
+		            	if (i < gameParameters.numOfRows-1 
+		            			&& mineSweeperBoard.getGameBoard()[i+1][j].getCellType() == CellType.UNPROBED) {
+		            		System.out.println("CASE4 Q" + (i+1) + j);
+							CNFSubClause subClause = new CNFSubClause();
+		            		subClause.getLiterals().add(new Literal("Q" + (i+1) + j, false));
+		            		
+		            		KB.getSubclauses().add(subClause);
+		            	}
+		            	
+		            	/* |-|-|-|
+		            	 * |-|x|-|
+		            	 * |*|-|-|
+		            	 */
+		            	if (i > 0 && j > 0 
+		            			&& mineSweeperBoard.getGameBoard()[i-1][j-1].getCellType() == CellType.UNPROBED) {
+		            		System.out.println("CASE5 Q" + (i-1) + (j-1));
+							CNFSubClause subClause = new CNFSubClause();
+		            		subClause.getLiterals().add(new Literal("Q" + (i-1) + (j-1), false));
+		            		
+		            		KB.getSubclauses().add(subClause);
+		            	}
+		            	
+		            	/* |*|-|-|
+		            	 * |-|x|-|
+		            	 * |-|-|-|
+		            	 */
+		            	if (i < gameParameters.numOfRows-1 && j > 0 
+		            			&& mineSweeperBoard.getGameBoard()[i+1][j-1].getCellType() == CellType.UNPROBED) {
+		            		System.out.println("CASE6 Q" + (i+1) + (j-1));
+							CNFSubClause subClause = new CNFSubClause();
+		            		subClause.getLiterals().add(new Literal("Q" + (i+1) + (j-1), false));
+		            		
+		            		KB.getSubclauses().add(subClause);
+		            	}
+		            	
+		            	/* |-|-|-|
+		            	 * |-|x|-|
+		            	 * |-|-|*|
+		            	 */
+		            	if (i > 0 && j < gameParameters.numOfColumns-1 
+		            			&& mineSweeperBoard.getGameBoard()[i-1][j+1].getCellType() == CellType.UNPROBED) {
+		            		System.out.println("CASE7 Q" + (i-1) + (j+1));
+							CNFSubClause subClause = new CNFSubClause();
+		            		subClause.getLiterals().add(new Literal("Q" + (i-1) + (j+1), false));
+		            		
+		            		KB.getSubclauses().add(subClause);
+		            	}
+		            	
+		            	/* |-|-|*|
+		            	 * |-|x|-|
+		            	 * |-|-|-|
+		            	 */
+		            	if (i < gameParameters.numOfRows-1 && j < gameParameters.numOfColumns-1 
+		            			&& mineSweeperBoard.getGameBoard()[i+1][j+1].getCellType() == CellType.UNPROBED) {
+		            		System.out.println("CASE8 Q" + (i+1) + (j+1));
+							CNFSubClause subClause = new CNFSubClause();
+		            		subClause.getLiterals().add(new Literal("Q" + (i+1) + (j+1), false));
+		            		
+		            		KB.getSubclauses().add(subClause);
+		            	}
+		            	
+					}
+				}
+			}
+			
+		}
+		
+	}
+
 
 	@SuppressWarnings("unused")
 	private static void changeTileColor(JButton button, Color color) {
@@ -715,40 +925,23 @@ public class MineSweeperGUI {
 		undoItem.setEnabled(true);
 		
 		JButton button = mineSweeperBoardSquares[gameParameters.numOfRows - 1 - row][column];
-				
+		
+		button.setBackground(Constants.UNPROBED_CELL_COLOR);
+		
 		try {
 			
-			if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.UNPROBED) {
-				BufferedImage img = ImageIO.read(ResourceLoader.load(Constants.FLAG_IMG_PATH));
-				ImageIcon icon = getScaledImage(img);
-				button.setIcon(icon);
+			BufferedImage img = ImageIO.read(ResourceLoader.load(Constants.FLAG_IMG_PATH));
+			ImageIcon icon = getScaledImage(img);
+			button.setIcon(icon);
 
-				Move move = new Move(row, column, CellType.FLAGGED);
-				mineSweeperBoard.makeMove(move);
+			Move move = new Move(row, column, CellType.FLAGGED);
+			mineSweeperBoard.makeMove(move);
 
-				setNumOfRemainingFlagsMessage();
-				
-				mineSweeperBoard.checkForWin();
-				if (mineSweeperBoard.isWin()) {
-					win();
-				}
-			} else if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.FLAGGED) {
-				BufferedImage img = ImageIO.read(ResourceLoader.load(Constants.QUESTION_MARK_IMG_PATH));
-				ImageIcon icon = getScaledImage(img);
-				button.setIcon(icon);
-				
-				Move move = new Move(row, column, CellType.QUESTION_MARK);
-				mineSweeperBoard.makeMove(move);
-
-				setNumOfRemainingFlagsMessage();
-			} else if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.QUESTION_MARK) {
-				BufferedImage img = new BufferedImage(
-						Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB);
-				ImageIcon icon = getScaledImage(img);
-				button.setIcon(icon);
-				
-				Move move = new Move(row, column, CellType.UNPROBED);
-				mineSweeperBoard.makeMove(move);
+			setNumOfRemainingFlagsMessage();
+			
+			mineSweeperBoard.checkForWin();
+			if (mineSweeperBoard.isWin()) {
+				win();
 			}
 			
 			System.out.println();
@@ -758,6 +951,78 @@ public class MineSweeperGUI {
 			e1.printStackTrace();
 		}
 		
+	}
+	
+	
+	public static void placeQuestionMark(int row, int column) {
+		if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED)
+			return;
+
+		// For debugging
+		// System.out.println("row: " + row + ", column: " + column);
+		
+		if (gameParameters.enableSounds && gameParameters.gameMode != GameMode.AI)
+			Utilities.playSound("click.wav");
+		
+		previousMineSweeperBoards.push(new MineSweeperBoard(mineSweeperBoard));
+		undoItem.setEnabled(true);
+		
+		JButton button = mineSweeperBoardSquares[gameParameters.numOfRows - 1 - row][column];
+		
+		button.setBackground(Constants.UNPROBED_CELL_COLOR);
+		
+		try {
+			
+			BufferedImage img = ImageIO.read(ResourceLoader.load(Constants.QUESTION_MARK_IMG_PATH));
+			ImageIcon icon = getScaledImage(img);
+			button.setIcon(icon);
+			
+			Move move = new Move(row, column, CellType.QUESTION_MARK);
+			mineSweeperBoard.makeMove(move);
+
+			setNumOfRemainingFlagsMessage();
+				
+			
+			System.out.println();
+			System.out.println(mineSweeperBoard);
+			
+		} catch (IOException e1) {
+			e1.printStackTrace();
+		}
+		
+	}
+	
+	
+	public static void clearCell(int row, int column) {
+		if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED)
+			return;
+		
+		// For debugging
+		// System.out.println("row: " + row + ", column: " + column);
+		
+		if (gameParameters.enableSounds)
+			Utilities.playSound("click.wav");
+		
+		previousMineSweeperBoards.push(new MineSweeperBoard(mineSweeperBoard));
+		undoItem.setEnabled(true);
+		
+		JButton button = mineSweeperBoardSquares[gameParameters.numOfRows - 1 - row][column];
+		
+		button.setBackground(Constants.UNPROBED_CELL_COLOR);
+		
+					
+		BufferedImage img = new BufferedImage(
+				Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB);
+		ImageIcon icon = getScaledImage(img);
+		button.setIcon(icon);
+		
+		Move move = new Move(row, column, CellType.UNPROBED);
+		mineSweeperBoard.makeMove(move);
+		
+		
+		System.out.println();
+		System.out.println(mineSweeperBoard);
+			
 	}
 	
 	
@@ -890,7 +1155,7 @@ public class MineSweeperGUI {
 				
 				 if (mineSweeperBoard.getGameBoard()[i][j].getCellType() != CellType.PROBED
 						 || mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
-					 
+					
 					mineSweeperBoard.getGameBoard()[i][j].setCellType(CellType.PROBED);
 					button.setBackground(Constants.PROBED_CELL_COLOR);
 					
