@@ -650,6 +650,9 @@ public class MineSweeperGUI {
         	probeCell(cellToProbe.getRow(), cellToProbe.getColumn());
     	} else if (literalForCellToProbeOrFlag.getNeg() == true) {
     		System.out.println("cell to probe row: " + row + ", column: " + column);
+    		if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.QUESTION_MARK) {
+    			clearCell(row, column);
+    		}
         	probeCell(row, column);
     	} else if (literalForCellToProbeOrFlag.getNeg() == false) {
     		System.out.println("cell to flag row: " + row + ", column: " + column);
@@ -735,7 +738,6 @@ public class MineSweeperGUI {
 					
 					if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED
 		    			&& mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
-//		    			&& mineSweeperBoard.getGameBoard()[i][j].getValue() == 1) {  // TODO: Uncomment this!
 						
 						System.out.println("Setting literals for i: " + i + ", j: " + j);
 						
@@ -841,6 +843,12 @@ public class MineSweeperGUI {
 		            		KB.getSubclauses().add(subClause);
 		            	}
 		            	
+		            	
+		            	// TODO: Add cases that determine that a mines exists or not.
+//		    			if (mineSweeperBoard.getGameBoard()[i][j].getValue() == 1) {  // TODO: Uncomment this!
+//		            		
+//						}
+		            	
 					}
 				}
 			}
@@ -910,7 +918,8 @@ public class MineSweeperGUI {
 		
 	}
 
-	
+
+	// Places a flag on the cell.
 	public static void placeFlag(int row, int column) {
 		if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED)
 			return;
@@ -954,6 +963,7 @@ public class MineSweeperGUI {
 	}
 	
 	
+	// Places a question mark on the cell.
 	public static void placeQuestionMark(int row, int column) {
 		if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED)
 			return;
@@ -993,6 +1003,7 @@ public class MineSweeperGUI {
 	}
 	
 	
+	// Makes the cell unprobed.
 	public static void clearCell(int row, int column) {
 		if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED)
 			return;
