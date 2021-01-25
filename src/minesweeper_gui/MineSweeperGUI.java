@@ -685,19 +685,12 @@ public class MineSweeperGUI {
 					// A mine certainly does not exist on (i, j).
 					Literal notXij = new Literal("X" + i + j, true);
 					
-					
-					for (CNFSubClause cnfSubClause: KB.getSubclauses()) {
-						if (cnfSubClause.getLiterals().size() == 1) {
-							for (Literal literal: cnfSubClause.getLiterals()) {
-								if (literal.getName().equals("X" + i + j) && literal.getNeg() == false) {
-									return Xij;
-								} else if (literal.getName().equals("X" + i + j) && literal.getNeg() == true) {
-									return notXij;
-								}
-							}
-						}
+					if (KB.containsLiteral(Xij)) {
+						return Xij;
+					} else if (KB.containsLiteral(notXij)) {
+						return notXij;
 					}
-				
+					
 				}
 				
 			}

@@ -10,20 +10,30 @@ public class CNFClause
 {
     public Vector<CNFSubClause> theClauses = new Vector<CNFSubClause>();
     
-    public Vector<CNFSubClause> getSubclauses()
-    {
+    public Vector<CNFSubClause> getSubclauses() {
         return theClauses;
     }
     
-    public boolean contains(CNFSubClause newS)
-    {
-        for(int i = 0; i < theClauses.size(); i ++)
-        {
-            if(theClauses.get(i).getLiterals().equals(newS.getLiterals()))
-            {
+    public boolean contains(CNFSubClause newS) {
+        for (int i = 0; i < theClauses.size(); i ++) {
+            if (theClauses.get(i).getLiterals().equals(newS.getLiterals())) {
                 return true;
             }
         }
         return false;
     }
+    
+    public boolean containsLiteral(Literal literal) {
+    	for (CNFSubClause cnfSubClause: theClauses) {
+			if (cnfSubClause.getLiterals().size() == 1) {
+				for (Literal otherLiteral: cnfSubClause.getLiterals()) {
+					if (literal.getName().equals(otherLiteral.getName()) && literal.getNeg() == otherLiteral.getNeg()) {
+						return true;
+					}
+				}
+			}
+		}
+    	return false;
+    }
+    
 }
