@@ -663,7 +663,9 @@ public class MineSweeperGUI {
 
         constructCNFSubClauses(KB);
         
-        placeQuestionMarks(KB);
+        
+        // placeQuestionMarks(KB);
+        
         
 //        System.out.println("KB.getSubclauses().size(): " + KB.getSubclauses().size());
 //    	for (int i = 0; i < KB.getSubclauses().size(); i++) {
@@ -702,6 +704,7 @@ public class MineSweeperGUI {
 	
 
 	// Check for candidate mine cells and place question marks.
+	@SuppressWarnings("unused")
 	private static void placeQuestionMarks(CNFClause KB) {
 		for (CNFSubClause cnfSubClause: KB.getSubclauses()) {
 			if (cnfSubClause.getLiterals().size() == 1) {
@@ -846,7 +849,7 @@ public class MineSweeperGUI {
 		    			if (currentCell.getValue() == 1) {
 		    				if (unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 0) {
 		    					Cell unprobedNeighbourCell = unprobedNeighbourCells.get(0);
-	    						String literalName = "X_" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+	    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
 	    						Literal literal = new Literal(literalName, false);
 	    						CNFSubClause subClause = new CNFSubClause();
 	    						subClause.getLiterals().add(literal);
@@ -855,32 +858,32 @@ public class MineSweeperGUI {
 		    			}
 		    			
 		    			if (currentCell.getValue() == 2) {
-		    				
+		    				// TODO
 		    			}
 		    			
 		    			if (currentCell.getValue() == 3) {
-		    				
+		    				// TODO
 		    			}
 		    			
 		    			if (currentCell.getValue() == 4) {
-		    				
+		    				// TODO
 		    			}
 		    			
 		    			if (currentCell.getValue() == 5) {
-		    				
-		    			}		    			
+		    				// TODO
+		    			}
 		    			
 		    			if (currentCell.getValue() == 6) {
-		    				
+		    				// TODO
 		    			}
 		    			
 		    			if (currentCell.getValue() == 7) {
-		    				
+		    				// TODO
 		    			}
 		    			
 		    			
 		    			if (currentCell.getValue() == 8) {
-		    				
+		    				// TODO
 		    			}
 		    			
 					}
