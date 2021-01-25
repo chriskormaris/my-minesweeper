@@ -16,6 +16,7 @@ import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.Stack;
@@ -694,7 +695,7 @@ public class MineSweeperGUI {
 				}
 				
 			}
-		}		
+		}
 		
 		return null;
 	}
@@ -836,12 +837,52 @@ public class MineSweeperGUI {
 		            		KB.getSubclauses().add(subClause);
 		            	}
 		            	
+		            	Cell currentCell = mineSweeperBoard.getGameBoard()[i][j];
 		            	
-		            	// TODO: Add cases that determine that a mines exists or not.
-//		    			if (mineSweeperBoard.getGameBoard()[i][j].getValue() == 1) {  // TODO: Uncomment this!
-//		            		
-//						}
-		            	
+		            	// Here are the cases that determine that a mines exists or not.
+	    				List<Cell> unprobedNeighbourCells = mineSweeperBoard.getNeighbourCellsForGivenCellType(currentCell, CellType.UNPROBED);
+	    				List<Cell> flaggedNeighbourCells = mineSweeperBoard.getNeighbourCellsForGivenCellType(currentCell, CellType.FLAGGED);
+	    				
+		    			if (currentCell.getValue() == 1) {
+		    				if (unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 0) {
+		    					Cell unprobedNeighbourCell = unprobedNeighbourCells.get(0);
+	    						String literalName = "X_" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+	    						Literal literal = new Literal(literalName, false);
+	    						CNFSubClause subClause = new CNFSubClause();
+	    						subClause.getLiterals().add(literal);
+	    						KB.getSubclauses().add(subClause);
+		    				}
+		    			}
+		    			
+		    			if (currentCell.getValue() == 2) {
+		    				
+		    			}
+		    			
+		    			if (currentCell.getValue() == 3) {
+		    				
+		    			}
+		    			
+		    			if (currentCell.getValue() == 4) {
+		    				
+		    			}
+		    			
+		    			if (currentCell.getValue() == 5) {
+		    				
+		    			}		    			
+		    			
+		    			if (currentCell.getValue() == 6) {
+		    				
+		    			}
+		    			
+		    			if (currentCell.getValue() == 7) {
+		    				
+		    			}
+		    			
+		    			
+		    			if (currentCell.getValue() == 8) {
+		    				
+		    			}
+		    			
 					}
 				}
 			}
