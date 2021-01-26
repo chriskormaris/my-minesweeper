@@ -18,7 +18,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import java.util.Random;
-import java.util.Set;
 import java.util.Stack;
 
 import javax.imageio.ImageIO;
@@ -632,41 +631,39 @@ public class MineSweeperGUI {
         }
         
         if (literalForCellToProbeOrFlag == null) {
-        	Set<Cell> unprobedCells = mineSweeperBoard.getAllUnprobedCells();
+        	List<Cell> unprobedCells = mineSweeperBoard.getAllUnprobedCells();
         	
         	Random r = new Random();
         	int randomNumber = r.nextInt(unprobedCells.size());
         	
-        	Cell cellToProbe = null;
-        	int k = 0;
-        	for(Cell cell: unprobedCells) {
-        		cellToProbe = cell;
-        		if (k == randomNumber) {
-        			break;
-        		}
-        	    k++;
-        	}
+        	Cell cellToProbe = unprobedCells.get(randomNumber);
+        	row = cellToProbe.getRow();
+        	column = cellToProbe.getColumn();
         	
-        	System.out.println("cell to probe row: " + cellToProbe.getRow() + ", column: " + cellToProbe.getColumn());
+        	System.out.println("Probing a random cell, row: " + row + ", column: " + column);
         	probeCell(cellToProbe.getRow(), cellToProbe.getColumn());
     	} else if (literalForCellToProbeOrFlag.getNeg() == true) {
-    		System.out.println("cell to probe row: " + row + ", column: " + column);
+    		System.out.println("Probing a safe cell, row: " + row + ", column: " + column);
     		if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.QUESTION_MARK) {
     			clearCell(row, column);
     		}
         	probeCell(row, column);
     	} else if (literalForCellToProbeOrFlag.getNeg() == false) {
-    		System.out.println("cell to flag row: " + row + ", column: " + column);
+    		System.out.println("Flagging a cell, row: " + row + ", column: " + column);
         	placeFlag(row, column);
     	}
-        
+                
 
         constructCNFSubClauses(KB);
         
-        
+        // DO NOT USE THIS
         // placeQuestionMarks(KB);
         
-        
+		mineSweeperBoardSquares[row][column].paint(mineSweeperBoardSquares[row][column].getGraphics());
+        frame.paint(frame.getGraphics());
+		gui.paint(gui.getGraphics());
+		mineSweeperBoardPanel.paint(mineSweeperBoardPanel.getGraphics());
+		
 //        System.out.println("KB.getSubclauses().size(): " + KB.getSubclauses().size());
 //    	for (int i = 0; i < KB.getSubclauses().size(); i++) {
 //    		KB.getSubclauses().get(i).print();
@@ -736,109 +733,95 @@ public class MineSweeperGUI {
 					if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED
 		    			&& mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
 						
-						System.out.println("Setting literals for i: " + i + ", j: " + j);
+						// System.out.println("Setting literals for i: " + i + ", j: " + j);
 						
-						/* |-|-|-|
-		            	 * |*|x|-|
-		            	 * |-|-|-|
-		            	 */
+						/*
+						// |-|-|-|
+		            	// |*|x|-|
+		            	// |-|-|-|
 		            	if (j > 0 && mineSweeperBoard.getGameBoard()[i][j-1].getCellType() == CellType.UNPROBED) {
-		            		System.out.println("CASE1 Q" + i + (j-1));
 							CNFSubClause subClause = new CNFSubClause();
 		            		subClause.getLiterals().add(new Literal("Q" + i + (j-1), false));
 		            		
 		            		KB.getSubclauses().add(subClause);
 		            	}
 		            	
-		            	/* |-|-|-|
-		            	 * |-|x|*|
-		            	 * |-|-|-|
-		            	 */
+		            	// |-|-|-|
+		            	// |-|x|*|
+		            	// |-|-|-|
 		            	if (j < gameParameters.numOfColumns-1 
 		            			&& mineSweeperBoard.getGameBoard()[i][j+1].getCellType() == CellType.UNPROBED) {
-		            		System.out.println("CASE2 Q" + i + (j+1));
 							CNFSubClause subClause = new CNFSubClause();
 		            		subClause.getLiterals().add(new Literal("Q" + i + (j+1), false));
 		            		
 		            		KB.getSubclauses().add(subClause);
 		            	}
 		            	
-		            	/* |-|-|-|
-		            	 * |-|x|-|
-		            	 * |-|*|-|
-		            	 */
+		            	// |-|-|-|
+		            	// |-|x|-|
+		            	// |-|*|-|
 		            	if (i > 0 && mineSweeperBoard.getGameBoard()[i-1][j].getCellType() == CellType.UNPROBED) {
-		            		System.out.println("CASE3 Q" + (i-1) + j);
 							CNFSubClause subClause = new CNFSubClause();
 		            		subClause.getLiterals().add(new Literal("Q" + (i-1) + j, false));
 		            		
 		            		KB.getSubclauses().add(subClause);
 		            	}
 		            	
-		            	/* |-|*|-|
-		            	 * |-|x|-|
-		            	 * |-|-|-|
-		            	 */
+		            	// |-|*|-|
+		            	// |-|x|-|
+		            	// |-|-|-|
 		            	if (i < gameParameters.numOfRows-1 
 		            			&& mineSweeperBoard.getGameBoard()[i+1][j].getCellType() == CellType.UNPROBED) {
-		            		System.out.println("CASE4 Q" + (i+1) + j);
 							CNFSubClause subClause = new CNFSubClause();
 		            		subClause.getLiterals().add(new Literal("Q" + (i+1) + j, false));
 		            		
 		            		KB.getSubclauses().add(subClause);
 		            	}
 		            	
-		            	/* |-|-|-|
-		            	 * |-|x|-|
-		            	 * |*|-|-|
-		            	 */
+		            	// |-|-|-|
+		            	// |-|x|-|
+		            	// |*|-|-|
 		            	if (i > 0 && j > 0 
 		            			&& mineSweeperBoard.getGameBoard()[i-1][j-1].getCellType() == CellType.UNPROBED) {
-		            		System.out.println("CASE5 Q" + (i-1) + (j-1));
 							CNFSubClause subClause = new CNFSubClause();
 		            		subClause.getLiterals().add(new Literal("Q" + (i-1) + (j-1), false));
 		            		
 		            		KB.getSubclauses().add(subClause);
 		            	}
 		            	
-		            	/* |*|-|-|
-		            	 * |-|x|-|
-		            	 * |-|-|-|
-		            	 */
+		            	// |*|-|-|
+		            	// |-|x|-|
+		            	// |-|-|-|
 		            	if (i < gameParameters.numOfRows-1 && j > 0 
 		            			&& mineSweeperBoard.getGameBoard()[i+1][j-1].getCellType() == CellType.UNPROBED) {
-		            		System.out.println("CASE6 Q" + (i+1) + (j-1));
 							CNFSubClause subClause = new CNFSubClause();
 		            		subClause.getLiterals().add(new Literal("Q" + (i+1) + (j-1), false));
 		            		
 		            		KB.getSubclauses().add(subClause);
 		            	}
 		            	
-		            	/* |-|-|-|
-		            	 * |-|x|-|
-		            	 * |-|-|*|
-		            	 */
+		            	// |-|-|-|
+		            	// |-|x|-|
+		            	// |-|-|*|
 		            	if (i > 0 && j < gameParameters.numOfColumns-1 
 		            			&& mineSweeperBoard.getGameBoard()[i-1][j+1].getCellType() == CellType.UNPROBED) {
-		            		System.out.println("CASE7 Q" + (i-1) + (j+1));
 							CNFSubClause subClause = new CNFSubClause();
 		            		subClause.getLiterals().add(new Literal("Q" + (i-1) + (j+1), false));
 		            		
 		            		KB.getSubclauses().add(subClause);
 		            	}
 		            	
-		            	/* |-|-|*|
-		            	 * |-|x|-|
-		            	 * |-|-|-|
-		            	 */
+		            	// |-|-|*|
+		            	// |-|x|-|
+		            	// |-|-|-|
 		            	if (i < gameParameters.numOfRows-1 && j < gameParameters.numOfColumns-1 
 		            			&& mineSweeperBoard.getGameBoard()[i+1][j+1].getCellType() == CellType.UNPROBED) {
-		            		System.out.println("CASE8 Q" + (i+1) + (j+1));
 							CNFSubClause subClause = new CNFSubClause();
 		            		subClause.getLiterals().add(new Literal("Q" + (i+1) + (j+1), false));
 		            		
 		            		KB.getSubclauses().add(subClause);
 		            	}
+		            	*/
 		            	
 		            	Cell currentCell = mineSweeperBoard.getGameBoard()[i][j];
 		            	
@@ -848,42 +831,191 @@ public class MineSweeperGUI {
 	    				
 		    			if (currentCell.getValue() == 1) {
 		    				if (unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 0) {
-		    					Cell unprobedNeighbourCell = unprobedNeighbourCells.get(0);
-	    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
-	    						Literal literal = new Literal(literalName, false);
-	    						CNFSubClause subClause = new CNFSubClause();
-	    						subClause.getLiterals().add(literal);
-	    						KB.getSubclauses().add(subClause);
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, false);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				} if (flaggedNeighbourCells.size() == 1) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, true);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
 		    				}
 		    			}
 		    			
-		    			if (currentCell.getValue() == 2) {
-		    				// TODO
+		    			else if (currentCell.getValue() == 2) {
+		    				if (unprobedNeighbourCells.size() == 2 && flaggedNeighbourCells.size() == 0
+		    						|| unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 1) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, false);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				} if (flaggedNeighbourCells.size() == 2) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, true);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				}
 		    			}
 		    			
-		    			if (currentCell.getValue() == 3) {
-		    				// TODO
+		    			else if (currentCell.getValue() == 3) {
+		    				if (unprobedNeighbourCells.size() == 3 && flaggedNeighbourCells.size() == 0
+		    						|| unprobedNeighbourCells.size() == 2 && flaggedNeighbourCells.size() == 1
+		    						|| unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 2) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, false);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				} if (flaggedNeighbourCells.size() == 3) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, true);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				}
 		    			}
 		    			
-		    			if (currentCell.getValue() == 4) {
-		    				// TODO
+		    			else if (currentCell.getValue() == 4) {
+		    				if (unprobedNeighbourCells.size() == 4 && flaggedNeighbourCells.size() == 0
+		    						|| unprobedNeighbourCells.size() == 3 && flaggedNeighbourCells.size() == 1
+		    						|| unprobedNeighbourCells.size() == 2 && flaggedNeighbourCells.size() == 2
+		    						|| unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 3) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, false);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				} if (flaggedNeighbourCells.size() == 4) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, true);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				}
 		    			}
 		    			
-		    			if (currentCell.getValue() == 5) {
-		    				// TODO
+		    			else if (currentCell.getValue() == 5) {
+		    				if (unprobedNeighbourCells.size() == 5 && flaggedNeighbourCells.size() == 0
+		    						|| unprobedNeighbourCells.size() == 4 && flaggedNeighbourCells.size() == 1
+		    						|| unprobedNeighbourCells.size() == 3 && flaggedNeighbourCells.size() == 2
+		    						|| unprobedNeighbourCells.size() == 2 && flaggedNeighbourCells.size() == 3
+		    						|| unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 4) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, false);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				} if (flaggedNeighbourCells.size() == 5) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, true);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				}
 		    			}
 		    			
-		    			if (currentCell.getValue() == 6) {
-		    				// TODO
+		    			else if (currentCell.getValue() == 6) {
+		    				if (unprobedNeighbourCells.size() == 6 && flaggedNeighbourCells.size() == 0
+		    						|| unprobedNeighbourCells.size() == 5 && flaggedNeighbourCells.size() == 1
+		    						|| unprobedNeighbourCells.size() == 4 && flaggedNeighbourCells.size() == 2
+		    						|| unprobedNeighbourCells.size() == 3 && flaggedNeighbourCells.size() == 3
+		    						|| unprobedNeighbourCells.size() == 2 && flaggedNeighbourCells.size() == 4
+		    						|| unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 5) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, false);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				} if (flaggedNeighbourCells.size() == 6) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, true);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				}
 		    			}
 		    			
-		    			if (currentCell.getValue() == 7) {
-		    				// TODO
+		    			else if (currentCell.getValue() == 7) {
+		    				if (unprobedNeighbourCells.size() == 7 && flaggedNeighbourCells.size() == 0
+		    						|| unprobedNeighbourCells.size() == 6 && flaggedNeighbourCells.size() == 1
+		    						|| unprobedNeighbourCells.size() == 5 && flaggedNeighbourCells.size() == 2
+		    						|| unprobedNeighbourCells.size() == 4 && flaggedNeighbourCells.size() == 3
+		    						|| unprobedNeighbourCells.size() == 3 && flaggedNeighbourCells.size() == 4
+		    						|| unprobedNeighbourCells.size() == 2 && flaggedNeighbourCells.size() == 5
+		    						|| unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 6) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, false);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				} if (flaggedNeighbourCells.size() == 7) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, true);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				}
 		    			}
 		    			
 		    			
-		    			if (currentCell.getValue() == 8) {
-		    				// TODO
+		    			else if (currentCell.getValue() == 8) {
+		    				if (unprobedNeighbourCells.size() == 8 && flaggedNeighbourCells.size() == 0
+		    						|| unprobedNeighbourCells.size() == 7 && flaggedNeighbourCells.size() == 1
+		    						|| unprobedNeighbourCells.size() == 6 && flaggedNeighbourCells.size() == 2
+		    						|| unprobedNeighbourCells.size() == 5 && flaggedNeighbourCells.size() == 3
+		    						|| unprobedNeighbourCells.size() == 4 && flaggedNeighbourCells.size() == 4
+		    						|| unprobedNeighbourCells.size() == 3 && flaggedNeighbourCells.size() == 5
+		    						|| unprobedNeighbourCells.size() == 2 && flaggedNeighbourCells.size() == 6
+		    						|| unprobedNeighbourCells.size() == 1 && flaggedNeighbourCells.size() == 7) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, false);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				} if (flaggedNeighbourCells.size() == 8) {
+		    					for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+		    						String literalName = "X" + unprobedNeighbourCell.getRow() + "" + unprobedNeighbourCell.getColumn();
+		    						Literal literal = new Literal(literalName, true);
+		    						CNFSubClause subClause = new CNFSubClause();
+		    						subClause.getLiterals().add(literal);
+		    						KB.getSubclauses().add(subClause);
+		    					}
+		    				}
 		    			}
 		    			
 					}

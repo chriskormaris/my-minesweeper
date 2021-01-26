@@ -302,8 +302,8 @@ public class MineSweeperBoard {
 	}
 	
 	
-	public Set<Cell> getAllUnprobedCells() {
-		Set<Cell> unprobedCells = new HashSet<Cell>();
+	public List<Cell> getAllUnprobedCells() {
+		List<Cell> unprobedCells = new ArrayList<Cell>();
 		int n1 = this.numOfRows;
     	int n2 = this.numOfColumns;
 		for (int i=0; i<n1; i++) {
