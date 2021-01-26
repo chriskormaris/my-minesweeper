@@ -536,7 +536,7 @@ public class MineSweeperGUI {
 		System.out.println(mineSweeperBoard);
 		
 		if (gameParameters.gameMode == GameMode.AI) {
-			// This is our knowledge base.
+			// This is our Knowledge Base (KB).
 	        CNFClause KB = new CNFClause();
 	        
 			while (!mineSweeperBoard.isTerminalState()
@@ -545,10 +545,15 @@ public class MineSweeperGUI {
 				
 				try {
 					Thread.sleep(1000);
-					// TODO: The paint doesn't work at the moment.
+					// TODO: We need to redraw the GUI. The paint commands does nothing.
+					/*
 					frame.paint(frame.getGraphics());
 					gui.paint(gui.getGraphics());
 					mineSweeperBoardPanel.paint(mineSweeperBoardPanel.getGraphics());
+					frame.repaint();
+					gui.repaint();
+					mineSweeperBoardPanel.repaint();
+					*/
 				} catch (InterruptedException e) {
 					e.printStackTrace();
 				}
@@ -659,15 +664,23 @@ public class MineSweeperGUI {
         // DO NOT USE THIS
         // placeQuestionMarks(KB);
         
+        /*
 		mineSweeperBoardSquares[row][column].paint(mineSweeperBoardSquares[row][column].getGraphics());
-        frame.paint(frame.getGraphics());
+		frame.paint(frame.getGraphics());
 		gui.paint(gui.getGraphics());
 		mineSweeperBoardPanel.paint(mineSweeperBoardPanel.getGraphics());
+		frame.repaint();
+		gui.repaint();
+		mineSweeperBoardPanel.repaint();
+		*/
 		
-//        System.out.println("KB.getSubclauses().size(): " + KB.getSubclauses().size());
-//    	for (int i = 0; i < KB.getSubclauses().size(); i++) {
-//    		KB.getSubclauses().get(i).print();
-//        }
+        // Print the Knowledge Base (KB).
+        /*
+        System.out.println("KB.getSubclauses().size(): " + KB.getSubclauses().size());
+    	for (int i = 0; i < KB.getSubclauses().size(); i++) {
+    		KB.getSubclauses().get(i).print();
+        }
+        */
         		
 	}
 	
