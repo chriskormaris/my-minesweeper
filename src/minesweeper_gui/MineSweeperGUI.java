@@ -21,6 +21,7 @@ import java.util.Random;
 import java.util.Stack;
 
 import javax.imageio.ImageIO;
+import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -146,8 +147,6 @@ public class MineSweeperGUI {
 		frame.setResizable(false);
 		// frame.setFocusable(true);
 		
-		// TODO: add an icon
-		/*
 		BufferedImage icon = null;
 		try {
 			icon = ImageIO.read(ResourceLoader.load(Constants.ICON_PATH));
@@ -155,10 +154,11 @@ public class MineSweeperGUI {
 		} catch (IOException e1) {
 			e1.printStackTrace();
 		}
-		*/
 		
-		BufferedImage icon = new BufferedImage(
-				Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB);
+		// ALTERNATIVELY, use an empty transparent icon as an image
+		// BufferedImage icon = new BufferedImage(
+		//		Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB);
+		
 		frame.setIconImage(icon);
 		
 		menuBar = new JMenuBar();
@@ -239,16 +239,16 @@ public class MineSweeperGUI {
 						+ "© Created by: Christos Kormaris, Athens 2021<br>"
 						+ "Version " + Constants.VERSION + "</html>");
 				
-				// TODO: add an icon
-//				BufferedImage img = null;
-//				try {
-//					img = ImageIO.read(ResourceLoader.load(Constants.ICON_PATH));
-//				} catch (IOException e1) {
-//					e1.printStackTrace();
-//				}
+				BufferedImage img = null;
+				try {
+					img = ImageIO.read(ResourceLoader.load(Constants.ICON_PATH));
+				} catch (IOException e1) {
+					e1.printStackTrace();
+				}
 				
-				BufferedImage img = new BufferedImage(
-						Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB);
+				// ALTERNATIVELY, use an empty transparent icon as an image
+				// BufferedImage img = new BufferedImage(
+				//		Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB);
 				
 				Image dimg = img.getScaledInstance(
 						Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, Image.SCALE_SMOOTH);
@@ -464,6 +464,8 @@ public class MineSweeperGUI {
 				button.setFocusPainted(false);
 				// button.setRolloverEnabled(true);
 				// button.setOpaque(false);
+				
+				button.setBorder(BorderFactory.createLineBorder(Constants.CELL_BORDER_COLOR));
 				
 				int row = gameParameters.numOfRows - 1 - i;
 				int column = j;

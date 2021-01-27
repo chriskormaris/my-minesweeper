@@ -12,11 +12,12 @@ public class GameParameters {
 	}
 	
 	// Copy constructor
-	// TODO: Add cellColor and probedCell colors parameters.
 	public GameParameters(GameParameters otherGameParameters) {
 		this.guiStyle = otherGameParameters.guiStyle;
 		this.enableSounds = otherGameParameters.enableSounds;
 		this.gameMode = otherGameParameters.gameMode;
+		// this.cellColor = otherGameParameters.cellColor;
+		// this.probedCellColor = otherGameParameters.probedCellColor;
 		this.numOfRows = otherGameParameters.numOfRows;
 		this.numOfColumns = otherGameParameters.numOfColumns;
 		this.numOfMines = otherGameParameters.numOfMines;
@@ -28,6 +29,8 @@ public class GameParameters {
 		this.guiStyle = guiStyle;
 		this.enableSounds = enableSounds;
 		this.gameMode = gameMode;
+		// this.cellColor = cellColor;
+		// this.probedCellColor = probedCellColor;
 		this.numOfRows = numOfRows;
 		this.numOfColumns = numOfColumns;
 		this.numOfMines = numOfMines;
@@ -42,6 +45,11 @@ public class GameParameters {
 		
 	public GameMode gameMode = GameMode.SOLO;
 	// public static GameMode gameMode = GameMode.AI;
+	
+	
+	// public Color cellColor = Constants.UNPROBED_CELL_COLOR;
+	// public Color probedCellColor = Constants.PROBED_CELL_COLOR;
+	
 	
 	public int numOfRows = Constants.DEFAULT_NUM_OF_ROWS;  // the number of rows
 	public int numOfColumns = Constants.DEFAULT_NUM_OF_COLUMNS;  // the number of columns

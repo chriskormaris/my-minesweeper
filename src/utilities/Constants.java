@@ -6,12 +6,14 @@ public class Constants {
 	
 	private Constants() { }  // Prevents instantiation.
 	
-	public final static double VERSION = 1.1;
+	public final static double VERSION = 1.2;
 	
 	public final static int CELL_PIXEL_SIZE = 64;
 	
-	public final static Color UNPROBED_CELL_COLOR = Color.WHITE;
-	public final static Color PROBED_CELL_COLOR = Color.GRAY;
+	public final static Color UNPROBED_CELL_COLOR = Color.GRAY;
+	public final static Color PROBED_CELL_COLOR = Color.WHITE;
+	
+	public final static Color CELL_BORDER_COLOR = Color.BLACK;
 	
 	public final static int DEFAULT_NUM_OF_ROWS = 10;
 	public final static int DEFAULT_NUM_OF_COLUMNS = 10;
@@ -32,11 +34,10 @@ public class Constants {
 		{"A1", "B1", "C1", "D1", "E1", "F1", "G1", "H1"}
     };
     */
-	
-	public final static String ICON_PATH = "images/icon.png";
-	
+		
 	public final static String MINE_IMG_PATH = "images/gui/mine.png";
 	public final static String FLAG_IMG_PATH = "images/gui/flag.png";
+	public final static String ICON_PATH = FLAG_IMG_PATH;
 	public final static String QUESTION_MARK_IMG_PATH = "images/gui/question-mark.png";
 
 	public final static String ONE_IMG_PATH = "images/gui/grunge-number-2-1-122x300.png";
