@@ -542,7 +542,8 @@ public class MineSweeperGUI {
 	        CNFClause KB = new CNFClause();
 	        
 			while (!mineSweeperBoard.isTerminalState()
-					&& mineSweeperBoard.getAllUnprobedCells().size() != 0) {  // TODO: Remove this!
+					// This is just a safe guard to avoid an endless loop.
+					&& mineSweeperBoard.getAllUnprobedCells().size() != 0) {
 				aiMove(KB);
 				
 				try {
@@ -625,7 +626,6 @@ public class MineSweeperGUI {
 	}
 	
 	
-	// TODO
 	// Gets called after the human player makes a move.
 	// It makes a random or logical AI move, depending on the knowledge base.
 	public static void aiMove(CNFClause KB) {
@@ -661,11 +661,10 @@ public class MineSweeperGUI {
     	}
                 
 
-        constructCNFSubClauses(KB);
+        extractCNFSubClauses(KB);
         
-        // DO NOT USE THIS
-        // placeQuestionMarks(KB);
         
+        // TODO: It doesn't work!
         /*
 		mineSweeperBoardSquares[row][column].paint(mineSweeperBoardSquares[row][column].getGraphics());
 		frame.paint(frame.getGraphics());
@@ -715,29 +714,9 @@ public class MineSweeperGUI {
 	}
 	
 
-	// Check for candidate mine cells and place question marks.
-	@SuppressWarnings("unused")
-	private static void placeQuestionMarks(CNFClause KB) {
-		for (CNFSubClause cnfSubClause: KB.getSubclauses()) {
-			if (cnfSubClause.getLiterals().size() == 1) {
-				for (Literal literal: cnfSubClause.getLiterals()) {
-					if (literal.getName().charAt(0) == ('Q') && literal.getNeg() == false) {
-						int row = Character.getNumericValue(literal.getName().charAt(1));
-			        	int column = Character.getNumericValue(literal.getName().charAt(2));  
-						placeQuestionMark(row, column);
-					}
-				}
-			}
-		}
-	}
-	
-
-	// TODO
-	// Find the CNF clauses I must make to make the AI work.
-	// It checks only the new cells.
+	// It extracts the CNF sub clauses that are produced from the new probed cells. 
 	// "Xij" is a literal that means that a mine certainly exists in row "i" and column "j".
-	// "Qij" is a literal that means that a mine may exist in row "i" and column "j".
-	private static void constructCNFSubClauses(CNFClause KB) {		
+	private static void extractCNFSubClauses(CNFClause KB) {		
 
 		for (int i=0; i<gameParameters.numOfRows; i++) {
 			for (int j=0; j<gameParameters.numOfColumns; j++) {
@@ -750,94 +729,6 @@ public class MineSweeperGUI {
 						
 						// System.out.println("Setting literals for i: " + i + ", j: " + j);
 						
-						/*
-						// |-|-|-|
-		            	// |*|x|-|
-		            	// |-|-|-|
-		            	if (j > 0 && mineSweeperBoard.getGameBoard()[i][j-1].getCellType() == CellType.UNPROBED) {
-							CNFSubClause subClause = new CNFSubClause();
-		            		subClause.getLiterals().add(new Literal("Q" + i + (j-1), false));
-		            		
-		            		KB.getSubclauses().add(subClause);
-		            	}
-		            	
-		            	// |-|-|-|
-		            	// |-|x|*|
-		            	// |-|-|-|
-		            	if (j < gameParameters.numOfColumns-1 
-		            			&& mineSweeperBoard.getGameBoard()[i][j+1].getCellType() == CellType.UNPROBED) {
-							CNFSubClause subClause = new CNFSubClause();
-		            		subClause.getLiterals().add(new Literal("Q" + i + (j+1), false));
-		            		
-		            		KB.getSubclauses().add(subClause);
-		            	}
-		            	
-		            	// |-|-|-|
-		            	// |-|x|-|
-		            	// |-|*|-|
-		            	if (i > 0 && mineSweeperBoard.getGameBoard()[i-1][j].getCellType() == CellType.UNPROBED) {
-							CNFSubClause subClause = new CNFSubClause();
-		            		subClause.getLiterals().add(new Literal("Q" + (i-1) + j, false));
-		            		
-		            		KB.getSubclauses().add(subClause);
-		            	}
-		            	
-		            	// |-|*|-|
-		            	// |-|x|-|
-		            	// |-|-|-|
-		            	if (i < gameParameters.numOfRows-1 
-		            			&& mineSweeperBoard.getGameBoard()[i+1][j].getCellType() == CellType.UNPROBED) {
-							CNFSubClause subClause = new CNFSubClause();
-		            		subClause.getLiterals().add(new Literal("Q" + (i+1) + j, false));
-		            		
-		            		KB.getSubclauses().add(subClause);
-		            	}
-		            	
-		            	// |-|-|-|
-		            	// |-|x|-|
-		            	// |*|-|-|
-		            	if (i > 0 && j > 0 
-		            			&& mineSweeperBoard.getGameBoard()[i-1][j-1].getCellType() == CellType.UNPROBED) {
-							CNFSubClause subClause = new CNFSubClause();
-		            		subClause.getLiterals().add(new Literal("Q" + (i-1) + (j-1), false));
-		            		
-		            		KB.getSubclauses().add(subClause);
-		            	}
-		            	
-		            	// |*|-|-|
-		            	// |-|x|-|
-		            	// |-|-|-|
-		            	if (i < gameParameters.numOfRows-1 && j > 0 
-		            			&& mineSweeperBoard.getGameBoard()[i+1][j-1].getCellType() == CellType.UNPROBED) {
-							CNFSubClause subClause = new CNFSubClause();
-		            		subClause.getLiterals().add(new Literal("Q" + (i+1) + (j-1), false));
-		            		
-		            		KB.getSubclauses().add(subClause);
-		            	}
-		            	
-		            	// |-|-|-|
-		            	// |-|x|-|
-		            	// |-|-|*|
-		            	if (i > 0 && j < gameParameters.numOfColumns-1 
-		            			&& mineSweeperBoard.getGameBoard()[i-1][j+1].getCellType() == CellType.UNPROBED) {
-							CNFSubClause subClause = new CNFSubClause();
-		            		subClause.getLiterals().add(new Literal("Q" + (i-1) + (j+1), false));
-		            		
-		            		KB.getSubclauses().add(subClause);
-		            	}
-		            	
-		            	// |-|-|*|
-		            	// |-|x|-|
-		            	// |-|-|-|
-		            	if (i < gameParameters.numOfRows-1 && j < gameParameters.numOfColumns-1 
-		            			&& mineSweeperBoard.getGameBoard()[i+1][j+1].getCellType() == CellType.UNPROBED) {
-							CNFSubClause subClause = new CNFSubClause();
-		            		subClause.getLiterals().add(new Literal("Q" + (i+1) + (j+1), false));
-		            		
-		            		KB.getSubclauses().add(subClause);
-		            	}
-		            	*/
-		            	
 		            	Cell currentCell = mineSweeperBoard.getGameBoard()[i][j];
 		            	
 		            	// Here are the cases that determine that a mines exists or not.
