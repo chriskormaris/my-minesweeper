@@ -329,7 +329,8 @@ public class MineSweeperGUI {
 			mineSweeperBoard = previousMineSweeperBoards.pop();
 						
 			// This is true if any terminal state has occurred.
-			// The terminal states are: "draw", "stalemate draw" & "checkmate"
+			// The terminal states are: "land on mine", "out of time" and "win".
+			System.out.println("buttonsEnabled: " + buttonsEnabled);
 			if (!buttonsEnabled) {
 				enableMineSweeperBoardButtons();
 			}
@@ -341,6 +342,8 @@ public class MineSweeperGUI {
 			
 			setNumOfRemainingFlagsMessage();
 			setTurnMessage();
+			
+			elapsedSeconds = 0;
 
 			if (previousMineSweeperBoards.isEmpty()) {
 				undoItem.setEnabled(false);
@@ -415,11 +418,14 @@ public class MineSweeperGUI {
 	private static void initializeTimer() {
 		timer = new Timer(1000, new ActionListener(){
 		    public void actionPerformed(ActionEvent e) {
-		        setRemainingSecondsMessage();
-		        elapsedSeconds++;
-		        // if (gameParameters.gameOverSeconds - elapsedSeconds) {
-		        	
-		        // }
+		    	if (!mineSweeperBoard.isTerminalState()) {
+			    	if (gameParameters.gameOverSeconds - elapsedSeconds == 0) {
+			        	mineSweeperBoard.setTimeUp(true);
+			        	timeUp();
+			        }
+			        setRemainingSecondsMessage();
+			        elapsedSeconds++;
+		    	}
 		    }
 		});
 		timer.start();
@@ -450,6 +456,7 @@ public class MineSweeperGUI {
 		southTools.setFloatable(false);
 		gui.add(southTools, BorderLayout.SOUTH);
 		remainingSecondsLabel = new JLabel();
+    	remainingSecondsLabel.setText("Remaining seconds: " + gameParameters.gameOverSeconds);
 		southTools.add(remainingSecondsLabel);
 	}
 
@@ -520,7 +527,7 @@ public class MineSweeperGUI {
 
 	
 	protected static void rightClick(int row, int column, MouseEvent e) {
-		if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() == 1) {
+		if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() >= 1) {
  			if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.UNPROBED) {
  				placeFlag(row, column);
  			} else if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.FLAGGED) {
@@ -550,7 +557,7 @@ public class MineSweeperGUI {
 		initializeGui();
 		
 		//* IMPORTANT: MUST USE THIS! */
-		mineSweeperBoardPanel.revalidate();
+		frame.revalidate();
 		
 		// if (!buttonsEnabled)
 		//	enableChessBoardButtons();
@@ -571,10 +578,10 @@ public class MineSweeperGUI {
 				aiMove(KB);
 				
 				try {
-					Thread.sleep(750);
-
-					frame.paint(frame.getGraphics());					
+					frame.paint(frame.getGraphics());			
 					frame.revalidate();
+					
+					Thread.sleep(750);
 				} catch (InterruptedException e) {
 					e.printStackTrace();
 				}
@@ -608,7 +615,7 @@ public class MineSweeperGUI {
 	
 	public static void gameOver() {
 		int dialogResult = JOptionPane.showConfirmDialog(gui, 
-				"You lose! You landed on a mine! Start a new game?", "GameOver", JOptionPane.YES_NO_OPTION);
+				"You lose! You landed on a mine! Start a new game?", "Game Over", JOptionPane.YES_NO_OPTION);
 		// System.out.println("dialogResult:" + dialogResult);
 		if (dialogResult == JOptionPane.YES_OPTION) {
 			startNewGame();
@@ -621,7 +628,23 @@ public class MineSweeperGUI {
 				saveCheckpointItem.setEnabled(false);
 			disableMineSweeperBoardSquares();
 		}
-		
+	}
+	
+	public static void timeUp() {
+		int dialogResult = JOptionPane.showConfirmDialog(gui, 
+				"You lose! You are out of time! Start a new game?", "Time Is Up", JOptionPane.YES_NO_OPTION);
+		// System.out.println("dialogResult:" + dialogResult);
+		if (dialogResult == JOptionPane.YES_OPTION) {
+			startNewGame();
+		} else {
+			if (undoItem != null)
+				undoItem.setEnabled(true);
+			if (redoItem != null)
+				redoItem.setEnabled(false);
+			if (saveCheckpointItem != null)
+				saveCheckpointItem.setEnabled(false);
+			disableMineSweeperBoardSquares();
+		}
 	}
 	
 	
@@ -1018,11 +1041,15 @@ public class MineSweeperGUI {
 			drawProbedCells();
 		} else if (mineSweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.MINE) {
 			mineSweeperBoard.setLandedOnMine(true);
+			drawImageOnButton(button, Constants.MINE_IMG_PATH);
+			
+			frame.paint(frame.getGraphics());
+			
 			probeAllCells();
 			gameOver();
 		} else if (mineSweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.NUMBER) {
-			ImageIcon icon = getNumberImage(mineSweeperBoard.getGameBoard()[row][column].getValue());
-			button.setIcon(icon);
+			String imagePath = getNumberImagePath(mineSweeperBoard.getGameBoard()[row][column].getValue());
+			drawImageOnButton(button, imagePath);
 		}
 		
 		System.out.println("turn: " + mineSweeperBoard.getTurn());
@@ -1054,30 +1081,22 @@ public class MineSweeperGUI {
 		
 		button.setBackground(Constants.UNPROBED_CELL_COLOR);
 		
-		try {
-			
-			BufferedImage img = ImageIO.read(ResourceLoader.load(Constants.FLAG_IMG_PATH));
-			ImageIcon icon = getScaledImage(img);
-			button.setIcon(icon);
+		drawImageOnButton(button, Constants.FLAG_IMG_PATH);
 
-			Move move = new Move(row, column, CellType.FLAGGED);
-			mineSweeperBoard.makeMove(move);
+		Move move = new Move(row, column, CellType.FLAGGED);
+		mineSweeperBoard.makeMove(move);
 
-			setNumOfRemainingFlagsMessage();
-			setTurnMessage();
-			
-			mineSweeperBoard.checkForWin();
-			if (mineSweeperBoard.isWin()) {
-				win();
-			}
-			
-			System.out.println("turn: " + mineSweeperBoard.getTurn());
-			System.out.println(mineSweeperBoard);
-			
-		} catch (IOException e1) {
-			e1.printStackTrace();
+		setNumOfRemainingFlagsMessage();
+		setTurnMessage();
+		
+		mineSweeperBoard.checkForWin();
+		if (mineSweeperBoard.isWin()) {
+			win();
 		}
 		
+		System.out.println("turn: " + mineSweeperBoard.getTurn());
+		System.out.println(mineSweeperBoard);
+
 	}
 	
 	
@@ -1099,24 +1118,17 @@ public class MineSweeperGUI {
 		
 		button.setBackground(Constants.UNPROBED_CELL_COLOR);
 		
-		try {
-			
-			BufferedImage img = ImageIO.read(ResourceLoader.load(Constants.QUESTION_MARK_IMG_PATH));
-			ImageIcon icon = getScaledImage(img);
-			button.setIcon(icon);
-			
-			Move move = new Move(row, column, CellType.QUESTION_MARK);
-			mineSweeperBoard.makeMove(move);
 
-			setNumOfRemainingFlagsMessage();
-			setTurnMessage();
+		drawImageOnButton(button, Constants.QUESTION_MARK_IMG_PATH);
 
-			System.out.println("turn: " + mineSweeperBoard.getTurn());
-			System.out.println(mineSweeperBoard);
-			
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
+		Move move = new Move(row, column, CellType.QUESTION_MARK);
+		mineSweeperBoard.makeMove(move);
+
+		setNumOfRemainingFlagsMessage();
+		setTurnMessage();
+
+		System.out.println("turn: " + mineSweeperBoard.getTurn());
+		System.out.println(mineSweeperBoard);
 		
 	}
 	
@@ -1139,10 +1151,8 @@ public class MineSweeperGUI {
 		
 		button.setBackground(Constants.UNPROBED_CELL_COLOR);
 		
-		
-		BufferedImage img = new BufferedImage(
-				Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB);
-		ImageIcon icon = getScaledImage(img);
+		ImageIcon icon = new ImageIcon(new BufferedImage(
+				Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
 		button.setIcon(icon);
 		
 		Move move = new Move(row, column, CellType.UNPROBED);
@@ -1156,46 +1166,38 @@ public class MineSweeperGUI {
 	}
 	
 	
-	private static ImageIcon getNumberImage(int value) {
-		BufferedImage img = null;
-		try {
-			switch (value) {
-				case 1:
-					img = ImageIO.read(ResourceLoader.load(Constants.ONE_IMG_PATH));
-					break;
-				case 2:
-					img = ImageIO.read(ResourceLoader.load(Constants.TWO_IMG_PATH));
-					break;
-				case 3:
-					img = ImageIO.read(ResourceLoader.load(Constants.THREE_IMG_PATH));
-					break;
-				case 4:
-					img = ImageIO.read(ResourceLoader.load(Constants.FOUR_IMG_PATH));
-					break;
-				case 5:
-					img = ImageIO.read(ResourceLoader.load(Constants.FIVE_IMG_PATH));
-					break;
-				case 6:
-					img = ImageIO.read(ResourceLoader.load(Constants.SIX_IMG_PATH));
-					break;
-				case 7:
-					img = ImageIO.read(ResourceLoader.load(Constants.SEVEN_IMG_PATH));
-					break;
-				case 8:
-					img = ImageIO.read(ResourceLoader.load(Constants.EIGHT_IMG_PATH));
-					break;
-				default:
-					img = new BufferedImage(
-							Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB);
-					break;
-			}
-		} catch (IOException e1) {
-			e1.printStackTrace();
+	private static String getNumberImagePath(int value) {
+		String imagePath = null;
+		switch (value) {
+			case 1:
+				imagePath = Constants.ONE_IMG_PATH;
+				break;
+			case 2:
+				imagePath = Constants.TWO_IMG_PATH;
+				break;
+			case 3:
+				imagePath = Constants.THREE_IMG_PATH;
+				break;
+			case 4:
+				imagePath = Constants.FOUR_IMG_PATH;
+				break;
+			case 5:
+				imagePath = Constants.FIVE_IMG_PATH;
+				break;
+			case 6:
+				imagePath = Constants.SIX_IMG_PATH;
+				break;
+			case 7:
+				imagePath = Constants.SEVEN_IMG_PATH;
+				break;
+			case 8:
+				imagePath = Constants.EIGHT_IMG_PATH;
+				break;
+			default:
+				break;
 		}
 		
-		ImageIcon icon = getScaledImage(img);
-		
-		return icon;
+		return imagePath;
 	}
 
 
@@ -1210,8 +1212,8 @@ public class MineSweeperGUI {
 					button.setBackground(Constants.PROBED_CELL_COLOR);
 				
 					if (mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
-						ImageIcon icon = getNumberImage(mineSweeperBoard.getGameBoard()[i][j].getValue());
-						button.setIcon(icon);
+						String imagePath = getNumberImagePath(mineSweeperBoard.getGameBoard()[i][j].getValue());
+						drawImageOnButton(button, imagePath);
 					}
 				}
 			}
@@ -1230,45 +1232,23 @@ public class MineSweeperGUI {
 					button.setBackground(Constants.PROBED_CELL_COLOR);
 					
 					if (mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
-						BufferedImage img = null; 
-						try {
-							img = ImageIO.read(ResourceLoader.load(Constants.MINE_IMG_PATH));
-						} catch (IOException e1) {
-							e1.printStackTrace();
-						}
-						ImageIcon icon = getScaledImage(img);
-						button.setIcon(icon);
+						drawImageOnButton(button, Constants.MINE_IMG_PATH);
 					} else if (mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
-						ImageIcon icon = getNumberImage(mineSweeperBoard.getGameBoard()[i][j].getValue());
-						button.setIcon(icon);
+						String imagePath = getNumberImagePath(mineSweeperBoard.getGameBoard()[i][j].getValue());
+						drawImageOnButton(button, imagePath);
 					}
 					
 				} else {
 					button.setBackground(Constants.UNPROBED_CELL_COLOR);
 					
 					if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED) {
-						BufferedImage img = new BufferedImage(
-								Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB);
-						ImageIcon icon = getScaledImage(img);
+						ImageIcon icon = new ImageIcon(new BufferedImage(
+								Constants.CELL_PIXEL_SIZE, Constants.CELL_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
 						button.setIcon(icon);
 					} else if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.FLAGGED) {
-						BufferedImage img = null; 
-						try {
-							img = ImageIO.read(ResourceLoader.load(Constants.FLAG_IMG_PATH));
-						} catch (IOException e1) {
-							e1.printStackTrace();
-						}
-						ImageIcon icon = getScaledImage(img);
-						button.setIcon(icon);
+						drawImageOnButton(button, Constants.FLAG_IMG_PATH);
 					} else if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.QUESTION_MARK) {
-						BufferedImage img = null; 
-						try {
-							img = ImageIO.read(ResourceLoader.load(Constants.QUESTION_MARK_IMG_PATH));
-						} catch (IOException e1) {
-							e1.printStackTrace();
-						}
-						ImageIcon icon = getScaledImage(img);
-						button.setIcon(icon);
+						drawImageOnButton(button, Constants.QUESTION_MARK_IMG_PATH);
 					}
 				}
 			}
@@ -1276,6 +1256,18 @@ public class MineSweeperGUI {
 	}
 
 	
+	private static void drawImageOnButton(JButton button, String imagePath) {
+		BufferedImage img = null; 
+		try {
+			img = ImageIO.read(ResourceLoader.load(imagePath));
+		} catch (IOException e1) {
+			e1.printStackTrace();
+		}
+		ImageIcon icon = getScaledImage(img);
+		button.setIcon(icon);
+	}
+
+
 	private static void probeAllCells() {
 		int numOfRows = gameParameters.numOfRows;
 		int numOfColumns = gameParameters.numOfColumns;
@@ -1290,17 +1282,10 @@ public class MineSweeperGUI {
 					button.setBackground(Constants.PROBED_CELL_COLOR);
 					
 					if (mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
-						ImageIcon icon = getNumberImage(mineSweeperBoard.getGameBoard()[i][j].getValue());
-						button.setIcon(icon);
+						String imagePath = getNumberImagePath(mineSweeperBoard.getGameBoard()[i][j].getValue());
+						drawImageOnButton(button, imagePath);
 					} else if (mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
-						BufferedImage img = null; 
-						try {
-							img = ImageIO.read(ResourceLoader.load(Constants.MINE_IMG_PATH));
-						} catch (IOException e1) {
-							e1.printStackTrace();
-						}
-						ImageIcon icon = getScaledImage(img);
-						button.setIcon(icon);
+						drawImageOnButton(button, Constants.MINE_IMG_PATH);
 					}
 					
 				 }
@@ -1356,8 +1341,9 @@ public class MineSweeperGUI {
 			for (int j=0; j<mineSweeperBoard.getNumOfColumns(); j++) {
 				// mineSweeperBoardSquares[i][j].setEnabled(false);
 				
-				mineSweeperBoardSquares[i][j].removeActionListener(mineSweeperBoardSquares[i][j].getActionListeners()[0]);
-				
+				for (ActionListener actionListener: mineSweeperBoardSquares[i][j].getActionListeners()) {
+					mineSweeperBoardSquares[i][j].removeActionListener(actionListener);
+				}
 				for (MouseListener mouseListener: mineSweeperBoardSquares[i][j].getMouseListeners()) {
 					mineSweeperBoardSquares[i][j].removeMouseListener(mouseListener);
 				}

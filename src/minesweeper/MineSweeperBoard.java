@@ -47,6 +47,8 @@ public class MineSweeperBoard {
 	
 	private boolean landedOnMine;
 	
+	private boolean timeUp;
+	
 	private boolean win;
 	
 	private double[][] mineProbabilies;
@@ -306,7 +308,7 @@ public class MineSweeperBoard {
      * A state is terminal if there is a win or lose condition.
      */
 	public boolean isTerminalState() {
-		return landedOnMine || win;
+		return landedOnMine || timeUp || win;
 	}
 	
 	
@@ -553,6 +555,14 @@ public class MineSweeperBoard {
 
 	public void setLandedOnMine(boolean landedOnMine) {
 		this.landedOnMine = landedOnMine;
+	}
+
+	public boolean isTimeUp() {
+		return timeUp;
+	}
+
+	public void setTimeUp(boolean timeUp) {
+		this.timeUp = timeUp;
 	}
 
 	public boolean isWin() {

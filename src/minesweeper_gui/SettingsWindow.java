@@ -42,10 +42,10 @@ public class SettingsWindow extends JFrame {
 	// private JComboBox<String> cell_color_drop_down;
 	// private JComboBox<String> probed_cell_color_drop_down;
 	
-	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 4, 12, 1);     
+	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 5, 12, 1);     
 	private JSpinner num_of_rows_spinner = new JSpinner(numOfRowsSpinnerModel);
 
-	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 4, 12, 1);     
+	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 5, 12, 1);     
 	private JSpinner num_of_columns_spinner = new JSpinner(numOfColumnsSpinnerModel);
 	
 	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 1, 20, 1);     
