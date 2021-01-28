@@ -29,17 +29,18 @@ public class SettingsWindow extends JFrame {
 	private JLabel guiStyleLabel;
 	private JLabel enableSoundsLabel;
 	private JLabel gameModeLabel;
-	private JLabel cellColorLabel;
-	private JLabel probedCellColorLabel;
+	// private JLabel cellColorLabel;
+	// private JLabel probedCellColorLabel;
 	private JLabel numOfRowsLabel;
 	private JLabel numOfColumnsLabel;
 	private JLabel numOfMinesLabel;
+	private JLabel gameOverSecondsLabel;
 
 	private JComboBox<String> gui_style_drop_down;
 	private JCheckBox enable_sounds_check_box;
 	private JComboBox<String> game_mode_drop_down;
-	private JComboBox<String> cell_color_drop_down;
-	private JComboBox<String> probed_cell_color_drop_down;
+	// private JComboBox<String> cell_color_drop_down;
+	// private JComboBox<String> probed_cell_color_drop_down;
 	
 	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 4, 12, 1);     
 	private JSpinner num_of_rows_spinner = new JSpinner(numOfRowsSpinnerModel);
@@ -47,8 +48,11 @@ public class SettingsWindow extends JFrame {
 	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 4, 12, 1);     
 	private JSpinner num_of_columns_spinner = new JSpinner(numOfColumnsSpinnerModel);
 	
-	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(16, 1, 20, 1);     
+	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 1, 20, 1);     
 	private JSpinner num_of_mines_spinner = new JSpinner(numOfMinesSpinnerModel);
+	
+	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 10, 300, 1);     
+	private JSpinner gameover_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
 
 	private JButton apply;
 	private JButton cancel;
@@ -56,7 +60,7 @@ public class SettingsWindow extends JFrame {
 	private EventHandler handler;
 	
 	public static int width = 450;
-	public static int height = 320;
+	public static int height = 350;
 	
 	
 	public SettingsWindow() {
@@ -76,26 +80,29 @@ public class SettingsWindow extends JFrame {
 		int numOfRows = MineSweeperGUI.gameParameters.numOfRows;
 		int numOfColumns = MineSweeperGUI.gameParameters.numOfColumns;
 		int numOfMines = MineSweeperGUI.gameParameters.numOfMines;
+		int gameOverSeconds = MineSweeperGUI.gameParameters.gameOverSeconds;
 
 		
 		guiStyleLabel = new JLabel("GUI style");
 		enableSoundsLabel = new JLabel("Sounds");
 		gameModeLabel = new JLabel("Game mode");
-		cellColorLabel = new JLabel("Cell color");
-		probedCellColorLabel = new JLabel("Probed cell color");
+		// cellColorLabel = new JLabel("Cell color");
+		// probedCellColorLabel = new JLabel("Probed cell color");
 		numOfRowsLabel = new JLabel("Number of rows");
 		numOfColumnsLabel = new JLabel("Number of columns");
 		numOfMinesLabel = new JLabel("Number of mines");
+		gameOverSecondsLabel = new JLabel("Game Over seconds");
 
 		
 		add(guiStyleLabel);
 		add(enableSoundsLabel);
 		add(gameModeLabel);
-		add(cellColorLabel);
-		add(probedCellColorLabel);
+		// add(cellColorLabel);
+		// add(probedCellColorLabel);
 		add(numOfRowsLabel);
 		add(numOfColumnsLabel);
 		add(numOfMinesLabel);
+		add(gameOverSecondsLabel);
 
 		
 		gui_style_drop_down = new JComboBox<String>();
@@ -122,20 +129,21 @@ public class SettingsWindow extends JFrame {
 			game_mode_drop_down.setSelectedIndex(1);
 		
 		
-		cell_color_drop_down = new JComboBox<String>();
-		cell_color_drop_down.addItem("White");
-		cell_color_drop_down.addItem("Pink");
-		
-		probed_cell_color_drop_down = new JComboBox<String>();
-		probed_cell_color_drop_down.addItem("Dark Green");
-		probed_cell_color_drop_down.addItem("Black");
-		probed_cell_color_drop_down.addItem("Dark Gray");
-		probed_cell_color_drop_down.addItem("Gray");
-		
+		// cell_color_drop_down = new JComboBox<String>();
+		// cell_color_drop_down.addItem("Dark Green");
+		// cell_color_drop_down.addItem("Black");
+		// cell_color_drop_down.addItem("Dark Gray");
+		// cell_color_drop_down.addItem("Gray");
+
+		// probed_cell_color_drop_down = new JComboBox<String>();
+		// probed_cell_color_drop_down.addItem("White");
+		// probed_cell_color_drop_down.addItem("Light Gray");
+		// probed_cell_color_drop_down.addItem("Pink");
 		
 		numOfRowsSpinnerModel.setValue(numOfRows);
 		numOfColumnsSpinnerModel.setValue(numOfColumns);
 		numOfMinesSpinnerModel.setValue(numOfMines);
+		gameOverSecondsSpinnerModel.setValue(gameOverSeconds);
 
 		
 		add(gui_style_drop_down);
@@ -146,6 +154,7 @@ public class SettingsWindow extends JFrame {
 		add(num_of_rows_spinner);
 		add(num_of_columns_spinner);
 		add(num_of_mines_spinner);
+		add(gameover_seconds_spinner);
 		
 
 		guiStyleLabel.setBounds(25, 25, 205, 20);
@@ -156,6 +165,7 @@ public class SettingsWindow extends JFrame {
 		numOfRowsLabel.setBounds(25, 115, 235, 20);
 		numOfColumnsLabel.setBounds(25, 145, 205, 20);
 		numOfMinesLabel.setBounds(25, 175, 205, 20);
+		gameOverSecondsLabel.setBounds(25, 205, 205, 20);
 		
 		gui_style_drop_down.setBounds(225, 25, 180, 20);
 		enable_sounds_check_box.setBounds(225, 55, 180, 20);
@@ -165,6 +175,7 @@ public class SettingsWindow extends JFrame {
 		num_of_rows_spinner.setBounds(225, 115, 180, 25);
 		num_of_columns_spinner.setBounds(225, 145, 180, 25);
 		num_of_mines_spinner.setBounds(225, 175, 180, 25);
+		gameover_seconds_spinner.setBounds(225, 205, 180, 25);
 
 		apply = new JButton("Apply");
 		cancel = new JButton("Cancel");
@@ -172,9 +183,9 @@ public class SettingsWindow extends JFrame {
 		add(cancel);
 		
 		int distance = 10;
-		apply.setBounds((int) (width / 2) - 110 - (int) (distance / 2), 220, 100, 30);
+		apply.setBounds((int) (width / 2) - 110 - (int) (distance / 2), 250, 100, 30);
 		apply.addActionListener(handler);
-		cancel.setBounds((int) (width / 2) - 10 + (int) (distance / 2), 220, 100, 30);
+		cancel.setBounds((int) (width / 2) - 10 + (int) (distance / 2), 250, 100, 30);
 		cancel.addActionListener(handler);
 	}
 
@@ -200,10 +211,11 @@ public class SettingsWindow extends JFrame {
 					// numOfRows = (numOfRows >= 10) ? numOfRows : 10;
 					// numOfColumns = (numOfColumns >=10) ? numOfRows : 10;
 					int numOfMines = (int) num_of_mines_spinner.getValue();
+					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
 
 					// Change game parameters based on the settings.
 					MineSweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds, 
-							gameMode, numOfRows, numOfColumns, numOfMines); 
+							gameMode, numOfRows, numOfColumns, numOfMines, gameOverSeconds); 
 					
 					JOptionPane.showMessageDialog(MineSweeperGUI.frame,
 							"Game settings have been changed.\nThe changes will be applied in the next new game.",

@@ -59,8 +59,8 @@ public class MineSweeperBoard {
     	
     	lastMove = new Move();
 
-    	int n1 = this.numOfRows;
-    	int n2 = this.numOfColumns;
+    	int n1 = numOfRows;
+    	int n2 = numOfColumns;
     	
     	gameBoard = new Cell[n1][n2];
     	mineProbabilies = new double[n1][n2];
@@ -113,12 +113,12 @@ public class MineSweeperBoard {
             }
 		}
         
-		this.numOfRemainingFlags = this.numOfMines;
+		numOfRemainingFlags = numOfMines;
 		
-		this.turn = 1;
+		turn = 1;
 		
-		this.landedOnMine = false;
-		this.win = false;
+		landedOnMine = false;
+		win = false;
 	}
     
     
@@ -571,12 +571,12 @@ public class MineSweeperBoard {
 		this.mineProbabilies = mineProbabilies;
 	}
 
-	// It prints the chess board on the console.
-   	public static void printChessBoard(Cell[][] gameBoard) {
-		System.out.println(getChessBoardString(gameBoard));
+	// It prints the MineSweeper board on the console.
+   	public static void printMineSweeperBoard(Cell[][] gameBoard) {
+		System.out.println(getMineSweeperBoardString(gameBoard));
 	}
    	
-   	public static String getChessBoardString(Cell[][] gameBoard) {
+   	public static String getMineSweeperBoardString(Cell[][] gameBoard) {
    		int n1 = gameBoard.length;
    		int n2 = gameBoard[0].length;
    		
@@ -608,7 +608,7 @@ public class MineSweeperBoard {
    	
    	@Override
    	public String toString() {
-   		return getChessBoardString(gameBoard);
+   		return getMineSweeperBoardString(gameBoard);
    	}
    	
 }

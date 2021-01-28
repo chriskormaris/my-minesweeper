@@ -6,7 +6,7 @@ public class Constants {
 	
 	private Constants() { }  // Prevents instantiation.
 	
-	public final static double VERSION = 1.2;
+	public final static double VERSION = 1.3;
 	
 	public final static int CELL_PIXEL_SIZE = 64;
 	
@@ -19,7 +19,7 @@ public class Constants {
 	public final static int DEFAULT_NUM_OF_COLUMNS = 10;
 	
 	public final static int DEFAULT_NUM_OF_MINES = 10;
-	public final static int GAMEOVER_SECONDS = 300;
+	public final static int DEFAULT_GAMEOVER_SECONDS = 100;
 	
 	// NOT USED
 	/*
