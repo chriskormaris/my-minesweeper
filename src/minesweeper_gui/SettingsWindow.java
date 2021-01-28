@@ -120,10 +120,10 @@ public class SettingsWindow extends JFrame {
 		
 		
 		game_mode_drop_down = new JComboBox<String>();
-		game_mode_drop_down.addItem("Solo");
+		game_mode_drop_down.addItem("Human");
 		game_mode_drop_down.addItem("AI");
 
-		if (selectedGameMode == GameMode.SOLO)
+		if (selectedGameMode == GameMode.HUMAN)
 			game_mode_drop_down.setSelectedIndex(0);
 		else if (selectedGameMode == GameMode.AI)
 			game_mode_drop_down.setSelectedIndex(1);

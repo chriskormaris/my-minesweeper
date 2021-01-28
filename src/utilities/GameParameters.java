@@ -45,7 +45,7 @@ public class GameParameters {
 	
 	public boolean enableSounds = true;
 		
-	public GameMode gameMode = GameMode.SOLO;
+	public GameMode gameMode = GameMode.HUMAN;
 	// public static GameMode gameMode = GameMode.AI;
 	
 	

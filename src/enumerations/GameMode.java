@@ -1,6 +1,6 @@
 package enumerations;
 
 public enum GameMode {
-	SOLO,
+	HUMAN,
 	AI
 }

@@ -51,7 +51,7 @@ public class MineSweeperBoard {
 	
 	private boolean win;
 	
-	private double[][] mineProbabilies;
+	private double[][] mineProbabilities;
 	
     public MineSweeperBoard() {
     	numOfRows = MineSweeperGUI.gameParameters.numOfRows;
@@ -65,12 +65,12 @@ public class MineSweeperBoard {
     	int n2 = numOfColumns;
     	
     	gameBoard = new Cell[n1][n2];
-    	mineProbabilies = new double[n1][n2];
+    	mineProbabilities = new double[n1][n2];
     	
         for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
             	gameBoard[i][j] = new Cell(i,j, CellContent.OPEN, 0, CellType.UNPROBED);
-            	mineProbabilies[i][j] = (double) numOfMines / (n1 * n2);
+            	mineProbabilities[i][j] = (double) numOfMines / (n1 * n2);
             }
 		}
 
@@ -136,12 +136,12 @@ public class MineSweeperBoard {
 		int n2 = otherBoard.getGameBoard()[0].length;
 		
 		gameBoard = new Cell[n1][n2];
-		mineProbabilies = new double[n1][n2];
+		mineProbabilities = new double[n1][n2];
 
         for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
             	this.gameBoard[i][j] = new Cell(otherBoard.getGameBoard()[i][j]);
-            	this.mineProbabilies[i][j] = otherBoard.getMineProbabilies()[i][j];
+            	this.mineProbabilities[i][j] = otherBoard.getMineProbabilities()[i][j];
             }
 		}
         
@@ -281,11 +281,9 @@ public class MineSweeperBoard {
 
     public boolean checkForWin() {
     	win = false;
-    	if (landedOnMine)
-    		return win;
-    	
-    	if (numOfRemainingFlags != 0)
-    		return win;
+
+    	if (landedOnMine || timeUp || numOfRemainingFlags != 0)
+    		return false;
     	
     	int n1 = numOfRows;
     	int n2 = numOfColumns;
@@ -293,14 +291,13 @@ public class MineSweeperBoard {
             for (int j=0; j<n2; j++) {
             	if (gameBoard[i][j].getCellType() != CellType.PROBED 
         			&& gameBoard[i][j].getCellType() != CellType.FLAGGED) {
-            			return win;
+            			return false;
             	}
             }
 		}
-        
         win = true;
         
-    	return win; 
+    	return true; 
     }
     
     
@@ -573,12 +570,12 @@ public class MineSweeperBoard {
 		this.win = win;
 	}
 	
-	public double[][] getMineProbabilies() {
-		return mineProbabilies;
+	public double[][] getMineProbabilities() {
+		return mineProbabilities;
 	}
 
-	public void setMineProbabilies(double[][] mineProbabilies) {
-		this.mineProbabilies = mineProbabilies;
+	public void setMineProbabilities(double[][] mineProbabilities) {
+		this.mineProbabilities = mineProbabilities;
 	}
 
 	// It prints the MineSweeper board on the console.
