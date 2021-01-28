@@ -255,7 +255,7 @@ public class MineSweeperGUI {
 		aboutItem.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				JLabel label = new JLabel("<html>A traditional minesweeper game.<br>"
-						+ "An AI that uses CNF expressions has been implemented.<br>"
+						+ "AI that uses CNF expressions has been implemented.<br>"
 						+ "© Created by: Christos Kormaris, Athens 2021<br>"
 						+ "Version " + Constants.VERSION + "</html>");
 				
