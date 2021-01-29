@@ -551,7 +551,7 @@ public class MineSweeperGUI {
 
 	
 	protected static void rightClick(int row, int column, MouseEvent e) {
-		if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() >= 1) {
+		if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() == 1) {
  			if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.UNPROBED) {
  				placeFlag(row, column);
  			} else if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.FLAGGED) {
