@@ -17,6 +17,8 @@ import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.Stack;
@@ -701,8 +703,21 @@ public class MineSweeperGUI {
 
 	// Check for mine cells or safe cells.
 	private static Cell getLiteralForCellToProbeOrFlag(CNFClause KB) {
-		for (int i=0; i<gameParameters.numOfRows; i++) {
-			for (int j=0; j<gameParameters.numOfColumns; j++) {
+		// First, randomize the array indices.
+		List<Integer> is = new ArrayList<Integer>();
+        for (int i=0; i<(int) gameParameters.numOfRows; i++) {
+        	is.add(i);
+        }
+        Collections.shuffle(is);
+        List<Integer> js = new ArrayList<Integer>();
+        for (int j=0; j<(int) gameParameters.numOfColumns; j++) {
+        	js.add(j);
+        }
+        Collections.shuffle(js);
+		
+        // Then, iterate the array randomly.
+		for (int i: is) {
+			for (int j: js) {
 				
 				if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED) {
 					
@@ -817,7 +832,7 @@ public class MineSweeperGUI {
 	private static void updateMineProbabilities() {
     	List<Cell> unprobedCells = mineSweeperBoard.getCellsOfGivenCellType(CellType.UNPROBED);
     	
-		// First, set the mine probability of all UNRPOBED cells equal to: "numOfRemainingFlags / unprobedCells.size()"
+		// Set the mine probability of all UNRPOBED cells equal to: "numOfRemainingFlags / unprobedCells.size()"
 		// and the mine probability  of all FLAGGED cells equal to "1".
 		for (int i=0; i<gameParameters.numOfRows; i++) {
 	        for (int j=0; j<gameParameters.numOfColumns; j++) {
