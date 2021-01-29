@@ -631,24 +631,24 @@ public class MineSweeperBoard {
    		
    		String output = "";
 
-   		String header = "    ";
+   		String header = "  ";
    		for (int j=0; j<n2; j++) {
 			String column = String.format("%2d", j);
    			if (j < n2 - 1) {
-   				header += column + "  ";
+   				header +=  " " + column;
    			} else {
-   				header += column + "\n";
+   				header += " " + column + "\n";
    			}
    		}
 		output += header;
 
 		for (int i=0; i<n1; i++) {
 			String row = String.format("%2d", n1-i-1);
-			output += row + " |";
+			output += row + "|";
 			for (int j=0; j<n2; j++) {
-				output += " " + gameBoard[n1-1-i][j] + " |";
+				output += " " + gameBoard[n1-1-i][j] + "|";
 			}
-			output += " " + row + "\n";
+			output += row + "\n";
 		}
 		
 		output += header;
