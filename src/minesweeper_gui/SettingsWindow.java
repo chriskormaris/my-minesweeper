@@ -210,6 +210,7 @@ public class SettingsWindow extends JFrame {
 					int numOfRows = (int) num_of_rows_spinner.getValue();
 					int numOfColumns = (int) num_of_columns_spinner.getValue();
 					int numOfMines = (int) num_of_mines_spinner.getValue();
+					numOfMines = (numOfMines > numOfRows * numOfColumns) ? numOfRows * numOfColumns : numOfMines;
 					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
 					int cellSize = (numOfRows <= 12 || numOfColumns <= 12) ? Constants.CELL_PIXEL_SIZE : Constants.SMALL_CELL_PIXEL_SIZE;
 					

@@ -6,7 +6,7 @@ public class Constants {
 	
 	private Constants() { }  // Prevents instantiation.
 	
-	public final static double VERSION = 1.7;
+	public final static double VERSION = 1.8;
 	
 	public final static int CELL_PIXEL_SIZE = 64;
 	public final static int SMALL_CELL_PIXEL_SIZE = 24;
