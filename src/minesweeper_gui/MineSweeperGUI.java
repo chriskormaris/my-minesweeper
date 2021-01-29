@@ -41,7 +41,6 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import javax.swing.UIManager;
 import javax.swing.UIManager.LookAndFeelInfo;
-import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
 import ai.CNFClause;
@@ -49,8 +48,8 @@ import ai.CNFSubClause;
 import ai.Literal;
 import enumerations.CellContent;
 import enumerations.CellType;
-import enumerations.PlayerType;
 import enumerations.GuiStyle;
+import enumerations.PlayerType;
 import minesweeper.Cell;
 import minesweeper.MineSweeperBoard;
 import minesweeper.Move;
@@ -133,7 +132,7 @@ public class MineSweeperGUI {
 		configureGuiStyle();
 		
 		// Set up the main GUI.
-		gui.setBorder(new EmptyBorder(0, 0, 0, 0));
+		// gui.setBorder(new EmptyBorder(0, 0, 0, 0));
 		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
 		
 		initializeGui();
