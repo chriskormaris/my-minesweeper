@@ -69,7 +69,7 @@ public class MineSweeperGUI {
 	
 	private final static Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 	
-	private final static int HEIGHT = (int) SCREEN_SIZE.getHeight() - 150;
+	private final static int HEIGHT = (int) SCREEN_SIZE.getHeight() - 100;
 	private final static int WIDTH = HEIGHT + 40;
 	
 	public static JFrame frame = new JFrame(TITLE);
@@ -137,6 +137,7 @@ public class MineSweeperGUI {
 		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
 		
 		initializeGui();
+		initializeTimer();
 		
 		frame.add(getGui());
 		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -435,8 +436,6 @@ public class MineSweeperGUI {
 		initializeMineSweeperBoardPanel();
 		initializeMineSweeperBoardSquareButtons();
 		initializeSouthToolbar();
-		
-		initializeTimer();
 	}
 	
 	
@@ -491,7 +490,7 @@ public class MineSweeperGUI {
 			gui.remove(mineSweeperBoardPanel);
 		mineSweeperBoardPanel = new JPanel(new GridLayout(gameParameters.numOfRows, gameParameters.numOfColumns));
 		mineSweeperBoardPanel.setBorder(new LineBorder(Color.BLACK));
-		mineSweeperBoardPanel.setPreferredSize(new Dimension(WIDTH, HEIGHT - 100));
+		mineSweeperBoardPanel.setPreferredSize(new Dimension(WIDTH, HEIGHT - 150));
 		gui.add(mineSweeperBoardPanel, BorderLayout.CENTER);
 	}
 	
@@ -580,7 +579,7 @@ public class MineSweeperGUI {
 		mineSweeperBoardPanel.removeAll();
 		
 		initializeGui();
-		
+				
 		//* IMPORTANT: MUST USE THIS! */
 		frame.revalidate();
 		
@@ -633,6 +632,7 @@ public class MineSweeperGUI {
 		setTurnMessage();
 		
 		elapsedSeconds = 0;
+		timer.restart();
 		setRemainingSecondsMessage();
 	}
 	
