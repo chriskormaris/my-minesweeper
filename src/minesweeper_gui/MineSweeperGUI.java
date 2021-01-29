@@ -133,7 +133,7 @@ public class MineSweeperGUI {
 		configureGuiStyle();
 		
 		// Set up the main GUI.
-		gui.setBorder(new EmptyBorder(5, 5, 5, 5));
+		gui.setBorder(new EmptyBorder(0, 0, 0, 0));
 		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
 		
 		initializeGui();
