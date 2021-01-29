@@ -49,7 +49,7 @@ import ai.CNFSubClause;
 import ai.Literal;
 import enumerations.CellContent;
 import enumerations.CellType;
-import enumerations.GameMode;
+import enumerations.PlayerType;
 import enumerations.GuiStyle;
 import minesweeper.Cell;
 import minesweeper.MineSweeperBoard;
@@ -592,7 +592,7 @@ public class MineSweeperGUI {
 		System.out.println("Initial MineSweeper game board!\n");
 		System.out.println(mineSweeperBoard);
 		
-		if (gameParameters.gameMode == GameMode.AI) {
+		if (gameParameters.playerType == PlayerType.AI) {
 			// This is our Knowledge Base (KB).
 	        CNFClause KB = new CNFClause();
 	        
@@ -858,7 +858,7 @@ public class MineSweeperGUI {
 		// For debugging
 		// System.out.println("row: " + row + ", column: " + column);
 		
-		if (gameParameters.enableSounds)
+		if (gameParameters.enableSounds && gameParameters.playerType == PlayerType.HUMAN)
 			Utilities.playSound("click.wav");
 		
 		previousMineSweeperBoards.push(new MineSweeperBoard(mineSweeperBoard));
@@ -883,14 +883,14 @@ public class MineSweeperGUI {
 			mineSweeperBoard.setLandedOnMine(true);
 			drawImageOnButton(button, Constants.MINE_IMG_PATH);
 			
-			if (gameParameters.gameMode == GameMode.AI) {
+			if (gameParameters.playerType == PlayerType.AI) {
 				frame.paint(frame.getGraphics());
 			}
 			
 			probeAllCells();
-			if (gameParameters.gameMode == GameMode.HUMAN) {
+			if (gameParameters.playerType == PlayerType.HUMAN) {
 				gameOver(humanLandedOnMineMessage, "Game Over");
-			} else if (gameParameters.gameMode == GameMode.AI) {
+			} else if (gameParameters.playerType == PlayerType.AI) {
 				gameOver(aiLandedOnMineMessage, "Game Over");
 			}
 		}
@@ -900,9 +900,9 @@ public class MineSweeperGUI {
 		
 		mineSweeperBoard.checkForWin();
 		if (mineSweeperBoard.isWin()) {
-			if (gameParameters.gameMode == GameMode.HUMAN) {
+			if (gameParameters.playerType == PlayerType.HUMAN) {
 				gameOver(humanWinsMessage, "You Win");
-			} else if (gameParameters.gameMode == GameMode.AI) {
+			} else if (gameParameters.playerType == PlayerType.AI) {
 				gameOver(aiWinsMessage, "AI Wins");
 			}
 		}
@@ -918,7 +918,7 @@ public class MineSweeperGUI {
 		// For debugging
 		// System.out.println("row: " + row + ", column: " + column);
 		
-		if (gameParameters.enableSounds)
+		if (gameParameters.enableSounds && gameParameters.playerType == PlayerType.HUMAN)
 			Utilities.playSound("click.wav");
 		
 		previousMineSweeperBoards.push(new MineSweeperBoard(mineSweeperBoard));
@@ -938,9 +938,9 @@ public class MineSweeperGUI {
 		
 		mineSweeperBoard.checkForWin();
 		if (mineSweeperBoard.isWin()) {
-			if (gameParameters.gameMode == GameMode.HUMAN) {
+			if (gameParameters.playerType == PlayerType.HUMAN) {
 				gameOver(humanWinsMessage, "You Win");
-			} else if (gameParameters.gameMode == GameMode.AI) {
+			} else if (gameParameters.playerType == PlayerType.AI) {
 				gameOver(aiWinsMessage, "AI Wins");
 			}
 		}
@@ -959,7 +959,7 @@ public class MineSweeperGUI {
 		// For debugging
 		// System.out.println("row: " + row + ", column: " + column);
 		
-		if (gameParameters.enableSounds && gameParameters.gameMode != GameMode.AI)
+		if (gameParameters.enableSounds && gameParameters.playerType == PlayerType.HUMAN)
 			Utilities.playSound("click.wav");
 		
 		previousMineSweeperBoards.push(new MineSweeperBoard(mineSweeperBoard));
@@ -992,7 +992,7 @@ public class MineSweeperGUI {
 		// For debugging
 		// System.out.println("row: " + row + ", column: " + column);
 		
-		if (gameParameters.enableSounds)
+		if (gameParameters.enableSounds && gameParameters.playerType == PlayerType.HUMAN)
 			Utilities.playSound("click.wav");
 		
 		previousMineSweeperBoards.push(new MineSweeperBoard(mineSweeperBoard));

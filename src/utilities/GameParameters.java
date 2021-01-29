@@ -1,6 +1,6 @@
 package utilities;
 
-import enumerations.GameMode;
+import enumerations.PlayerType;
 import enumerations.GuiStyle;
 
 public class GameParameters {
@@ -15,7 +15,7 @@ public class GameParameters {
 	public GameParameters(GameParameters otherGameParameters) {
 		this.guiStyle = otherGameParameters.guiStyle;
 		this.enableSounds = otherGameParameters.enableSounds;
-		this.gameMode = otherGameParameters.gameMode;
+		this.playerType = otherGameParameters.playerType;
 		// this.cellColor = otherGameParameters.cellColor;
 		// this.probedCellColor = otherGameParameters.probedCellColor;
 		this.numOfRows = otherGameParameters.numOfRows;
@@ -26,11 +26,11 @@ public class GameParameters {
 	}
 	
 	
-	public GameParameters(GuiStyle guiStyle, boolean enableSounds, GameMode gameMode, int numOfRows,
+	public GameParameters(GuiStyle guiStyle, boolean enableSounds, PlayerType playerType, int numOfRows,
 						  int numOfColumns, int numOfMines, int gameOverSeconds, int cellSize) {
 		this.guiStyle = guiStyle;
 		this.enableSounds = enableSounds;
-		this.gameMode = gameMode;
+		this.playerType = playerType;
 		// this.cellColor = cellColor;
 		// this.probedCellColor = probedCellColor;
 		this.numOfRows = numOfRows;
@@ -47,8 +47,8 @@ public class GameParameters {
 	
 	public boolean enableSounds = true;
 		
-	public GameMode gameMode = GameMode.HUMAN;
-	// public static GameMode gameMode = GameMode.AI;
+	public PlayerType playerType = PlayerType.HUMAN;
+	// public static PlayerType playerType = PlayerType.AI;
 	
 	
 	// public Color cellColor = Constants.UNPROBED_CELL_COLOR;

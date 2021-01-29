@@ -1,6 +1,6 @@
 package enumerations;
 
-public enum GameMode {
+public enum PlayerType {
 	HUMAN,
 	AI
 }
