@@ -69,7 +69,7 @@ public class MineSweeperGUI {
 	
 	private final static Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 	
-	private final static int HEIGHT = (int) SCREEN_SIZE.getHeight() - 60;
+	private final static int HEIGHT = (int) SCREEN_SIZE.getHeight() - 100;
 	private final static int WIDTH = HEIGHT + 40;
 	
 	public static JFrame frame = new JFrame(TITLE);
