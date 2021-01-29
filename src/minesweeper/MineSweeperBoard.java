@@ -56,9 +56,12 @@ public class MineSweeperBoard {
     public MineSweeperBoard() {
     	numOfRows = MineSweeperGUI.gameParameters.numOfRows;
     	numOfColumns = MineSweeperGUI.gameParameters.numOfColumns;
-    	
     	numOfMines = MineSweeperGUI.gameParameters.numOfMines;
     	
+    	// System.out.println("numOfRows: " + numOfRows);
+    	// System.out.println("numOfColumns: " + numOfColumns);
+    	// System.out.println("numOfMines: " + numOfMines);
+
     	lastMove = new Move();
 
     	int n1 = numOfRows;
@@ -106,7 +109,7 @@ public class MineSweeperBoard {
         // Add numbers to the cells that have neighbor mines.
         for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
-            	List<Cell> neighborMineCell = getNeighbourCellsForGivenCellContent(gameBoard[i][j], CellContent.MINE);            	
+            	List<Cell> neighborMineCell = getNeighbourCellsOfGivenCellContent(gameBoard[i][j], CellContent.MINE);            	
             	int numOfNeighborMines = neighborMineCell.size();
             	if (numOfNeighborMines > 0 && gameBoard[i][j].getCellContent() != CellContent.MINE) {
             		gameBoard[i][j].setCellContent(CellContent.NUMBER);
@@ -162,7 +165,7 @@ public class MineSweeperBoard {
 				|| move.getCellType() == CellType.QUESTION_MARK) {
 			numOfRemainingFlags = numOfMines - countNumberOfFlaggedCells();
 		}
-
+		
 		turn++;
 	}
     
@@ -309,18 +312,38 @@ public class MineSweeperBoard {
 	}
 	
 	
-	public List<Cell> getAllUnprobedCells() {
+	public List<Cell> getCellsOfGivenCellType(CellType cellType) {
 		List<Cell> unprobedCells = new ArrayList<Cell>();
 		int n1 = numOfRows;
     	int n2 = numOfColumns;
 		for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
-            	if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
+            	if (gameBoard[i][j].getCellType() == cellType) {
             		unprobedCells.add(gameBoard[i][j]);
             	}
             }
 		}
 		return unprobedCells;
+	}
+	
+	public List<Cell> getUnprobedCellsWithLowestMineProbs() {
+		List<Cell> unprobedCellsWithLowestMineProbs = new ArrayList<Cell>();
+    	double lowestMineProbability = 1;
+
+		int n1 = numOfRows;
+    	int n2 = numOfColumns;
+		for (int i=0; i<n1; i++) {
+            for (int j=0; j<n2; j++) {
+            	if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
+            		double cellMineProb = mineProbabilities[gameBoard[i][j].getRow()][gameBoard[i][j].getColumn()];
+            		if (cellMineProb <= lowestMineProbability) {
+            			unprobedCellsWithLowestMineProbs.add(gameBoard[i][j]);
+            			lowestMineProbability = cellMineProb;
+            		}
+            	}
+            }
+		}
+		return unprobedCellsWithLowestMineProbs;
 	}
 	
 	public int countNumberOfFlaggedCells() {
@@ -339,7 +362,7 @@ public class MineSweeperBoard {
 	}
 	
 	
-	public List<Cell> getNeighbourCellsForGivenCellType(Cell cell, CellType cellType) {
+	public List<Cell> getNeighbourCellsOfGivenCellType(Cell cell, CellType cellType) {
 		List<Cell> neighbourCells = new ArrayList<>();
 		
 		int n1 = numOfRows;
@@ -416,7 +439,7 @@ public class MineSweeperBoard {
 	}
 
 	
-	public List<Cell> getNeighbourCellsForGivenCellContent(Cell cell, CellContent cellContent) {
+	public List<Cell> getNeighbourCellsOfGivenCellContent(Cell cell, CellContent cellContent) {
 		List<Cell> neighbourCells = new ArrayList<>();
 		
 		int n1 = numOfRows;
@@ -591,20 +614,22 @@ public class MineSweeperBoard {
 
    		String header = "    ";
    		for (int j=0; j<n2; j++) {
+			String column = String.format("%2d", j);
    			if (j < n2 - 1) {
-   				header += String.valueOf(j) + "   ";
+   				header += column + "  ";
    			} else {
-   				header += String.valueOf(j) + "\n";
+   				header += column + "\n";
    			}
    		}
 		output += header;
 
 		for (int i=0; i<n1; i++) {
-			output += (n1-i-1) + " |";
+			String row = String.format("%2d", n1-i-1);
+			output += row + " |";
 			for (int j=0; j<n2; j++) {
 				output += " " + gameBoard[n1-1-i][j] + " |";
 			}
-			output += " " + (n1-i-1) + "\n";
+			output += " " + row + "\n";
 		}
 		
 		output += header;

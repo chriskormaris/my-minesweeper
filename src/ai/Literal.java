@@ -86,5 +86,10 @@ public class Literal implements Comparable<Literal>
                 b = 1;
             
             return x.getName().compareTo(Name) + a-b;
-    }    
+    }
+    
+    public String toString() {
+    	return (negation ? "not" : "") + Name;
+    }
+    
 }

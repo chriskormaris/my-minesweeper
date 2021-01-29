@@ -6,9 +6,10 @@ public class Constants {
 	
 	private Constants() { }  // Prevents instantiation.
 	
-	public final static double VERSION = 1.5;
+	public final static double VERSION = 1.6;
 	
 	public final static int CELL_PIXEL_SIZE = 64;
+	public final static int SMALL_CELL_PIXEL_SIZE = 24;
 	
 	public final static Color UNPROBED_CELL_COLOR = Color.GRAY;
 	public final static Color PROBED_CELL_COLOR = Color.WHITE;
@@ -20,6 +21,8 @@ public class Constants {
 	
 	public final static int DEFAULT_NUM_OF_MINES = 10;
 	public final static int DEFAULT_GAMEOVER_SECONDS = 100;
+	
+	public final static int AI_MOVE_MILLISECONDS = 250;
 	
 	// NOT USED
 	/*

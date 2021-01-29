@@ -16,6 +16,7 @@ import javax.swing.SpinnerNumberModel;
 
 import enumerations.GameMode;
 import enumerations.GuiStyle;
+import utilities.Constants;
 import utilities.GameParameters;
 
 
@@ -42,18 +43,18 @@ public class SettingsWindow extends JFrame {
 	// private JComboBox<String> cell_color_drop_down;
 	// private JComboBox<String> probed_cell_color_drop_down;
 	
-	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 5, 12, 1);     
+	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 5, 20, 1);     
 	private JSpinner num_of_rows_spinner = new JSpinner(numOfRowsSpinnerModel);
 
-	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 5, 12, 1);     
+	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 5, 20, 1);     
 	private JSpinner num_of_columns_spinner = new JSpinner(numOfColumnsSpinnerModel);
 	
-	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 1, 20, 1);     
+	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 0, 50, 1);     
 	private JSpinner num_of_mines_spinner = new JSpinner(numOfMinesSpinnerModel);
 	
-	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 10, 300, 1);     
+	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 10, 1200, 1);     
 	private JSpinner gameover_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
-
+	
 	private JButton apply;
 	private JButton cancel;
 	
@@ -208,14 +209,13 @@ public class SettingsWindow extends JFrame {
 					GameMode gameMode = GameMode.valueOf(game_mode_drop_down.getSelectedItem().toString().toUpperCase().replace(" ", "_"));
 					int numOfRows = (int) num_of_rows_spinner.getValue();
 					int numOfColumns = (int) num_of_columns_spinner.getValue();
-					// numOfRows = (numOfRows >= 10) ? numOfRows : 10;
-					// numOfColumns = (numOfColumns >=10) ? numOfRows : 10;
 					int numOfMines = (int) num_of_mines_spinner.getValue();
 					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
-
+					int cellSize = (numOfRows <= 12 || numOfColumns <= 12) ? Constants.CELL_PIXEL_SIZE : Constants.SMALL_CELL_PIXEL_SIZE;
+					
 					// Change game parameters based on the settings.
 					MineSweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds, 
-							gameMode, numOfRows, numOfColumns, numOfMines, gameOverSeconds); 
+							gameMode, numOfRows, numOfColumns, numOfMines, gameOverSeconds, cellSize); 
 					
 					JOptionPane.showMessageDialog(MineSweeperGUI.frame,
 							"Game settings have been changed.\nThe changes will be applied in the next new game.",
