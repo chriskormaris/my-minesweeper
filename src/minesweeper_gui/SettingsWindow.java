@@ -52,7 +52,7 @@ public class SettingsWindow extends JFrame {
 	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 0, 100, 1);     
 	private JSpinner num_of_mines_spinner = new JSpinner(numOfMinesSpinnerModel);
 	
-	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 10, 1200, 1);     
+	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 0, 1200, 1);     
 	private JSpinner gameover_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
 	
 	private JButton apply;

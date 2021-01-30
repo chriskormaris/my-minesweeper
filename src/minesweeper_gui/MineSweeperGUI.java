@@ -133,7 +133,15 @@ public class MineSweeperGUI {
 		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
 		
 		initializeGui();
-		initializeTimer();
+		
+		if (gameParameters.playerType == PlayerType.HUMAN && gameParameters.gameOverSeconds != 0) {
+			initializeTimer();
+		} else {
+			if (timer != null) {
+				elapsedSeconds = 0;
+				timer.stop();
+			}
+		}
 		
 		frame.add(getGui());
 		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -331,8 +339,12 @@ public class MineSweeperGUI {
 
 	
 	private static void setRemainingSecondsMessage() {
-		int remainingSeconds = gameParameters.gameOverSeconds - elapsedSeconds;
-		remainingSecondsLabel.setText("Elapsed seconds: " + elapsedSeconds + ", Remaining seconds: " + remainingSeconds);
+		if (gameParameters.playerType == PlayerType.HUMAN && gameParameters.gameOverSeconds != 0) {
+			int remainingSeconds = gameParameters.gameOverSeconds - elapsedSeconds;
+			remainingSecondsLabel.setText("Elapsed seconds: " + elapsedSeconds + ", Remaining seconds: " + remainingSeconds);
+		} else {
+			remainingSecondsLabel.setText("");
+		}
 	}
 	
 	private static void setTurnMessage() {
@@ -444,9 +456,9 @@ public class MineSweeperGUI {
 		timer = new Timer(1000, new ActionListener(){
 		    public void actionPerformed(ActionEvent e) {
 		    	if (!mineSweeperBoard.isTerminalState()) {
-			    	if (gameParameters.gameOverSeconds - elapsedSeconds == 0) {
+			    	if (gameParameters.gameOverSeconds - elapsedSeconds == 0 && gameParameters.gameOverSeconds > 0) {
 			        	mineSweeperBoard.setTimeUp(true);
-			        	gameOver(outOfTimeMessage, "Out Of Time");
+			        	gameOver(outOfTimeMessage, "Out of Time");
 			        }
 			        setRemainingSecondsMessage();
 			        elapsedSeconds++;
@@ -481,7 +493,11 @@ public class MineSweeperGUI {
 		southTools.setFloatable(false);
 		gui.add(southTools, BorderLayout.SOUTH);
 		remainingSecondsLabel = new JLabel();
-		remainingSecondsLabel.setText("Elapsed seconds: 0, Remaining seconds: " + gameParameters.gameOverSeconds);
+		if (gameParameters.playerType == PlayerType.HUMAN && gameParameters.gameOverSeconds != 0) {
+			remainingSecondsLabel.setText("Elapsed seconds: 0, Remaining seconds: " + gameParameters.gameOverSeconds);
+		} else {
+			remainingSecondsLabel.setText("");
+		}
 		southTools.add(remainingSecondsLabel);
 	}
 
