@@ -697,7 +697,7 @@ public class MineSweeperGUI {
         
         if (cellToProbeOrFlag == null) {
         	List<Cell> unprobedCellsWithLowestMineProbs = mineSweeperBoard.getUnprobedCellsWithLowestMineProbs();
-        	        	
+        	
         	Random r = new Random();
         	int randomNumber = r.nextInt(unprobedCellsWithLowestMineProbs.size());
         	
