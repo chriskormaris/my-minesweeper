@@ -14,7 +14,7 @@ public class Constants {
 
 	public final static int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 100;
 	public final static int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
-	public final static int WIDE_WIDTH = (int) SCREEN_SIZE.getWidth() - (int) SCREEN_SIZE.getWidth() / 3;
+	public final static int WIDE_WIDTH = (int) SCREEN_SIZE.getWidth() - (int) SCREEN_SIZE.getWidth() / 4;
 	
 	public final static int CELL_PIXEL_SIZE = 64;
 	public final static int SMALL_CELL_PIXEL_SIZE = 24;
