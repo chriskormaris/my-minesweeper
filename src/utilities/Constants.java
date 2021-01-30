@@ -1,12 +1,20 @@
 package utilities;
 
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Toolkit;
 
 public class Constants {
 	
 	private Constants() { }  // Prevents instantiation.
 	
 	public final static double VERSION = 2.0;
+
+	public final static Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+
+	public final static int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 100;
+	public final static int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
+	public final static int WIDE_WIDTH = (int) SCREEN_SIZE.getWidth() - (int) SCREEN_SIZE.getWidth() / 3;
 	
 	public final static int CELL_PIXEL_SIZE = 64;
 	public final static int SMALL_CELL_PIXEL_SIZE = 24;
