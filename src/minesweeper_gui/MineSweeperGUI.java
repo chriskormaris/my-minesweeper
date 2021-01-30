@@ -331,7 +331,8 @@ public class MineSweeperGUI {
 
 	
 	private static void setRemainingSecondsMessage() {
-    	remainingSecondsLabel.setText("Remaining seconds: " + (gameParameters.gameOverSeconds - elapsedSeconds));
+		int remainingSeconds = gameParameters.gameOverSeconds - elapsedSeconds;
+		remainingSecondsLabel.setText("Elapsed seconds: " + elapsedSeconds + ", Remaining seconds: " + remainingSeconds);
 	}
 	
 	private static void setTurnMessage() {
@@ -480,7 +481,7 @@ public class MineSweeperGUI {
 		southTools.setFloatable(false);
 		gui.add(southTools, BorderLayout.SOUTH);
 		remainingSecondsLabel = new JLabel();
-    	remainingSecondsLabel.setText("Remaining seconds: " + gameParameters.gameOverSeconds);
+		remainingSecondsLabel.setText("Elapsed seconds: 0, Remaining seconds: " + gameParameters.gameOverSeconds);
 		southTools.add(remainingSecondsLabel);
 	}
 
