@@ -43,13 +43,13 @@ public class SettingsWindow extends JFrame {
 	// private JComboBox<String> cell_color_drop_down;
 	// private JComboBox<String> probed_cell_color_drop_down;
 	
-	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 5, 20, 1);     
+	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 5, 16, 1);     
 	private JSpinner num_of_rows_spinner = new JSpinner(numOfRowsSpinnerModel);
 
-	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 5, 20, 1);     
+	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 5, 30, 1);     
 	private JSpinner num_of_columns_spinner = new JSpinner(numOfColumnsSpinnerModel);
 	
-	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 0, 50, 1);     
+	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 0, 100, 1);     
 	private JSpinner num_of_mines_spinner = new JSpinner(numOfMinesSpinnerModel);
 	
 	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 10, 1200, 1);     
@@ -122,12 +122,15 @@ public class SettingsWindow extends JFrame {
 		
 		player_type_drop_down = new JComboBox<String>();
 		player_type_drop_down.addItem("Human");
-		player_type_drop_down.addItem("AI");
-
+		player_type_drop_down.addItem("Fast AI");
+		player_type_drop_down.addItem("Slow Safe AI");
+		
 		if (selectedPlayerType == PlayerType.HUMAN)
 			player_type_drop_down.setSelectedIndex(0);
-		else if (selectedPlayerType == PlayerType.AI)
+		else if (selectedPlayerType == PlayerType.FAST_AI)
 			player_type_drop_down.setSelectedIndex(1);
+		else if (selectedPlayerType == PlayerType.SLOW_SAFE_AI)
+			player_type_drop_down.setSelectedIndex(2);
 		
 		
 		// cell_color_drop_down = new JComboBox<String>();

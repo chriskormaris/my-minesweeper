@@ -69,7 +69,9 @@ public class MineSweeperGUI {
 	private final static Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 	
 	private final static int HEIGHT = (int) SCREEN_SIZE.getHeight() - 100;
-	private final static int WIDTH = HEIGHT + 40;
+	// private final static int WIDTH = HEIGHT + 40;
+	// private final static int WIDTH = (int) SCREEN_SIZE.getHeight() + 100;
+	private final static int WIDTH = (int) SCREEN_SIZE.getWidth() - (int) SCREEN_SIZE.getWidth() / 3;
 	
 	public static JFrame frame = new JFrame(TITLE);
 	public static JPanel gui = new JPanel();
@@ -591,7 +593,10 @@ public class MineSweeperGUI {
 		System.out.println("Initial MineSweeper game board!\n");
 		System.out.println(mineSweeperBoard);
 		
-		if (gameParameters.playerType == PlayerType.AI) {
+		if (gameParameters.playerType != PlayerType.HUMAN) {
+			elapsedSeconds = 0;
+			timer.stop();
+			
 			// This is our Knowledge Base (KB).
 	        CNFClause KB = new CNFClause();
 	        
@@ -637,6 +642,8 @@ public class MineSweeperGUI {
 	
 	
 	public static void gameOver(String message, String title) {
+		timer.stop();
+		
 		int dialogResult = JOptionPane.showConfirmDialog(gui, message, title, JOptionPane.YES_NO_OPTION);
 		// System.out.println("dialogResult:" + dialogResult);
 		if (dialogResult == JOptionPane.YES_OPTION) {
@@ -654,9 +661,9 @@ public class MineSweeperGUI {
 	
 	
 	// Gets called after the human player makes a move.
-	// It makes a random or logical AI move, depending on the knowledge base.
+	// It makes a random or logical AI move, depending on the Knowledge Base.
 	public static void aiMove(CNFClause KB) {
-        Cell cellToProbeOrFlag = getLiteralForCellToProbeOrFlag(KB);
+        Cell cellToProbeOrFlag = getCellToProbeOrFlag(KB);
         
         int row = -1, column = -1;
         if (cellToProbeOrFlag != null) {
@@ -687,7 +694,7 @@ public class MineSweeperGUI {
         
         updateMineProbabilities();
         
-        extractCNFSubClauses(KB);
+        constructKnowldedgeBase(KB);
 		
         // Print the Knowledge Base (KB).
         /*
@@ -701,7 +708,7 @@ public class MineSweeperGUI {
 	
 
 	// Check for mine cells or safe cells.
-	private static Cell getLiteralForCellToProbeOrFlag(CNFClause KB) {
+	private static Cell getCellToProbeOrFlag(CNFClause KB) {
 		// First, randomize the array indices.
 		List<Integer> is = new ArrayList<Integer>();
         for (int i=0; i<gameParameters.numOfRows; i++) {
@@ -729,29 +736,31 @@ public class MineSweeperGUI {
 					Literal notXk = new Literal("X" + number, true);
 					
 					if (KB.containsLiteral(Xk)) {
+						// System.out.println("Extracted literal: X" + number);
 						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
 						cell.setCellType(CellType.FLAGGED);
-						// System.out.println("X" + number);
 						return cell;
 					} else if (KB.containsLiteral(notXk)) {
+						// System.out.println("Extracted literal: notX" + number);
 						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
 						cell.setCellType(CellType.PROBED);
-						// System.out.println("notX" + number);
 						return cell;
 					}
 					
-					// We run the PL resolution algorithm to determine if the literal
-					// can be inferred from our knowledge base.
-					else if (Utilities.PL_Resolution(KB, Xk)) {
-						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
-						cell.setCellType(CellType.FLAGGED);
-						// System.out.println("X" + number);
-						return cell;
-					} else if (Utilities.PL_Resolution(KB, notXk)) {
-						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
-						cell.setCellType(CellType.PROBED);
-						// System.out.println("notX" + number);
-						return cell;
+					if (gameParameters.playerType == PlayerType.SLOW_SAFE_AI) {
+						// We run the PL resolution algorithm to determine if the literal
+						// can be inferred from our Knowledge Base.
+						if (Utilities.PL_Resolution(KB, Xk)) {
+							// System.out.println("Extracted literal with PL resolution: X" + number);
+							Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
+							cell.setCellType(CellType.FLAGGED);
+							return cell;
+						} else if (Utilities.PL_Resolution(KB, notXk)) {
+							// System.out.println("Extracted literal with PL resolution: notX" + number);
+							Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
+							cell.setCellType(CellType.PROBED);
+							return cell;
+						}
 					}
 					
 				}
@@ -763,13 +772,15 @@ public class MineSweeperGUI {
 	}
 	
 
-	// It extracts the CNF sub clauses that are produced from the new RPOBED cells. 
+	// It constructs the CNF sub clauses that are produced from the new RPOBED cells
+	// and add them to the Knowledge Base (KB) CNFClause.
 	// "Xk" is a literal that means that a mine certainly exists in the k-th cell.
-	private static void extractCNFSubClauses(CNFClause KB) {		
-
+	// "notXk" is a literal that means that the k-th cell is certainly safe.
+	private static void constructKnowldedgeBase(CNFClause KB) {
+		
 		for (int i=0; i<gameParameters.numOfRows; i++) {
 			for (int j=0; j<gameParameters.numOfColumns; j++) {
-
+				
             	Cell currentCell = mineSweeperBoard.getGameBoard()[i][j];
             	
 				List<Cell> unprobedNeighbourCells = mineSweeperBoard.getNeighbourCellsOfGivenCellType(currentCell, CellType.UNPROBED);
@@ -782,7 +793,7 @@ public class MineSweeperGUI {
 						
 					// System.out.println("Setting literals for i: " + i + ", j: " + j);
 					
-    				setCNFSubClausesForNeighbourCells(KB, currentCell.getValue(), unprobedNeighbourCells, flaggedNeighbourCells);
+    				constructCNFSubClausesForNeighbourCells(KB, currentCell.getValue(), unprobedNeighbourCells, flaggedNeighbourCells);
     				
     				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
     				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
@@ -804,18 +815,11 @@ public class MineSweeperGUI {
 
 
 	// Here are the cases that determine if the neighbours of a cell have a mine or not.
-	private static void setCNFSubClausesForNeighbourCells(CNFClause KB, int cellValue, List<Cell> unprobedNeighbourCells,
+	private static void constructCNFSubClausesForNeighbourCells(CNFClause KB, int cellValue, List<Cell> unprobedNeighbourCells,
 			List<Cell> flaggedNeighbourCells) {
 		
-		boolean minesExist = false;
-		
-		int i = 0;
-		while (i<cellValue && !minesExist) {
-			if (unprobedNeighbourCells.size() == cellValue - i && flaggedNeighbourCells.size() == i) {
-				minesExist = true;
-			}
-			i++;
-		}
+		boolean minesExist = (unprobedNeighbourCells.size() + flaggedNeighbourCells.size() == cellValue)
+								&& flaggedNeighbourCells.size() != cellValue;
 		
 		// Set the literals for mine cells.
 		if (minesExist) {
@@ -839,8 +843,8 @@ public class MineSweeperGUI {
 				KB.getSubclauses().add(subClause);
 			}
 		}
-		// In the final case, we construct A CNF subclause with all the UNPROBED neighbour cells.
-		else {
+		// In the final case, we add in the KB a CNF subclause with all the UNPROBED neighbour cells.
+		else if (gameParameters.playerType == PlayerType.SLOW_SAFE_AI) {
 			CNFSubClause subClause = new CNFSubClause();
 			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
 				int number = unprobedNeighbourCell.getRow() * gameParameters.numOfColumns + unprobedNeighbourCell.getColumn();
@@ -907,14 +911,14 @@ public class MineSweeperGUI {
 			mineSweeperBoard.setLandedOnMine(true);
 			drawImageOnButton(button, Constants.MINE_IMG_PATH);
 			
-			if (gameParameters.playerType == PlayerType.AI) {
+			if (gameParameters.playerType != PlayerType.HUMAN) {
 				frame.paint(frame.getGraphics());
 			}
 			
 			probeAllCells();
 			if (gameParameters.playerType == PlayerType.HUMAN) {
 				gameOver(humanLandedOnMineMessage, "Game Over");
-			} else if (gameParameters.playerType == PlayerType.AI) {
+			} else {
 				gameOver(aiLandedOnMineMessage, "Game Over");
 			}
 		}
@@ -926,7 +930,7 @@ public class MineSweeperGUI {
 		if (mineSweeperBoard.isWin()) {
 			if (gameParameters.playerType == PlayerType.HUMAN) {
 				gameOver(humanWinsMessage, "You Win");
-			} else if (gameParameters.playerType == PlayerType.AI) {
+			} else {
 				gameOver(aiWinsMessage, "AI Wins");
 			}
 		}
@@ -964,7 +968,7 @@ public class MineSweeperGUI {
 		if (mineSweeperBoard.isWin()) {
 			if (gameParameters.playerType == PlayerType.HUMAN) {
 				gameOver(humanWinsMessage, "You Win");
-			} else if (gameParameters.playerType == PlayerType.AI) {
+			} else {
 				gameOver(aiWinsMessage, "AI Wins");
 			}
 		}

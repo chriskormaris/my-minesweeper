@@ -98,8 +98,8 @@ public class Utilities {
    	}
    	
    	
-   	// The resolution algorithm.
-    // This resolution checks whether we can infer a literal from our knowledge base.
+   	// The Propositional Logic (PL) Resolution algorithm.
+    // This resolution checks whether we can infer a literal from our Knowledge Base (KB).
     public static boolean PL_Resolution(CNFClause KB, Literal a) {
         // We create a CNFClause that contains all the clauses of our Knowledge Base
         CNFClause clauses = new CNFClause();
@@ -116,7 +116,7 @@ public class Utilities {
         
         boolean stop = false;
         // int step = 1;
-        // We will try resolution till either we reach a contradiction or cannot produce any new clauses
+        // We will try resolution till either we reach a contradiction or cannot produce any new clauses.
         while (!stop) {
             Vector<CNFSubClause> newsubclauses = new Vector<CNFSubClause>();
             Vector<CNFSubClause> subclauses = clauses.getSubclauses();
