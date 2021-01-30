@@ -704,12 +704,12 @@ public class MineSweeperGUI {
 	private static Cell getLiteralForCellToProbeOrFlag(CNFClause KB) {
 		// First, randomize the array indices.
 		List<Integer> is = new ArrayList<Integer>();
-        for (int i=0; i<(int) gameParameters.numOfRows; i++) {
+        for (int i=0; i<gameParameters.numOfRows; i++) {
         	is.add(i);
         }
         Collections.shuffle(is);
         List<Integer> js = new ArrayList<Integer>();
-        for (int j=0; j<(int) gameParameters.numOfColumns; j++) {
+        for (int j=0; j<gameParameters.numOfColumns; j++) {
         	js.add(j);
         }
         Collections.shuffle(js);
@@ -723,22 +723,38 @@ public class MineSweeperGUI {
 					int number = i * gameParameters.numOfColumns + j;
 					
 					// A mine certainly exists on (i, j).
-					Literal Xij = new Literal("X" + number, false);
+					Literal Xk = new Literal("X" + number, false);
 					
 					// A mine certainly does not exist on (i, j).
-					Literal notXij = new Literal("X" + number, true);
+					Literal notXk = new Literal("X" + number, true);
 					
-					if (KB.containsLiteral(Xij)) {
+					if (KB.containsLiteral(Xk)) {
 						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
 						cell.setCellType(CellType.FLAGGED);
 						// System.out.println("X" + number);
 						return cell;
-					} else if (KB.containsLiteral(notXij)) {
+					} else if (KB.containsLiteral(notXk)) {
 						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
 						cell.setCellType(CellType.PROBED);
 						// System.out.println("notX" + number);
 						return cell;
 					}
+					
+					// We run the PL resolution algorithm to determine if the literal
+					// can be inferred from our knowledge base.
+					/*
+					else if (Utilities.PL_Resolution(KB, Xk)) {
+						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
+						cell.setCellType(CellType.FLAGGED);
+						// System.out.println("X" + number);
+						return cell;
+					} else if (Utilities.PL_Resolution(KB, notXk)) {
+						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
+						cell.setCellType(CellType.PROBED);
+						// System.out.println("notX" + number);
+						return cell;
+					}
+					*/
 					
 				}
 				
@@ -750,7 +766,7 @@ public class MineSweeperGUI {
 	
 
 	// It extracts the CNF sub clauses that are produced from the new RPOBED cells. 
-	// "Xij" is a literal that means that a mine certainly exists in row "i" and column "j".
+	// "Xk" is a literal that means that a mine certainly exists in the k-th cell.
 	private static void extractCNFSubClauses(CNFClause KB) {		
 
 		for (int i=0; i<gameParameters.numOfRows; i++) {
@@ -768,7 +784,7 @@ public class MineSweeperGUI {
 						
 					// System.out.println("Setting literals for i: " + i + ", j: " + j);
 					
-    				setNeighbourLiterals(KB, currentCell.getValue(), unprobedNeighbourCells, flaggedNeighbourCells);
+    				setNeighbourCNFSubClauses(KB, currentCell.getValue(), unprobedNeighbourCells, flaggedNeighbourCells);
     				
     				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
     				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
@@ -790,7 +806,7 @@ public class MineSweeperGUI {
 
 
 	// Here are the cases that determine if the neighbours of a cell have a mine or not.
-	private static void setNeighbourLiterals(CNFClause KB, int cellValue, List<Cell> unprobedNeighbourCells,
+	private static void setNeighbourCNFSubClauses(CNFClause KB, int cellValue, List<Cell> unprobedNeighbourCells,
 			List<Cell> flaggedNeighbourCells) {
 		
 		boolean minesExist = false;
@@ -808,9 +824,9 @@ public class MineSweeperGUI {
 			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
 				int number = unprobedNeighbourCell.getRow() * gameParameters.numOfColumns + unprobedNeighbourCell.getColumn();
 				String literalName = "X" + number;
-				Literal Xij = new Literal(literalName, false);
+				Literal Xk = new Literal(literalName, false);
 				CNFSubClause subClause = new CNFSubClause();
-				subClause.getLiterals().add(Xij);
+				subClause.getLiterals().add(Xk);
 				KB.getSubclauses().add(subClause);
 			}
 		} 
@@ -819,9 +835,20 @@ public class MineSweeperGUI {
 			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
 				int number = unprobedNeighbourCell.getRow() * gameParameters.numOfColumns + unprobedNeighbourCell.getColumn();
 				String literalName = "X" + number;
-				Literal notXij = new Literal(literalName, true);
+				Literal notXk = new Literal(literalName, true);
 				CNFSubClause subClause = new CNFSubClause();
-				subClause.getLiterals().add(notXij);
+				subClause.getLiterals().add(notXk);
+				KB.getSubclauses().add(subClause);
+			}
+		}
+		// In the final case, we construct A CNF subclause with all the UNPROBED neighbour cells.
+		else {
+			CNFSubClause subClause = new CNFSubClause();
+			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
+				int number = unprobedNeighbourCell.getRow() * gameParameters.numOfColumns + unprobedNeighbourCell.getColumn();
+				String literalName = "X" + number;
+				Literal Xk = new Literal(literalName, false);
+				subClause.getLiterals().add(Xk);
 				KB.getSubclauses().add(subClause);
 			}
 		}
