@@ -361,8 +361,10 @@ public class MineSweeperGUI {
 			setNumOfRemainingFlagsMessage();
 			setTurnMessage();
 			
-			elapsedSeconds = 0;
-			timer.restart();
+			if (gameParameters.playerType == PlayerType.HUMAN) {
+				elapsedSeconds = 0;
+				timer.restart();
+			}
 
 			if (previousMineSweeperBoards.isEmpty()) {
 				undoItem.setEnabled(false);
@@ -402,8 +404,10 @@ public class MineSweeperGUI {
 			setNumOfRemainingFlagsMessage();
 			setTurnMessage();
 			
-			elapsedSeconds = 0;
-			timer.restart();
+			if (gameParameters.playerType == PlayerType.HUMAN) {
+				elapsedSeconds = 0;
+				timer.restart();
+			}
 			
 			if (undoItem != null)
 				undoItem.setEnabled(true);
