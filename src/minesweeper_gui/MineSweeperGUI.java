@@ -742,7 +742,6 @@ public class MineSweeperGUI {
 					
 					// We run the PL resolution algorithm to determine if the literal
 					// can be inferred from our knowledge base.
-					/*
 					else if (Utilities.PL_Resolution(KB, Xk)) {
 						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
 						cell.setCellType(CellType.FLAGGED);
@@ -754,7 +753,6 @@ public class MineSweeperGUI {
 						// System.out.println("notX" + number);
 						return cell;
 					}
-					*/
 					
 				}
 				
@@ -784,7 +782,7 @@ public class MineSweeperGUI {
 						
 					// System.out.println("Setting literals for i: " + i + ", j: " + j);
 					
-    				setNeighbourCNFSubClauses(KB, currentCell.getValue(), unprobedNeighbourCells, flaggedNeighbourCells);
+    				setCNFSubClausesForNeighbourCells(KB, currentCell.getValue(), unprobedNeighbourCells, flaggedNeighbourCells);
     				
     				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
     				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
@@ -806,7 +804,7 @@ public class MineSweeperGUI {
 
 
 	// Here are the cases that determine if the neighbours of a cell have a mine or not.
-	private static void setNeighbourCNFSubClauses(CNFClause KB, int cellValue, List<Cell> unprobedNeighbourCells,
+	private static void setCNFSubClausesForNeighbourCells(CNFClause KB, int cellValue, List<Cell> unprobedNeighbourCells,
 			List<Cell> flaggedNeighbourCells) {
 		
 		boolean minesExist = false;
@@ -849,8 +847,8 @@ public class MineSweeperGUI {
 				String literalName = "X" + number;
 				Literal Xk = new Literal(literalName, false);
 				subClause.getLiterals().add(Xk);
-				KB.getSubclauses().add(subClause);
 			}
+			KB.getSubclauses().add(subClause);
 		}
 	}
 	
