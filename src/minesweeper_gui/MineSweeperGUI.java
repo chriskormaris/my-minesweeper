@@ -966,7 +966,7 @@ public class MineSweeperGUI {
 	public static void placeFlag(int row, int column) {
 		if (mineSweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED)
 			return;
-
+		
 		// For debugging
 		// System.out.println("row: " + row + ", column: " + column);
 		
