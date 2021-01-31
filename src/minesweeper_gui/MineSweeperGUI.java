@@ -98,6 +98,7 @@ public class MineSweeperGUI {
 	
 	private static JMenu helpMenu;
 	private static JMenuItem howToPlayItem;
+	private static JMenuItem aiItem;
 	private static JMenuItem aboutItem;
 	
 	// The position (0, 0) of the "mineSweeperBoard.getGameBoard()" is the lower left button 
@@ -193,6 +194,7 @@ public class MineSweeperGUI {
 		
 		helpMenu = new JMenu("Help");
 		howToPlayItem = new JMenuItem("How to Play");
+		aiItem = new JMenuItem("Artificial Intelligence");
 		aboutItem = new JMenuItem("About");
 
 		undoItem.setEnabled(false);
@@ -276,15 +278,22 @@ public class MineSweeperGUI {
 			public void actionPerformed(ActionEvent e) {
 				JOptionPane.showMessageDialog(null,
 						"Play the traditional MineSweeper game, on a 10x10, or 16x30 dimension board (or with other dimensions of your choice).\n"
-						+ "You goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!\n"
-						+ "Also, I've implemented an AI algorithm that uses Propositional Logic with subclauses in CNF, to win the game.\n"
+						+ "You goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!",
+						"How to Play", JOptionPane.INFORMATION_MESSAGE);
+			}
+		});
+		
+		aiItem.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(null,
+						"I've implemented an AI algorithm that uses Propositional Logic with subclauses in CNF, to win the game.\n"
 						+ "There are two options for the AI:\n"
 						+ "1) A fast AI approach with slightly lower win probability.\n"
 						+ "It just searches the Knowldegde Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
 						+ "2) A slow and safer AI approach with a bigger win probability.\n"
 						+ "The difference is that is applies PL resolution on all the cells of the board.\n"
 						+ "The PL resolution algorithm is slow, thus the AI takes longer to make a move.",
-						"How to Play", JOptionPane.INFORMATION_MESSAGE);
+						"Artificial Intelligence", JOptionPane.INFORMATION_MESSAGE);
 			}
 		});
 		
@@ -323,6 +332,7 @@ public class MineSweeperGUI {
 		fileMenu.add(exitItem);
 		
 		helpMenu.add(howToPlayItem);
+		helpMenu.add(aiItem);
 		helpMenu.add(aboutItem);
 
 		menuBar.add(fileMenu);
