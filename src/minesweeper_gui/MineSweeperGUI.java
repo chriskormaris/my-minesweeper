@@ -636,7 +636,7 @@ public class MineSweeperGUI {
 		
 		configureGuiStyle();
 		
-		/* If running "ChessGUI.java", you must use this! */
+		/* This is not necessarily needed! */
 		mineSweeperBoardPanel.removeAll();
 		
 		initializeGui();
@@ -644,8 +644,8 @@ public class MineSweeperGUI {
 		//* IMPORTANT: MUST USE THIS! */
 		frame.revalidate();
 		
-		// if (!buttonsEnabled)
-		//	enableChessBoardButtons();
+		if (!buttonsEnabled)
+			enableMineSweeperBoardSquares();
 		
 		restoreDefaultValues();
 				
@@ -948,8 +948,7 @@ public class MineSweeperGUI {
 	}
 	
 	
-	// It inserts the given chessPiece to the given position on the board
-	// (both the data structure and the GUI)
+	// It probes and displays the cell with the given coordinates, on the MineSweeper board.
 	public static void probeCell(int row, int column) {
 		if (mineSweeperBoard.getGameBoard()[row][column].getCellType() != CellType.UNPROBED)
 			return;
