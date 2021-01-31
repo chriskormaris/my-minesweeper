@@ -572,7 +572,13 @@ public class MineSweeperGUI {
 				// button.setRolloverEnabled(true);
 				// button.setOpaque(false);
 				
-				button.setBorder(BorderFactory.createLineBorder(Constants.CELL_BORDER_COLOR));
+				button.setBorder(BorderFactory.createRaisedBevelBorder());
+				// button.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED));
+				// button.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
+				// button.setBorder(BorderFactory.createEtchedBorder(Color.LIGHT_GRAY, Color.YELLOW));
+				// button.setBorder(BorderFactory.createLineBorder(Constants.CELL_BORDER_COLOR));
+				// button.setBorder(BorderFactory.createLineBorder(Constants.CELL_BORDER_COLOR, 4));
+				// button.setBorder(BorderFactory.createDashedBorder(null));
 				
 				int row = gameParameters.numOfRows - 1 - i;
 				int column = j;
