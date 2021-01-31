@@ -85,6 +85,7 @@ public class MineSweeperGUI {
 	public static JButton[][] mineSweeperBoardSquares;
 	
 	private static JMenuBar menuBar;
+	
 	private static JMenu fileMenu;
 	private static JMenuItem newGameItem;
 	private static JMenuItem undoItem;
@@ -93,8 +94,11 @@ public class MineSweeperGUI {
 	private static JMenuItem settingsItem;
 	private static JMenuItem saveCheckpointItem;
 	private static JMenuItem loadCheckpointItem;
-	private static JMenuItem aboutItem;
 	private static JMenuItem exitItem;
+	
+	private static JMenu helpMenu;
+	private static JMenuItem howToPlayItem;
+	private static JMenuItem aboutItem;
 	
 	// The position (0, 0) of the "mineSweeperBoard.getGameBoard()" is the lower left button 
 	// of the JButton array "mineSweeperBoardSquares".
@@ -176,6 +180,7 @@ public class MineSweeperGUI {
 		frame.setIconImage(icon);
 		
 		menuBar = new JMenuBar();
+		
 		fileMenu = new JMenu("File");
 		newGameItem = new JMenuItem("New Game");
 		undoItem = new JMenuItem("Undo");
@@ -184,9 +189,12 @@ public class MineSweeperGUI {
 		settingsItem = new JMenuItem("Preferences");
 		saveCheckpointItem = new JMenuItem("Save Checkpoint");
 		loadCheckpointItem = new JMenuItem("Load Checkpoint");
-		aboutItem = new JMenuItem("About");
 		exitItem = new JMenuItem("Exit");
 		
+		helpMenu = new JMenu("Help");
+		howToPlayItem = new JMenuItem("How to Play");
+		aboutItem = new JMenuItem("About");
+
 		undoItem.setEnabled(false);
 		redoItem.setEnabled(false);
 		
@@ -257,13 +265,34 @@ public class MineSweeperGUI {
 			}
 
 		});
+
+		exitItem.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				System.exit(0);
+			}
+		});
+		
+		howToPlayItem.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(null,
+						"Play the traditional MineSweeper game, on a 10x10, or 16x30 dimension board (or with other dimensions of your choice).\n"
+						+ "You goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!\n"
+						+ "Also, I've implemented an AI algorithm that uses Propositional Logic with subclauses in CNF, to win the game.\n"
+						+ "There are two options for the AI:\n"
+						+ "1) A fast AI approach with slightly lower win probability.\n"
+						+ "It just searches the Knowldegde Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
+						+ "2) A slow and safer AI approach with a bigger win probability.\n"
+						+ "The difference is that is applies PL resolution on all the cells of the board.\n"
+						+ "The PL resolution algorithm is slow, thus the AI takes longer to make a move.",
+						"How to Play", JOptionPane.INFORMATION_MESSAGE);
+			}
+		});
 		
 		aboutItem.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JLabel label = new JLabel("<html>A traditional minesweeper game.<br>"
-						+ "AI that uses CNF expressions has been implemented.<br>"
-						+ "© Created by: Christos Kormaris, Athens 2021<br>"
-						+ "Version " + Constants.VERSION + "</html>");
+				String message = "A traditional minesweeper game.\n"
+						+ "© Created by: Christos Kormaris, Athens 2021\n"
+						+ "Version " + Constants.VERSION;
 				
 				BufferedImage img = null;
 				try {
@@ -280,13 +309,7 @@ public class MineSweeperGUI {
 						gameParameters.cellSize, gameParameters.cellSize, Image.SCALE_SMOOTH);
 				ImageIcon icon = new ImageIcon(dimg);
 				
-				JOptionPane.showMessageDialog(frame, label, "About", JOptionPane.PLAIN_MESSAGE, icon);
-			}
-		});
-		
-		exitItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				System.exit(0);
+				JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, icon);
 			}
 		});
 		
@@ -297,10 +320,13 @@ public class MineSweeperGUI {
 		fileMenu.add(settingsItem);
 		fileMenu.add(saveCheckpointItem);
 		fileMenu.add(loadCheckpointItem);
-		fileMenu.add(aboutItem);
 		fileMenu.add(exitItem);
 		
+		helpMenu.add(howToPlayItem);
+		helpMenu.add(aboutItem);
+
 		menuBar.add(fileMenu);
+		menuBar.add(helpMenu);
 		
 		frame.setJMenuBar(menuBar);
 		
