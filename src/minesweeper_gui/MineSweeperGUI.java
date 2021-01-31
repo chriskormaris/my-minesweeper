@@ -855,16 +855,6 @@ public class MineSweeperGUI {
 					
     				constructCNFSubClausesForNeighbourCells(KB, currentCell.getValue(), unprobedNeighbourCells, flaggedNeighbourCells);
     				
-    				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
-    				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
-    				int cellValue = currentCell.getValue();
-    				for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
-    					int row = unprobedNeighbourCell.getRow();
-    					int column = unprobedNeighbourCell.getColumn();
-    					mineSweeperBoard.getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighbourCells.size())
-    							/ unprobedNeighbourCells.size();
-    				}
-    				
 				}
 				
 			}
@@ -884,33 +874,54 @@ public class MineSweeperGUI {
 		// Set the literals for mine cells.
 		if (minesExist) {
 			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
-				int number = unprobedNeighbourCell.getRow() * gameParameters.numOfColumns + unprobedNeighbourCell.getColumn();
+				int row = unprobedNeighbourCell.getRow();
+				int column = unprobedNeighbourCell.getColumn();
+				int number = row * gameParameters.numOfColumns + column;
 				String literalName = "X" + number;
 				Literal Xk = new Literal(literalName, false);
 				CNFSubClause subClause = new CNFSubClause();
 				subClause.getLiterals().add(Xk);
 				KB.getSubclauses().add(subClause);
+				
+				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
+				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
+				mineSweeperBoard.getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighbourCells.size())
+						/ unprobedNeighbourCells.size();
 			}
 		} 
 		// Set the literals for safe cells.
 		else if (flaggedNeighbourCells.size() == cellValue) {
 			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
-				int number = unprobedNeighbourCell.getRow() * gameParameters.numOfColumns + unprobedNeighbourCell.getColumn();
+				int row = unprobedNeighbourCell.getRow();
+				int column = unprobedNeighbourCell.getColumn();
+				int number = row * gameParameters.numOfColumns + column;
 				String literalName = "X" + number;
 				Literal notXk = new Literal(literalName, true);
 				CNFSubClause subClause = new CNFSubClause();
 				subClause.getLiterals().add(notXk);
 				KB.getSubclauses().add(subClause);
+				
+				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
+				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
+				mineSweeperBoard.getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighbourCells.size())
+						/ unprobedNeighbourCells.size();
 			}
 		}
 		// In the final case, we add in the KB a CNF subclause with all the UNPROBED neighbour cells.
 		else if (gameParameters.playerType == PlayerType.SLOW_SAFE_AI) {
 			CNFSubClause subClause = new CNFSubClause();
 			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
-				int number = unprobedNeighbourCell.getRow() * gameParameters.numOfColumns + unprobedNeighbourCell.getColumn();
+				int row = unprobedNeighbourCell.getRow();
+				int column = unprobedNeighbourCell.getColumn();
+				int number = row * gameParameters.numOfColumns + column;
 				String literalName = "X" + number;
 				Literal Xk = new Literal(literalName, false);
 				subClause.getLiterals().add(Xk);
+				
+				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
+				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
+				mineSweeperBoard.getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighbourCells.size())
+						/ unprobedNeighbourCells.size();
 			}
 			KB.getSubclauses().add(subClause);
 		}
