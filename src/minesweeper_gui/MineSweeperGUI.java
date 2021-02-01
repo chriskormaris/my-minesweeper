@@ -854,13 +854,12 @@ public class MineSweeperGUI {
 				
 				// Check only the RPOBED cells that contain a number and that have UNRPOBED neighbour cells. 
 				if (unprobedNeighbourCells.size() != 0
-						&& mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED
-		    			&& mineSweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
+						&& currentCell.getCellType() == CellType.PROBED
+		    			&& currentCell.getCellContent() == CellContent.NUMBER) {
 						
 					// System.out.println("Setting literals for i: " + i + ", j: " + j);
 					
     				constructCNFSubClausesForNeighbourCells(KB, currentCell.getValue(), unprobedNeighbourCells, flaggedNeighbourCells);
-    				
 				}
 				
 			}
@@ -889,10 +888,8 @@ public class MineSweeperGUI {
 				subClause.getLiterals().add(Xk);
 				KB.getSubclauses().add(subClause);
 				
-				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
-				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
-				mineSweeperBoard.getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighbourCells.size())
-						/ unprobedNeighbourCells.size();
+				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbour cells equal to: 1
+				mineSweeperBoard.getMineProbabilities()[row][column] = 1;
 			}
 		} 
 		// Set the literals for safe cells.
@@ -907,10 +904,8 @@ public class MineSweeperGUI {
 				subClause.getLiterals().add(notXk);
 				KB.getSubclauses().add(subClause);
 				
-				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
-				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
-				mineSweeperBoard.getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighbourCells.size())
-						/ unprobedNeighbourCells.size();
+				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbour cells equal to: 0
+				mineSweeperBoard.getMineProbabilities()[row][column] = 0;
 			}
 		}
 		// In the final case, we add in the KB a CNF subclause with all the UNPROBED neighbour cells.
@@ -924,7 +919,7 @@ public class MineSweeperGUI {
 				Literal Xk = new Literal(literalName, false);
 				subClause.getLiterals().add(Xk);
 				
-				// Then, set the mine probabilities of the RPOBED cell's UNRPOBED neighbour cells equal to:
+				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbour cells equal to:
 				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
 				mineSweeperBoard.getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighbourCells.size())
 						/ unprobedNeighbourCells.size();
