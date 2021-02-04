@@ -712,16 +712,17 @@ public class MineSweeperGUI {
 		
 		int dialogResult = JOptionPane.showConfirmDialog(gui, message, title, JOptionPane.YES_NO_OPTION);
 		// System.out.println("dialogResult:" + dialogResult);
+		
+		if (undoItem != null)
+			undoItem.setEnabled(true);
+		if (redoItem != null)
+			redoItem.setEnabled(false);
+		if (saveCheckpointItem != null)
+			saveCheckpointItem.setEnabled(false);
+		disableMineSweeperBoardSquares();
+		
 		if (dialogResult == JOptionPane.YES_OPTION) {
 			startNewGame();
-		} else {
-			if (undoItem != null)
-				undoItem.setEnabled(true);
-			if (redoItem != null)
-				redoItem.setEnabled(false);
-			if (saveCheckpointItem != null)
-				saveCheckpointItem.setEnabled(false);
-			disableMineSweeperBoardSquares();
 		}
 	}
 	
