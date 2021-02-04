@@ -12,7 +12,7 @@ public class Constants {
 
 	public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 
-	public static final int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 100;
+	public static final int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 40;
 	public static final int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
 	public static final int WIDE_WIDTH = (int) SCREEN_SIZE.getWidth() - (int) SCREEN_SIZE.getWidth() / 4;
 	

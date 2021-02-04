@@ -542,7 +542,7 @@ public class MineSweeperGUI {
 			gui.remove(mineSweeperBoardPanel);
 		mineSweeperBoardPanel = new JPanel(new GridLayout(gameParameters.numOfRows, gameParameters.numOfColumns));
 		mineSweeperBoardPanel.setBorder(new LineBorder(Color.BLACK));
-		mineSweeperBoardPanel.setPreferredSize(new Dimension(WIDTH, HEIGHT - 150));
+		mineSweeperBoardPanel.setPreferredSize(new Dimension(WIDTH, HEIGHT - 100));
 		gui.add(mineSweeperBoardPanel, BorderLayout.CENTER);
 	}
 	
