@@ -781,6 +781,7 @@ public class MineSweeperGUI {
         	is.add(i);
         }
         Collections.shuffle(is);
+        
         List<Integer> js = new ArrayList<Integer>();
         for (int j=0; j<gameParameters.numOfColumns; j++) {
         	js.add(j);
@@ -790,9 +791,7 @@ public class MineSweeperGUI {
         // Then, iterate the array randomly.
 		for (int i: is) {
 			for (int j: js) {
-				
 				if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED) {
-					
 					int number = i * gameParameters.numOfColumns + j;
 					
 					// A mine certainly exists on (i, j).
@@ -812,8 +811,26 @@ public class MineSweeperGUI {
 						cell.setCellType(CellType.PROBED);
 						return cell;
 					}
-					
-					if (gameParameters.playerType == PlayerType.SLOW_SAFE_AI) {
+				}
+			}
+		}
+		
+		
+		// Iterate the array randomly again.
+		if (gameParameters.playerType == PlayerType.SLOW_SAFE_AI) {
+	        Collections.shuffle(is);
+	        Collections.shuffle(js);
+			for (int i: is) {
+				for (int j: js) {
+					if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED) {
+						int number = i * gameParameters.numOfColumns + j;
+						
+						// A mine certainly exists on (i, j).
+						Literal Xk = new Literal("X" + number, false);
+						
+						// A mine certainly does not exist on (i, j).
+						Literal notXk = new Literal("X" + number, true);
+						
 						// We run the PL resolution algorithm to determine if the literal
 						// can be inferred from our Knowledge Base.
 						if (Utilities.PL_Resolution(KB, Xk)) {
@@ -828,12 +845,10 @@ public class MineSweeperGUI {
 							return cell;
 						}
 					}
-					
 				}
-				
 			}
 		}
-		
+
 		return null;
 	}
 	
