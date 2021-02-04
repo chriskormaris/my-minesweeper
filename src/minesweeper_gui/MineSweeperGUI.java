@@ -822,7 +822,9 @@ public class MineSweeperGUI {
 	        Collections.shuffle(js);
 			for (int i: is) {
 				for (int j: js) {
-					if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED) {
+					List<Cell> probedNeighbourCells = mineSweeperBoard.getCellsOfGivenCellType(CellType.PROBED);
+					if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED
+							&& probedNeighbourCells.size() >= 1) {
 						int number = i * gameParameters.numOfColumns + j;
 						
 						// A mine certainly exists on (i, j).
