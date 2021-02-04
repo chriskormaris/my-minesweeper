@@ -8,7 +8,9 @@ public class GameParameters {
 	
 	// Default constructor
 	public GameParameters() {
-		
+		if (Constants.SCREEN_SIZE.getHeight() < 1080) {
+			cellSize = Constants.SMALL_SCREEN_CELL_PIXEL_SIZE;
+		}
 	}
 	
 	// Copy constructor
@@ -62,7 +64,7 @@ public class GameParameters {
 	
 	public int gameOverSeconds = Constants.DEFAULT_GAMEOVER_SECONDS;
 	
-	public int cellSize = Constants.CELL_PIXEL_SIZE;
+	public int cellSize = Constants.BIG_SCREEN_CELL_PIXEL_SIZE;
 	// public int cellSize = Constants.SMALL_CELL_PIXEL_SIZE;
 
 }

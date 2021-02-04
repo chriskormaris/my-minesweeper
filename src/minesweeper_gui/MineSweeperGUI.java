@@ -127,7 +127,7 @@ public class MineSweeperGUI {
 	
 	
 	public MineSweeperGUI(String title) {
-				
+		
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
 		

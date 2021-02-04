@@ -212,7 +212,8 @@ public class SettingsWindow extends JFrame {
 					int numOfMines = (int) num_of_mines_spinner.getValue();
 					numOfMines = (numOfMines > numOfRows * numOfColumns) ? numOfRows * numOfColumns : numOfMines;
 					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
-					int cellSize = (numOfRows <= 12 || numOfColumns <= 12) ? Constants.CELL_PIXEL_SIZE : Constants.SMALL_CELL_PIXEL_SIZE;
+					int cellSize = (Constants.SCREEN_SIZE.getHeight() >= 1080) ? Constants.BIG_SCREEN_CELL_PIXEL_SIZE : Constants.SMALL_SCREEN_CELL_PIXEL_SIZE;
+					cellSize = (numOfRows <= 12 || numOfColumns <= 12) ? cellSize : Constants.SMALL_CELL_PIXEL_SIZE;
 					
 					// Change game parameters based on the settings.
 					MineSweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds, 

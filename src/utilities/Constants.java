@@ -16,7 +16,8 @@ public class Constants {
 	public static final int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
 	public static final int WIDE_WIDTH = (int) SCREEN_SIZE.getWidth() - (int) SCREEN_SIZE.getWidth() / 4;
 	
-	public static final int CELL_PIXEL_SIZE = 64;
+	public static final int BIG_SCREEN_CELL_PIXEL_SIZE = 64;
+	public static final int SMALL_SCREEN_CELL_PIXEL_SIZE = 56;
 	public static final int SMALL_CELL_PIXEL_SIZE = 24;
 	
 	public static final Color UNPROBED_CELL_COLOR = Color.GRAY;
