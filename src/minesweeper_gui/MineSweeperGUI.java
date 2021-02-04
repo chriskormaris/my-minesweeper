@@ -287,12 +287,10 @@ public class MineSweeperGUI {
 			public void actionPerformed(ActionEvent e) {
 				JOptionPane.showMessageDialog(null,
 						"I've implemented an AI algorithm that uses Propositional Logic with subclauses in CNF, to win the game.\n"
-						+ "There are two options for the AI:\n"
-						+ "1) A fast AI approach with slightly lower win probability.\n"
-						+ "It just searches the Knowldegde Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
-						+ "2) A slow and safer AI approach with a bigger win probability.\n"
-						+ "The difference is that is applies PL resolution on all the cells of the board.\n"
-						+ "The PL resolution algorithm is slow, thus the AI takes longer to make a move.",
+						+ "The AI does the following process:\n"
+						+ "First, it searches the Knowldegde Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
+						+ "Then, if no such subclause is found, it applies PL resolution on all the cells of the board.\n"
+						+ "The PL resolution algorithm is slow, thus sometimes the AI may takes longer to make a move.",
 						"Artificial Intelligence", JOptionPane.INFORMATION_MESSAGE);
 			}
 		});
@@ -818,36 +816,34 @@ public class MineSweeperGUI {
 		
 		
 		// Iterate the array randomly again.
-		if (gameParameters.playerType == PlayerType.SLOW_SAFE_AI) {
-	        Collections.shuffle(is);
-	        Collections.shuffle(js);
-			for (int i: is) {
-				for (int j: js) {
-					Cell currentCell = mineSweeperBoard.getGameBoard()[i][j];
-					List<Cell> probedNeighbourCells = mineSweeperBoard.getNeighbourCellsOfGivenCellType(currentCell, CellType.PROBED);
-					if (currentCell.getCellType() == CellType.UNPROBED
-							&& probedNeighbourCells.size() >= 1) {
-						int number = i * gameParameters.numOfColumns + j;
-						
-						// A mine certainly exists on (i, j).
-						Literal Xk = new Literal("X" + number, false);
-						
-						// A mine certainly does not exist on (i, j).
-						Literal notXk = new Literal("X" + number, true);
-						
-						// We run the PL resolution algorithm to determine if the literal
-						// can be inferred from our Knowledge Base.
-						if (Utilities.PL_Resolution(KB, Xk)) {
-							// System.out.println("Extracted literal with PL resolution: X" + number);
-							Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
-							cell.setCellType(CellType.FLAGGED);
-							return cell;
-						} else if (Utilities.PL_Resolution(KB, notXk)) {
-							// System.out.println("Extracted literal with PL resolution: notX" + number);
-							Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
-							cell.setCellType(CellType.PROBED);
-							return cell;
-						}
+        Collections.shuffle(is);
+        Collections.shuffle(js);
+		for (int i: is) {
+			for (int j: js) {
+				Cell currentCell = mineSweeperBoard.getGameBoard()[i][j];
+				List<Cell> probedNeighbourCells = mineSweeperBoard.getNeighbourCellsOfGivenCellType(currentCell, CellType.PROBED);
+				if (currentCell.getCellType() == CellType.UNPROBED
+						&& probedNeighbourCells.size() >= 1) {
+					int number = i * gameParameters.numOfColumns + j;
+					
+					// A mine certainly exists on (i, j).
+					Literal Xk = new Literal("X" + number, false);
+					
+					// A mine certainly does not exist on (i, j).
+					Literal notXk = new Literal("X" + number, true);
+					
+					// We run the PL resolution algorithm to determine if the literal
+					// can be inferred from our Knowledge Base.
+					if (Utilities.PL_Resolution(KB, Xk)) {
+						// System.out.println("Extracted literal with PL resolution: X" + number);
+						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
+						cell.setCellType(CellType.FLAGGED);
+						return cell;
+					} else if (Utilities.PL_Resolution(KB, notXk)) {
+						// System.out.println("Extracted literal with PL resolution: notX" + number);
+						Cell cell = new Cell(mineSweeperBoard.getGameBoard()[i][j]);
+						cell.setCellType(CellType.PROBED);
+						return cell;
 					}
 				}
 			}
@@ -928,7 +924,7 @@ public class MineSweeperGUI {
 			}
 		}
 		// In the final case, we add in the KB a CNF subclause with all the UNPROBED neighbour cells.
-		else if (gameParameters.playerType == PlayerType.SLOW_SAFE_AI) {
+		else {
 			CNFSubClause subClause = new CNFSubClause();
 			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
 				int row = unprobedNeighbourCell.getRow();
