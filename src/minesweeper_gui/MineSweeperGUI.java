@@ -823,8 +823,9 @@ public class MineSweeperGUI {
 	        Collections.shuffle(js);
 			for (int i: is) {
 				for (int j: js) {
-					List<Cell> probedNeighbourCells = mineSweeperBoard.getCellsOfGivenCellType(CellType.PROBED);
-					if (mineSweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED
+					Cell currentCell = mineSweeperBoard.getGameBoard()[i][j];
+					List<Cell> probedNeighbourCells = mineSweeperBoard.getNeighbourCellsOfGivenCellType(currentCell, CellType.PROBED);
+					if (currentCell.getCellType() == CellType.UNPROBED
 							&& probedNeighbourCells.size() >= 1) {
 						int number = i * gameParameters.numOfColumns + j;
 						
