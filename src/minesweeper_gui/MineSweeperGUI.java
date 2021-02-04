@@ -288,7 +288,7 @@ public class MineSweeperGUI {
 				JOptionPane.showMessageDialog(null,
 						"I've implemented an AI algorithm that uses Propositional Logic with subclauses in CNF, to win the game.\n"
 						+ "The AI does the following process:\n"
-						+ "First, it searches the Knowldegde Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
+						+ "First, it searches the Knowledge Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
 						+ "Then, if no such subclause is found, it applies PL resolution on all the cells of the board.\n"
 						+ "The PL resolution algorithm is slow, thus sometimes the AI may take longer to make a move,\n"
 						+ "but it has high probability to win!",
