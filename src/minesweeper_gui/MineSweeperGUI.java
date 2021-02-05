@@ -111,7 +111,7 @@ public class MineSweeperGUI {
 	public static Stack<MineSweeperBoard> previousMineSweeperBoards = new Stack<MineSweeperBoard>();
 	public static Stack<MineSweeperBoard> redoMineSweeperBoards = new Stack<MineSweeperBoard>();
 	
-	public static boolean buttonsEnabled = true;
+	public static boolean buttonsEnabled = false;
 	
 	public static MineSweeperBoard savedGameBoard;
 	
@@ -253,10 +253,9 @@ public class MineSweeperGUI {
 					System.out.println(mineSweeperBoard);
 					redrawCells();
 					
-					// if (!buttonsEnabled) {
-						// disableMineSweeperBoardSquares();
+					if (!buttonsEnabled) {
 						enableMineSweeperBoardSquares();
-					// }
+					}
 					
 					setNumOfRemainingFlagsMessage();
 					setTurnMessage();
@@ -397,9 +396,9 @@ public class MineSweeperGUI {
 						
 			// This is true if any terminal state has occurred.
 			// The terminal states are: "land on mine", "out of time" and "win".
-			// if (!buttonsEnabled) {
-				enableMineSweeperBoardSquaresLeftClick();
-			// }
+			if (!buttonsEnabled) {
+				enableMineSweeperBoardSquares();
+			}
 			
 			redrawCells();
 			
@@ -599,6 +598,8 @@ public class MineSweeperGUI {
 			}
 		}
 		
+		buttonsEnabled = true;
+		
 		for (int i=0; i<gameParameters.numOfRows; i++) {
 			for (int j=0; j<gameParameters.numOfColumns; j++) {
 				mineSweeperBoardPanel.add(mineSweeperBoardSquares[i][j]);
@@ -648,9 +649,6 @@ public class MineSweeperGUI {
 				
 		//* IMPORTANT: MUST USE THIS! */
 		frame.revalidate();
-		
-		if (!buttonsEnabled)
-			enableMineSweeperBoardSquares();
 		
 		restoreDefaultValues();
 				
@@ -982,6 +980,9 @@ public class MineSweeperGUI {
 		Move move = new Move(row, column, CellType.PROBED);
 		mineSweeperBoard.makeMove(move);
 		
+		redoMineSweeperBoards.clear();
+		redoItem.setEnabled(false);
+		
 		setTurnMessage();
 		
 		JButton button = mineSweeperBoardSquares[gameParameters.numOfRows - 1 - row][column];
@@ -1047,6 +1048,9 @@ public class MineSweeperGUI {
 
 		Move move = new Move(row, column, CellType.FLAGGED);
 		mineSweeperBoard.makeMove(move);
+		
+		redoMineSweeperBoards.clear();
+		redoItem.setEnabled(false);
 
 		setNumOfRemainingFlagsMessage();
 		setTurnMessage();
@@ -1089,6 +1093,9 @@ public class MineSweeperGUI {
 
 		Move move = new Move(row, column, CellType.QUESTION_MARK);
 		mineSweeperBoard.makeMove(move);
+		
+		redoMineSweeperBoards.clear();
+		redoItem.setEnabled(false);
 
 		setNumOfRemainingFlagsMessage();
 		setTurnMessage();
@@ -1123,6 +1130,9 @@ public class MineSweeperGUI {
 		
 		Move move = new Move(row, column, CellType.UNPROBED);
 		mineSweeperBoard.makeMove(move);
+		
+		redoMineSweeperBoards.clear();
+		redoItem.setEnabled(false);
 		
 		setTurnMessage();
 
@@ -1272,27 +1282,6 @@ public class MineSweeperGUI {
 		return icon;
 	}
 	
-	
-	public static void enableMineSweeperBoardSquaresLeftClick() {
-		for (int i=0; i<gameParameters.numOfRows; i++) {
-			for (int j=0; j<gameParameters.numOfColumns; j++) {
-				JButton button = mineSweeperBoardSquares[i][j];
-				button.setEnabled(true);
-
-				int row = gameParameters.numOfRows - 1 - i;
-				int column = j;
-				
-				button.addActionListener(new ActionListener() {
-					public void actionPerformed(ActionEvent e) {
-						probeCell(row, column);
-					}
-				});
-				
-				mineSweeperBoardSquares[i][j] = button;
-			}
-		}
-		buttonsEnabled = true;
-	}
 	
 	public static void enableMineSweeperBoardSquares() {
 		for (int i=0; i<gameParameters.numOfRows; i++) {
