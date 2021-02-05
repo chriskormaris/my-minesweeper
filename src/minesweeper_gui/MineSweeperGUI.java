@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -133,6 +132,8 @@ public class MineSweeperGUI {
 		
 		configureGuiStyle();
 		
+		System.out.println("Constants.SCREEN.getHeight(): " + Constants.SCREEN_SIZE.getHeight());
+		
 		// Set up the main GUI.
 		// gui.setBorder(new EmptyBorder(0, 0, 0, 0));
 		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
@@ -248,14 +249,13 @@ public class MineSweeperGUI {
 			public void actionPerformed(ActionEvent e) {				
 				if (savedGameBoard != null) {
 					System.out.println("Game loaded!");
-					mineSweeperBoard = savedGameBoard;
+					startNewGame();
+					mineSweeperBoard = new MineSweeperBoard(savedGameBoard);
+					
 					System.out.println();
 					System.out.println(mineSweeperBoard);
-					redrawCells();
 					
-					if (!buttonsEnabled) {
-						enableMineSweeperBoardSquares();
-					}
+					redrawCells();
 					
 					setNumOfRemainingFlagsMessage();
 					setTurnMessage();
@@ -389,7 +389,7 @@ public class MineSweeperGUI {
 	private static void undoLastMove() {
 		if (!previousMineSweeperBoards.isEmpty()) {
 			System.out.println("Undo is pressed!");
-			
+
 			redoMineSweeperBoards.push(new MineSweeperBoard(mineSweeperBoard));
 
 			mineSweeperBoard = previousMineSweeperBoards.pop();
@@ -397,9 +397,9 @@ public class MineSweeperGUI {
 			// This is true if any terminal state has occurred.
 			// The terminal states are: "land on mine", "out of time" and "win".
 			if (!buttonsEnabled) {
-				enableMineSweeperBoardSquares();
-			}
-			
+				buttonsEnabled = true;
+			}			
+
 			redrawCells();
 			
 			System.out.println();
@@ -582,15 +582,20 @@ public class MineSweeperGUI {
 				int column = j;
 				
 				button.addActionListener(new ActionListener() {
+					@Override
 					public void actionPerformed(ActionEvent e) {
-						probeCell(row, column);
+						if (buttonsEnabled) {
+							probeCell(row, column);
+						}
 					}
 				});
 				
 				button.addMouseListener(new MouseAdapter() {
 			        @Override
 			        public void mouseClicked(MouseEvent e) {
-			             rightClick(row, column, e);
+			        	if (buttonsEnabled) {
+			        		rightClick(row, column, e);
+			        	}
 			        }
 			    });
 				
@@ -710,16 +715,16 @@ public class MineSweeperGUI {
 		int dialogResult = JOptionPane.showConfirmDialog(gui, message, title, JOptionPane.YES_NO_OPTION);
 		// System.out.println("dialogResult:" + dialogResult);
 		
-		if (undoItem != null)
-			undoItem.setEnabled(true);
-		if (redoItem != null)
-			redoItem.setEnabled(false);
-		if (saveCheckpointItem != null)
-			saveCheckpointItem.setEnabled(false);
-		disableMineSweeperBoardSquares();
-		
 		if (dialogResult == JOptionPane.YES_OPTION) {
 			startNewGame();
+		} else {
+			if (undoItem != null)
+				undoItem.setEnabled(true);
+			if (redoItem != null)
+				redoItem.setEnabled(false);
+			if (saveCheckpointItem != null)
+				saveCheckpointItem.setEnabled(false);
+			buttonsEnabled = false;
 		}
 	}
 	
@@ -1280,52 +1285,6 @@ public class MineSweeperGUI {
 		ImageIcon icon = new ImageIcon(dimg);
 		
 		return icon;
-	}
-	
-	
-	public static void enableMineSweeperBoardSquares() {
-		for (int i=0; i<gameParameters.numOfRows; i++) {
-			for (int j=0; j<gameParameters.numOfColumns; j++) {
-				JButton button = mineSweeperBoardSquares[i][j];
-				button.setEnabled(true);
-
-				int row = gameParameters.numOfRows - 1 - i;
-				int column = j;
-				
-				button.addActionListener(new ActionListener() {
-					public void actionPerformed(ActionEvent e) {
-						probeCell(row, column);
-					}
-				});
-				
-				button.addMouseListener(new MouseAdapter() {
-			        @Override
-			        public void mouseClicked(MouseEvent e) {
-			             rightClick(row, column, e);
-			        }
-			    });
-				
-				mineSweeperBoardSquares[i][j] = button;
-			}
-		}
-		buttonsEnabled = true;
-	}
-	
-	
-	public static void disableMineSweeperBoardSquares() {
-		for (int i=0; i<gameParameters.numOfRows; i++) {
-			for (int j=0; j<gameParameters.numOfColumns; j++) {
-				// mineSweeperBoardSquares[i][j].setEnabled(false);
-				
-				for (ActionListener actionListener: mineSweeperBoardSquares[i][j].getActionListeners()) {
-					mineSweeperBoardSquares[i][j].removeActionListener(actionListener);
-				}
-				for (MouseListener mouseListener: mineSweeperBoardSquares[i][j].getMouseListeners()) {
-					mineSweeperBoardSquares[i][j].removeMouseListener(mouseListener);
-				}
-			}
-		}
-		buttonsEnabled = false;
 	}
 	
 	
