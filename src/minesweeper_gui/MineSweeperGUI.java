@@ -275,7 +275,8 @@ public class MineSweeperGUI {
 			public void actionPerformed(ActionEvent e) {
 				JOptionPane.showMessageDialog(null,
 						"Play the traditional MineSweeper game, on a 10x10, or 16x30 dimension board (or with other dimensions of your choice).\n"
-						+ "You goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!",
+						+ "You goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!\n"
+						+ "Do a left click to probe a cell. Do a right click to flag, unflag or place a question mark on a cell.",
 						"How to Play", JOptionPane.INFORMATION_MESSAGE);
 			}
 		});
