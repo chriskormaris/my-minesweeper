@@ -2,5 +2,6 @@ package enumerations;
 
 public enum PlayerType {
 	HUMAN,
-	AI
+	FAST_AI,
+	SLOW_SAFE_AI
 }
