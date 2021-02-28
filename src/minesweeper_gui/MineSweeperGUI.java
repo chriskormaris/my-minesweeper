@@ -117,6 +117,10 @@ public class MineSweeperGUI {
 	public static Timer timer;
 	public static int elapsedSeconds;
 	
+	// This variable is used to fix a bug about popping up the gameOver window twice,
+	// when winning the game.
+	public static boolean isGameOver = false;
+	
 	
 	public static final String humanLandedOnMineMessage = "You lose! You landed on a mine! Start a new game?";
 	public static final String aiLandedOnMineMessage = "AI loses! It landed on a mine! Start a new game?";
@@ -259,7 +263,9 @@ public class MineSweeperGUI {
 					setTurnMessage();
 					
 					elapsedSeconds = 0;
-					timer.restart();
+					if (timer != null) {
+						timer.restart();
+					}
 				}
 			}
 
@@ -412,7 +418,9 @@ public class MineSweeperGUI {
 			
 			if (gameParameters.playerType == PlayerType.HUMAN) {
 				elapsedSeconds = 0;
-				timer.restart();
+				if (timer != null) {
+					timer.restart();
+				}
 			}
 
 			if (previousMineSweeperBoards.isEmpty()) {
@@ -455,7 +463,9 @@ public class MineSweeperGUI {
 			
 			if (gameParameters.playerType == PlayerType.HUMAN) {
 				elapsedSeconds = 0;
-				timer.restart();
+				if (timer != null) {
+					timer.restart();
+				}
 			}
 			
 			if (undoItem != null)
@@ -665,7 +675,9 @@ public class MineSweeperGUI {
 		
 		if (gameParameters.playerType != PlayerType.HUMAN) {
 			elapsedSeconds = 0;
-			timer.stop();
+			if (timer != null) {
+				timer.stop();
+			}
 			
 			// This is our Knowledge Base (KB).
 	        CNFClause KB = new CNFClause();
@@ -690,6 +702,8 @@ public class MineSweeperGUI {
 	
 	// Restores all the default values.
 	public static void restoreDefaultValues() {
+		isGameOver = false;
+		
 		mineSweeperBoard = new MineSweeperBoard();
 		
 		previousMineSweeperBoards.clear();
@@ -716,7 +730,10 @@ public class MineSweeperGUI {
 	
 	
 	public static void gameOver(String message, String title) {
-		timer.stop();
+		isGameOver = true;
+		if (timer != null) {
+			timer.stop();
+		}
 		
 		int dialogResult = JOptionPane.showConfirmDialog(gui, message, title, JOptionPane.YES_NO_OPTION);
 		// System.out.println("dialogResult:" + dialogResult);
@@ -1025,15 +1042,18 @@ public class MineSweeperGUI {
 			}
 		}
 		
-		System.out.println("turn: " + mineSweeperBoard.getTurn());
-		System.out.println(mineSweeperBoard);
 		
-		mineSweeperBoard.checkForWin();
-		if (mineSweeperBoard.isWin()) {
-			if (gameParameters.playerType == PlayerType.HUMAN) {
-				gameOver(humanWinsMessage, "You Win");
-			} else {
-				gameOver(aiWinsMessage, "AI Wins");
+		if (!isGameOver) {  // This if expression fixes a bug!
+			System.out.println("turn: " + mineSweeperBoard.getTurn());
+			System.out.println(mineSweeperBoard);
+			
+			mineSweeperBoard.checkForWin();
+			if (mineSweeperBoard.isWin()) {
+				if (gameParameters.playerType == PlayerType.HUMAN) {
+					gameOver(humanWinsMessage, "You Win");
+				} else {
+					gameOver(aiWinsMessage, "AI Wins");
+				}
 			}
 		}
 		

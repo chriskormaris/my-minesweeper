@@ -126,16 +126,7 @@ public class MineSweeperBoard {
 		*/
         
         // Add numbers to the cells that have neighbor mines.
-        for (int i=0; i<n1; i++) {
-            for (int j=0; j<n2; j++) {
-            	List<Cell> neighborMineCell = getNeighbourCellsOfGivenCellContent(gameBoard[i][j], CellContent.MINE);            	
-            	int numOfNeighborMines = neighborMineCell.size();
-            	if (numOfNeighborMines > 0 && gameBoard[i][j].getCellContent() != CellContent.MINE) {
-            		gameBoard[i][j].setCellContent(CellContent.NUMBER);
-            		gameBoard[i][j].setValue(numOfNeighborMines);
-            	}
-            }
-		}
+        addNumbers();
         
 		numOfRemainingFlags = numOfMines;
 		
@@ -146,7 +137,23 @@ public class MineSweeperBoard {
 	}
     
     
-    // Copy constructor
+    public void addNumbers() {
+    	int n1 = numOfRows;
+    	int n2 = numOfColumns;
+        for (int i=0; i<n1; i++) {
+            for (int j=0; j<n2; j++) {
+            	List<Cell> neighborMineCell = getNeighbourCellsOfGivenCellContent(gameBoard[i][j], CellContent.MINE);            	
+            	int numOfNeighborMines = neighborMineCell.size();
+            	if (numOfNeighborMines > 0 && gameBoard[i][j].getCellContent() != CellContent.MINE) {
+            		gameBoard[i][j].setCellContent(CellContent.NUMBER);
+            		gameBoard[i][j].setValue(numOfNeighborMines);
+            	}
+            }
+		}
+	}
+
+
+	// Copy constructor
     public MineSweeperBoard(MineSweeperBoard otherBoard) {
 		this.numOfRows = otherBoard.numOfRows;
 		this.numOfColumns = otherBoard.numOfColumns;
