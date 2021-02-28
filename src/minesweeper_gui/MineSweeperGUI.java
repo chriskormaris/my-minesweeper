@@ -1043,7 +1043,7 @@ public class MineSweeperGUI {
 		}
 		
 		
-		if (!isGameOver) {  // This if expression fixes a bug!
+		if (!isGameOver) {  // This if-expression fixes a bug!
 			System.out.println("turn: " + mineSweeperBoard.getTurn());
 			System.out.println(mineSweeperBoard);
 			
