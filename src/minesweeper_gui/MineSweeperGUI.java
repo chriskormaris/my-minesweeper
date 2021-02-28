@@ -138,7 +138,7 @@ public class MineSweeperGUI {
 		
 		initializeGui();
 		
-		if (gameParameters.playerType == PlayerType.HUMAN && gameParameters.gameOverSeconds != 0) {
+		if (gameParameters.playerType == PlayerType.HUMAN && gameParameters.enableTimeLimit) {
 			initializeTimer();
 		} else {
 			if (timer != null) {
@@ -375,7 +375,7 @@ public class MineSweeperGUI {
 
 	
 	private static void setRemainingSecondsMessage() {
-		if (gameParameters.playerType == PlayerType.HUMAN && gameParameters.gameOverSeconds != 0) {
+		if (gameParameters.playerType == PlayerType.HUMAN && gameParameters.enableTimeLimit) {
 			int remainingSeconds = gameParameters.gameOverSeconds - elapsedSeconds;
 			remainingSecondsLabel.setText("Elapsed seconds: " + elapsedSeconds + ", Remaining seconds: " + remainingSeconds);
 		} else {
@@ -492,7 +492,7 @@ public class MineSweeperGUI {
 		timer = new Timer(1000, new ActionListener(){
 		    public void actionPerformed(ActionEvent e) {
 		    	if (!mineSweeperBoard.isTerminalState()) {
-			    	if (gameParameters.gameOverSeconds - elapsedSeconds == 0 && gameParameters.gameOverSeconds > 0) {
+			    	if (gameParameters.gameOverSeconds - elapsedSeconds == 0 && gameParameters.enableTimeLimit) {
 			        	mineSweeperBoard.setTimeUp(true);
 			        	gameOver(outOfTimeMessage, "Out of Time");
 			        }
@@ -529,7 +529,7 @@ public class MineSweeperGUI {
 		southTools.setFloatable(false);
 		gui.add(southTools, BorderLayout.SOUTH);
 		remainingSecondsLabel = new JLabel();
-		if (gameParameters.playerType == PlayerType.HUMAN && gameParameters.gameOverSeconds != 0) {
+		if (gameParameters.playerType == PlayerType.HUMAN && gameParameters.enableTimeLimit) {
 			remainingSecondsLabel.setText("Elapsed seconds: 0, Remaining seconds: " + gameParameters.gameOverSeconds);
 		} else {
 			remainingSecondsLabel.setText("");
@@ -706,7 +706,11 @@ public class MineSweeperGUI {
 		setTurnMessage();
 		
 		elapsedSeconds = 0;
-		timer.restart();
+		if (timer == null) {
+			initializeTimer();
+		} else {
+			timer.restart();
+		}
 		setRemainingSecondsMessage();
 	}
 	

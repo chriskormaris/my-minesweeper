@@ -23,13 +23,14 @@ public class GameParameters {
 		this.numOfRows = otherGameParameters.numOfRows;
 		this.numOfColumns = otherGameParameters.numOfColumns;
 		this.numOfMines = otherGameParameters.numOfMines;
+		this.enableTimeLimit = otherGameParameters.enableTimeLimit;
 		this.gameOverSeconds = otherGameParameters.gameOverSeconds;
 		this.cellSize = otherGameParameters.cellSize;
 	}
 	
 	
 	public GameParameters(GuiStyle guiStyle, boolean enableSounds, PlayerType playerType, int numOfRows,
-						  int numOfColumns, int numOfMines, int gameOverSeconds, int cellSize) {
+						  int numOfColumns, int numOfMines, boolean timeLimit, int gameOverSeconds, int cellSize) {
 		this.guiStyle = guiStyle;
 		this.enableSounds = enableSounds;
 		this.playerType = playerType;
@@ -38,6 +39,7 @@ public class GameParameters {
 		this.numOfRows = numOfRows;
 		this.numOfColumns = numOfColumns;
 		this.numOfMines = numOfMines;
+		this.enableTimeLimit = timeLimit;
 		this.gameOverSeconds = gameOverSeconds;
 		this.cellSize = cellSize;
 	}
@@ -61,6 +63,8 @@ public class GameParameters {
 	public int numOfColumns = Constants.DEFAULT_NUM_OF_COLUMNS;  // the number of columns
 	
 	public int numOfMines = Constants.DEFAULT_NUM_OF_MINES;
+	
+	public boolean enableTimeLimit = false;
 	
 	public int gameOverSeconds = Constants.DEFAULT_GAMEOVER_SECONDS;
 	
