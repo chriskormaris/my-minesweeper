@@ -135,7 +135,7 @@ public class MineSweeperGUI {
 		// JDialog.setDefaultLookAndFeelDecorated(true);
 		
 		configureGuiStyle();
-				
+		
 		// Set up the main GUI.
 		// gui.setBorder(new EmptyBorder(0, 0, 0, 0));
 		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
