@@ -64,7 +64,7 @@ public class SettingsWindow extends JFrame {
 	private EventHandler handler;
 	
 	public static int width = 480;
-	public static int height = 380;
+	public static int height = 430;
 	
 	
 	public SettingsWindow() {
@@ -189,29 +189,29 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 
 		/* Set bounds for labels. */
-		guiStyleLabel.setBounds(25, 25, 205, 20);
-		enableSoundsLabel.setBounds(25, 55, 205, 20);
-		playerTypeLabel.setBounds(25, 85, 205, 20);
-		// cellColorLabel.setBounds(25, 115, 205, 20);
-		// probedCellColorLabel.setBounds(25, 145, 205, 20);
-		numOfRowsLabel.setBounds(25, 115, 235, 20);
-		numOfColumnsLabel.setBounds(25, 145, 205, 20);
-		numOfMinesLabel.setBounds(25, 175, 205, 20);
-		enableTimeLimitLabel.setBounds(25, 205, 205, 20);
-		gameOverSecondsLabel.setBounds(25, 235, 205, 20);
+		guiStyleLabel.setBounds(25, 25, 205, 25);
+		enableSoundsLabel.setBounds(25, 60, 205, 25);
+		playerTypeLabel.setBounds(25, 95, 205, 25);
+		// cellColorLabel.setBounds(25, 130, 205, 25);
+		// probedCellColorLabel.setBounds(25, 165, 205, 25);
+		numOfRowsLabel.setBounds(25, 130, 235, 25);
+		numOfColumnsLabel.setBounds(25, 165, 205, 25);
+		numOfMinesLabel.setBounds(25, 205, 205, 25);
+		enableTimeLimitLabel.setBounds(25, 235, 205, 25);
+		gameOverSecondsLabel.setBounds(25, 270, 205, 25);
 		/*----------*/
 		
 		/* Set bounds for input items. */
-		gui_style_drop_down.setBounds(225, 25, 180, 20);
-		enable_sounds_check_box.setBounds(225, 55, 180, 20);
-		player_type_drop_down.setBounds(225, 85, 180, 20);
-		// cell_color_drop_down.setBounds(225, 115, 180, 20);
-		// probed_cell_color_drop_down.setBounds(225, 145, 180, 20);
-		num_of_rows_spinner.setBounds(225, 115, 180, 25);
-		num_of_columns_spinner.setBounds(225, 145, 180, 25);
-		num_of_mines_spinner.setBounds(225, 175, 180, 25);
-		enable_time_limit_check_box.setBounds(225, 205, 180, 25);
-		gameover_seconds_spinner.setBounds(225, 235, 180, 25);
+		gui_style_drop_down.setBounds(225, 25, 180, 25);
+		enable_sounds_check_box.setBounds(225, 65, 180, 25);
+		player_type_drop_down.setBounds(225, 100, 180, 25);
+		// cell_color_drop_down.setBounds(225, 135, 180, 20);
+		// probed_cell_color_drop_down.setBounds(225, 170, 180, 25);
+		num_of_rows_spinner.setBounds(225, 135, 180, 25);
+		num_of_columns_spinner.setBounds(225, 170, 180, 25);
+		num_of_mines_spinner.setBounds(225, 205, 180, 25);
+		enable_time_limit_check_box.setBounds(225, 240, 180, 25);
+		gameover_seconds_spinner.setBounds(225, 275, 180, 25);
 		/*----------*/
 		
 		apply = new JButton("Apply");
@@ -220,9 +220,9 @@ public class SettingsWindow extends JFrame {
 		add(cancel);
 		
 		int distance = 10;
-		apply.setBounds((int) (width / 2) - 110 - (int) (distance / 2), 280, 100, 30);
+		apply.setBounds((int) (width / 2) - 110 - (int) (distance / 2), 330, 100, 30);
 		apply.addActionListener(handler);
-		cancel.setBounds((int) (width / 2) - 10 + (int) (distance / 2), 280, 100, 30);
+		cancel.setBounds((int) (width / 2) - 10 + (int) (distance / 2), 330, 100, 30);
 		cancel.addActionListener(handler);
 	}
 
