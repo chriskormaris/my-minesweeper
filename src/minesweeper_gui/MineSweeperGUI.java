@@ -75,9 +75,9 @@ public class MineSweeperGUI {
 	public static JToolBar northTools = new JToolBar();
 	public static JToolBar southTools = new JToolBar();
 	
+	public static JLabel turnLabel;
 	public static JLabel remainingFlagsLabel;
 	public static JLabel remainingSecondsLabel;
-	public static JLabel turnLabel;
 
 	// The position (0, 0) of the gameBoardSquares,
 	// corresponds to the position (numOfRows-1, 0) of the MineSweeper's gameBoard. 
@@ -376,7 +376,7 @@ public class MineSweeperGUI {
 	
 	
 	private static void setNumOfRemainingFlagsMessage() {
-		remainingFlagsLabel.setText("Remaining flags: " + mineSweeperBoard.getNumOfRemainingFlags());
+		remainingFlagsLabel.setText(", Remaining flags: " + mineSweeperBoard.getNumOfRemainingFlags());
 	}
 
 	
@@ -390,7 +390,7 @@ public class MineSweeperGUI {
 	}
 	
 	private static void setTurnMessage() {
-		turnLabel.setText(", Turn: " + mineSweeperBoard.getTurn());
+		turnLabel.setText("Turn: " + mineSweeperBoard.getTurn());
 	}
 	
 	
@@ -529,14 +529,14 @@ public class MineSweeperGUI {
 		northTools = new JToolBar();
 		northTools.setFloatable(false);
 		gui.add(northTools, BorderLayout.NORTH);
+
+		turnLabel = new JLabel();
+		setTurnMessage();
+		northTools.add(turnLabel);
 		
 		remainingFlagsLabel = new JLabel();
 		setNumOfRemainingFlagsMessage();
 		northTools.add(remainingFlagsLabel);
-		
-		turnLabel = new JLabel();
-		setTurnMessage();
-		northTools.add(turnLabel);
 	}
 
 	
