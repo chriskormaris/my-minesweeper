@@ -449,10 +449,18 @@ public class MineSweeperGUI {
 			
 			redrawCells();
 
-			if (mineSweeperBoard.hasLandedOnMine()) {
-				gameOver("You lose! You are out of time! Start a new game?", "Time Is Up");
-			} else if (mineSweeperBoard.isWin()) {
-				gameOver("You win! You have flagged all the correct mines! Start a new game?", "You Win");
+			if (gameParameters.playerType == PlayerType.HUMAN) {
+				if (mineSweeperBoard.hasLandedOnMine()) {
+					gameOver(humanLandedOnMineMessage, "You Lose");
+				} else if (mineSweeperBoard.isWin()) {
+					gameOver(humanWinsMessage, "You Win");
+				}
+			} else {
+				if (mineSweeperBoard.hasLandedOnMine()) {
+					gameOver(aiLandedOnMineMessage, "AI Loses");
+				} else if (mineSweeperBoard.isWin()) {
+					gameOver(humanWinsMessage, "AI Wins");
+				}
 			}
 			
 			System.out.println();

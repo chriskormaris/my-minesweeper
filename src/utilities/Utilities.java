@@ -17,36 +17,17 @@ import minesweeper.Cell;
 public class Utilities {
 	
 	
-	public static String getPositionByRowCol(int row, int column) {
-		String columnString = (char) (column + 65) + "";
-		
-		// We add '0' which is equal to 48 in decimal, 
-		// so that we get the correct number.
-		String rowString = (row + 1) + "";
-		
-		String position = columnString + rowString;
-		
-		return position;
-	}
-	
-	// ALTERNATIVE
-	/*
-	public static String getPositionByRowCol(int row, int column) {
-		return Constants.chessPositions[row][column];
-	}
-	*/
-	
 	public static int getRowFromPosition(String position) {
-		// example: A2, column = 0, row = 1
-		int row = Integer.parseInt(position.substring(1)) - 1;
-		return row;
+		// example: 2, column = 2, row = 0
+		// example: 12, column = 2, row = 1
+		return (position.length() == 1) ? 0 : (int) position.charAt(0);
 	}
 	
 	
 	public static int getColumnFromPosition(String position) {
-		// example: B1, column = 1, row = 0
-		int column = (int) position.charAt(0) - 65;
-		return column;
+		// example: 2, column = 2, row = 0
+		// example: 12, column = 2, row = 1
+		return (position.length() == 1) ? position.charAt(0) : (int) position.charAt(1);
 	}
 	
 	
