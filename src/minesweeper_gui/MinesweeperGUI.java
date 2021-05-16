@@ -281,7 +281,7 @@ public class MinesweeperGUI {
 			public void actionPerformed(ActionEvent e) {
 				JOptionPane.showMessageDialog(null,
 						"Play the traditional Minesweeper game, on a 10x10 or 16x30 dimensions board (or with other dimensions of your choice).\n"
-						+ "You goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!\n"
+						+ "Your goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!\n"
 						+ "The option to play with a time limit is optional.\n"
 				        + "To determine if a cell contains a mine, you need to look at the open neighbor cells,\n"
 				        + "which will either be empty or will contain a number, indicating the cell's number of neighbor cells with a mine.\n"   
