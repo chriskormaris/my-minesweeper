@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import enumerations.CellContent;
 import enumerations.CellType;
 import minesweeper.Cell;
-import minesweeper_gui.MineSweeperGUI;
+import minesweeper_gui.MinesweeperGUI;
 
 
 class CustomMineSweeperTest {
@@ -15,15 +15,15 @@ class CustomMineSweeperTest {
 		String title = "Custom MineSweeper";
 
 		@SuppressWarnings("unused")
-		MineSweeperGUI msg = new MineSweeperGUI(title);
+		MinesweeperGUI msg = new MinesweeperGUI(title);
 		
-		MineSweeperGUI.mineSweeperBoard.getGameBoard();
+		MinesweeperGUI.minesweeperBoard.getGameBoard();
 		
-		int n1 = MineSweeperGUI.mineSweeperBoard.getNumOfRows();
-    	int n2 = MineSweeperGUI.mineSweeperBoard.getNumOfColumns();
+		int n1 = MinesweeperGUI.minesweeperBoard.getNumOfRows();
+    	int n2 = MinesweeperGUI.minesweeperBoard.getNumOfColumns();
 		for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
-            	MineSweeperGUI.mineSweeperBoard.getGameBoard()[i][j] = new Cell(i,j, CellContent.OPEN, 0, CellType.UNPROBED);
+            	MinesweeperGUI.minesweeperBoard.getGameBoard()[i][j] = new Cell(i,j, CellContent.OPEN, 0, CellType.UNPROBED);
             }
 		}
 		
@@ -41,21 +41,21 @@ class CustomMineSweeperTest {
 		 *	   0| 0| 0| 1| 1| 1| 0| 0| 0| 0| 0| 0
 		 *	      0  1  2  3  4  5  6  7  8  9 
 		 */
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[1][3] = new Cell(1, 3, CellContent.MINE, -1, CellType.UNPROBED);
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[2][1] = new Cell(2, 1, CellContent.MINE, -1, CellType.UNPROBED);
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[3][0] = new Cell(3, 0, CellContent.MINE, -1, CellType.UNPROBED);
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[3][4] = new Cell(3, 4, CellContent.MINE, -1, CellType.UNPROBED);
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[3][8] = new Cell(3, 8, CellContent.MINE, -1, CellType.UNPROBED);
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[4][3] = new Cell(4, 3, CellContent.MINE, -1, CellType.UNPROBED);
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[5][6] = new Cell(5, 6, CellContent.MINE, -1, CellType.UNPROBED);
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[6][7] = new Cell(6, 7, CellContent.MINE, -1, CellType.UNPROBED);
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[8][2] = new Cell(8, 2, CellContent.MINE, -1, CellType.UNPROBED);
-		MineSweeperGUI.mineSweeperBoard.getGameBoard()[9][3] = new Cell(9, 3, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[1][3] = new Cell(1, 3, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[2][1] = new Cell(2, 1, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[3][0] = new Cell(3, 0, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[3][4] = new Cell(3, 4, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[3][8] = new Cell(3, 8, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[4][3] = new Cell(4, 3, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[5][6] = new Cell(5, 6, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[6][7] = new Cell(6, 7, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[8][2] = new Cell(8, 2, CellContent.MINE, -1, CellType.UNPROBED);
+		MinesweeperGUI.minesweeperBoard.getGameBoard()[9][3] = new Cell(9, 3, CellContent.MINE, -1, CellType.UNPROBED);
 		
-		MineSweeperGUI.mineSweeperBoard.addNumbers();
+		MinesweeperGUI.minesweeperBoard.addNumbers();
 		
 		System.out.println("MineSweeper game board\n");
-		System.out.println(MineSweeperGUI.mineSweeperBoard);
+		System.out.println(MinesweeperGUI.minesweeperBoard);
 		
 		System.out.println("*****************************");
 		System.out.println();

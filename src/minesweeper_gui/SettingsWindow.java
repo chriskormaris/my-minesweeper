@@ -79,14 +79,14 @@ public class SettingsWindow extends JFrame {
 		handler = new EventHandler();
 		
 		/* Get selected values. */
-		GuiStyle selectedGuiStyle = MineSweeperGUI.gameParameters.guiStyle;
-		boolean enableSounds = MineSweeperGUI.gameParameters.enableSounds;
-		PlayerType selectedPlayerType = MineSweeperGUI.gameParameters.playerType;
-		int numOfRows = MineSweeperGUI.gameParameters.numOfRows;
-		int numOfColumns = MineSweeperGUI.gameParameters.numOfColumns;
-		int numOfMines = MineSweeperGUI.gameParameters.numOfMines;
-		boolean enableTimeLimit = MineSweeperGUI.gameParameters.enableTimeLimit;
-		int gameOverSeconds = MineSweeperGUI.gameParameters.gameOverSeconds;
+		GuiStyle selectedGuiStyle = MinesweeperGUI.gameParameters.guiStyle;
+		boolean enableSounds = MinesweeperGUI.gameParameters.enableSounds;
+		PlayerType selectedPlayerType = MinesweeperGUI.gameParameters.playerType;
+		int numOfRows = MinesweeperGUI.gameParameters.numOfRows;
+		int numOfColumns = MinesweeperGUI.gameParameters.numOfColumns;
+		int numOfMines = MinesweeperGUI.gameParameters.numOfMines;
+		boolean enableTimeLimit = MinesweeperGUI.gameParameters.enableTimeLimit;
+		int gameOverSeconds = MinesweeperGUI.gameParameters.gameOverSeconds;
 		/*----------*/
 		
 		/* Initialize labels. */
@@ -253,10 +253,10 @@ public class SettingsWindow extends JFrame {
 					cellSize = (numOfRows <= 12 || numOfColumns <= 12) ? cellSize : Constants.SMALL_CELL_PIXEL_SIZE;
 					
 					// Change game parameters based on the settings.
-					MineSweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds, 
+					MinesweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds, 
 							playerType, numOfRows, numOfColumns, numOfMines, enableTimeLimit, gameOverSeconds, cellSize); 
 					
-					JOptionPane.showMessageDialog(MineSweeperGUI.frame,
+					JOptionPane.showMessageDialog(MinesweeperGUI.frame,
 							"Game settings have been changed.\nThe changes will be applied in the next new game.",
 							"", JOptionPane.INFORMATION_MESSAGE);
 					dispose();

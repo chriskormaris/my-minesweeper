@@ -6,10 +6,10 @@ import java.util.List;
 
 import enumerations.CellContent;
 import enumerations.CellType;
-import minesweeper_gui.MineSweeperGUI;
+import minesweeper_gui.MinesweeperGUI;
 
 
-public class MineSweeperBoard {
+public class MinesweeperBoard {
 
 	private int numOfRows;
 	private int numOfColumns;
@@ -21,7 +21,7 @@ public class MineSweeperBoard {
     
     
     /*
-     * The initial MineSweeper's 10x10 gameBoard:
+     * The initial Minesweeper's 10x10 gameBoard:
      * 
 	 *      0     1     2     3     4     5     6     7     8     9
      *   _____________________________________________________________
@@ -40,7 +40,7 @@ public class MineSweeperBoard {
 	 * 
      */
     /*
-     * The MineSweeper's cell numbers for a 10x10 gameBoard:
+     * The Minesweeper's cell numbers for a 10x10 gameBoard:
      * 
 	 *     0   1   2   3   4   5   6   7   8     9
      *   _________________________________________
@@ -72,10 +72,10 @@ public class MineSweeperBoard {
 	
 	private double[][] mineProbabilities;
 	
-    public MineSweeperBoard() {
-    	numOfRows = MineSweeperGUI.gameParameters.numOfRows;
-    	numOfColumns = MineSweeperGUI.gameParameters.numOfColumns;
-    	numOfMines = MineSweeperGUI.gameParameters.numOfMines;
+    public MinesweeperBoard() {
+    	numOfRows = MinesweeperGUI.gameParameters.numOfRows;
+    	numOfColumns = MinesweeperGUI.gameParameters.numOfColumns;
+    	numOfMines = MinesweeperGUI.gameParameters.numOfMines;
     	
     	// System.out.println("numOfRows: " + numOfRows);
     	// System.out.println("numOfColumns: " + numOfColumns);
@@ -154,7 +154,7 @@ public class MineSweeperBoard {
 
 
 	// Copy constructor
-    public MineSweeperBoard(MineSweeperBoard otherBoard) {
+    public MinesweeperBoard(MinesweeperBoard otherBoard) {
 		this.numOfRows = otherBoard.numOfRows;
 		this.numOfColumns = otherBoard.numOfColumns;
 		this.numOfMines = otherBoard.numOfMines;
@@ -196,7 +196,7 @@ public class MineSweeperBoard {
 	}
     
     
-    // It gets called after the "probeCell" method, of the class "MineSweeperGUI".
+    // It gets called after the "probeCell" method, of the class "MinesweeperGUI".
     public void probeOpenNeighborCells(int row, int column) {
     	if (gameBoard[row][column].getCellContent() != CellContent.OPEN 
     			&& gameBoard[row][column].getCellType() == CellType.PROBED)
@@ -627,12 +627,12 @@ public class MineSweeperBoard {
 		this.mineProbabilities = mineProbabilities;
 	}
 
-	// It prints the MineSweeper board on the console.
-   	public static void printMineSweeperBoard(Cell[][] gameBoard) {
-		System.out.println(getMineSweeperBoardString(gameBoard));
+	// It prints the Minesweeper board on the console.
+   	public static void printMinesweeperBoard(Cell[][] gameBoard) {
+		System.out.println(getMinesweeperBoardString(gameBoard));
 	}
    	
-   	public static String getMineSweeperBoardString(Cell[][] gameBoard) {
+   	public static String getMinesweeperBoardString(Cell[][] gameBoard) {
    		int n1 = gameBoard.length;
    		int n2 = gameBoard[0].length;
    		
@@ -666,7 +666,7 @@ public class MineSweeperBoard {
    	
    	@Override
    	public String toString() {
-   		return getMineSweeperBoardString(gameBoard);
+   		return getMinesweeperBoardString(gameBoard);
    	}
    	
 }
