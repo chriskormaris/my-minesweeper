@@ -11,10 +11,10 @@ import minesweeper_gui.MinesweeperGUI;
 
 public class MinesweeperBoard {
 
-	private int numOfRows;
-	private int numOfColumns;
+	private final int numOfRows;
+	private final int numOfColumns;
 	
-	private int numOfMines;
+	private final int numOfMines;
 
     /* Immediate move that led to this board. */
     private Move lastMove;
