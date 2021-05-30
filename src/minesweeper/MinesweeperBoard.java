@@ -142,7 +142,7 @@ public class MinesweeperBoard {
     	int n2 = numOfColumns;
         for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
-            	List<Cell> neighborMineCell = getNeighborCellsOfGivenCellContent(gameBoard[i][j], CellContent.MINE);            	
+            	List<Cell> neighborMineCell = getNeighborsOfGivenCellContent(gameBoard[i][j], CellContent.MINE);            	
             	int numOfNeighborMines = neighborMineCell.size();
             	if (numOfNeighborMines > 0 && gameBoard[i][j].getCellContent() != CellContent.MINE) {
             		gameBoard[i][j].setCellContent(CellContent.NUMBER);
@@ -388,7 +388,7 @@ public class MinesweeperBoard {
 	}
 	
 	
-	public List<Cell> getNeighborCellsOfGivenCellType(Cell cell, CellType cellType) {
+	public List<Cell> getNeighborsOfGivenCellType(Cell cell, CellType cellType) {
 		List<Cell> neighborCells = new ArrayList<>();
 		
 		int n1 = numOfRows;
@@ -465,7 +465,7 @@ public class MinesweeperBoard {
 	}
 
 	
-	public List<Cell> getNeighborCellsOfGivenCellContent(Cell cell, CellContent cellContent) {
+	public List<Cell> getNeighborsOfGivenCellContent(Cell cell, CellContent cellContent) {
 		List<Cell> neighborCells = new ArrayList<>();
 		
 		int n1 = numOfRows;

@@ -1,10 +1,6 @@
 package ai;
 
 import java.util.Vector;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 
 import enumerations.PLResolutionResult;
 
@@ -20,10 +16,10 @@ public class PLResolution {
         clauses.getSubclauses().addAll(KB.getSubclauses());
         
         // ...plus a clause containing the negation of the literal we want to prove
-        Literal aCopy = new Literal(a.getName(), !a.getNeg());
-        CNFSubClause aClause = new CNFSubClause();
-        aClause.getLiterals().add(aCopy);
-        clauses.getSubclauses().add(aClause);
+        Literal aNegation = new Literal(a.getName(), !a.getNeg());
+        CNFSubClause aNegationClause = new CNFSubClause();
+        aNegationClause.getLiterals().add(aNegation);
+        clauses.getSubclauses().add(aNegationClause);
         
         // System.out.println("We want to prove...");
         // a.print();
@@ -48,6 +44,9 @@ public class PLResolution {
                     Vector<CNFSubClause> new_subclauses_for_ci_cj = CNFSubClause.resolution(Ci, Cj);
                     
                     if (checkNewSubclauses(new_subclauses_for_ci_cj, newsubclauses, clauses)) {
+                        CNFSubClause aClause = new CNFSubClause();
+                        aClause.getLiterals().add(a);
+                    	KB.getSubclauses().add(aClause);
                     	return true;
                     }
                     
@@ -79,9 +78,11 @@ public class PLResolution {
     public static PLResolutionResult PL_Resolution_Parallel(CNFClause KB, Literal a) {
         // We create a CNFClause that contains all the clauses of our Knowledge Base
     	CNFClause clauses_a = new CNFClause();
-        
+    	clauses_a.getSubclauses().addAll(KB.getSubclauses());
+
         CNFClause clauses_a_neg = new CNFClause();
-        
+        clauses_a_neg.getSubclauses().addAll(KB.getSubclauses());
+
         // ...plus a clause containing the negation of the literal we want to prove
         CNFSubClause aClause = new CNFSubClause();
         aClause.getLiterals().add(a);
@@ -120,34 +121,15 @@ public class PLResolution {
                         // ...we try to apply resolution and we collect any new clauses
                 		Vector<CNFSubClause> new_subclauses_for_ci_cj = CNFSubClause.resolution(Ci, Cj);
                 		
-                		/*
                 		if (checkNewSubclauses(new_subclauses_for_ci_cj, newsubclauses_a, clauses_a)) {
+                			KB.getSubclauses().add(aNegationClause);
                 			return PLResolutionResult.LITERAL_NOT_A;
                 		}
                 		else if (checkNewSubclauses(new_subclauses_for_ci_cj, newsubclauses_a_neg, clauses_a_neg)) {
+                			KB.getSubclauses().add(aClause);
                 			return PLResolutionResult.LITERAL_A;
                 		}
-                		*/
                 		
-                		// Implementation using 2 threads.
-                		ExecutorService pool = Executors.newFixedThreadPool(2);
-                		Future<Boolean> check_a = pool.submit(new CheckNewSubclauses(new_subclauses_for_ci_cj, newsubclauses_a, clauses_a));
-                		Future<Boolean> check_a_neg = pool.submit(new CheckNewSubclauses(new_subclauses_for_ci_cj, newsubclauses_a_neg, clauses_a_neg));
-                		Boolean containsLiteral_a = false;
-                		Boolean containsLiteral_a_neg = false;
-            		    try {
-            		    	containsLiteral_a = check_a.get();
-            		    	containsLiteral_a_neg = check_a_neg.get();            	 
-            	        } catch (InterruptedException | ExecutionException ex) {
-            	            ex.printStackTrace();
-            	        }
-            	        pool.shutdown();
-            		    if (containsLiteral_a) {
-            		    	return PLResolutionResult.LITERAL_NOT_A;
-            		    } else if (containsLiteral_a_neg) {
-            		    	return PLResolutionResult.LITERAL_A;
-            		    }
-            		    
                 	} else if (i == KB.getSubclauses().size() && j < KB.getSubclauses().size()) {
                 		CNFSubClause Cj = KB.getSubclauses().get(j);
 
@@ -155,34 +137,15 @@ public class PLResolution {
                 		Vector<CNFSubClause> new_subclauses_for_a_cj = CNFSubClause.resolution(aClause, Cj);
                 		Vector<CNFSubClause> new_subclauses_for_a_neg_cj = CNFSubClause.resolution(aNegationClause, Cj);
                 		
-                		/*
                 		if (checkNewSubclauses(new_subclauses_for_a_cj, newsubclauses_a, clauses_a)) {
+                			KB.getSubclauses().add(aNegationClause);
                 			return PLResolutionResult.LITERAL_NOT_A;
                 		}
                 		else if (checkNewSubclauses(new_subclauses_for_a_neg_cj, newsubclauses_a_neg, clauses_a_neg)) {
+                			KB.getSubclauses().add(aClause);
                 			return PLResolutionResult.LITERAL_A;
                 		}
-                		*/
                 		
-                		// Implementation using 2 threads.
-                		ExecutorService pool = Executors.newFixedThreadPool(2);
-                		Future<Boolean> check_a = pool.submit(new CheckNewSubclauses(new_subclauses_for_a_cj, newsubclauses_a, clauses_a));
-                		Future<Boolean> check_a_neg = pool.submit(new CheckNewSubclauses(new_subclauses_for_a_neg_cj, newsubclauses_a_neg, clauses_a_neg));
-                		Boolean containsLiteral_a = false;
-                		Boolean containsLiteral_a_neg = false;
-            		    try {
-            		    	containsLiteral_a = check_a.get();
-            		    	containsLiteral_a_neg = check_a_neg.get();            	 
-            	        } catch (InterruptedException | ExecutionException ex) {
-            	            ex.printStackTrace();
-            	        }
-            	        pool.shutdown();
-            		    if (containsLiteral_a) {
-            		    	return PLResolutionResult.LITERAL_NOT_A;
-            		    } else if (containsLiteral_a_neg) {
-            		    	return PLResolutionResult.LITERAL_A;
-            		    }
-            		    
                 	} else if (i < KB.getSubclauses().size() && j == KB.getSubclauses().size()) {
                 		CNFSubClause Ci = KB.getSubclauses().get(i);
 
@@ -190,34 +153,15 @@ public class PLResolution {
                 		Vector<CNFSubClause> new_subclauses_for_ci_a = CNFSubClause.resolution(Ci, aClause);
                 		Vector<CNFSubClause> new_subclauses_for_ci_a_neg = CNFSubClause.resolution(Ci, aNegationClause);
                 		
-                		/*
                 		if (checkNewSubclauses(new_subclauses_for_ci_a, newsubclauses_a, clauses_a)) {
+                			KB.getSubclauses().add(aNegationClause);
                 			return PLResolutionResult.LITERAL_NOT_A;
                 		}
                 		else if (checkNewSubclauses(new_subclauses_for_ci_a_neg, newsubclauses_a_neg, clauses_a_neg)) {
+                			KB.getSubclauses().add(aClause);
                 			return PLResolutionResult.LITERAL_A;
                 		}
-                		*/
                 		
-                		// Implementation using 2 threads.
-                		ExecutorService pool = Executors.newFixedThreadPool(2);
-                		Future<Boolean> check_a = pool.submit(new CheckNewSubclauses(new_subclauses_for_ci_a, newsubclauses_a, clauses_a));
-                		Future<Boolean> check_a_neg = pool.submit(new CheckNewSubclauses(new_subclauses_for_ci_a_neg, newsubclauses_a_neg, clauses_a_neg));
-                		Boolean containsLiteral_a = false;
-                		Boolean containsLiteral_a_neg = false;
-            		    try {
-            		    	containsLiteral_a = check_a.get();
-            		    	containsLiteral_a_neg = check_a_neg.get();            	 
-            	        } catch (InterruptedException | ExecutionException ex) {
-            	            ex.printStackTrace();
-            	        }
-            	        pool.shutdown();
-            		    if (containsLiteral_a) {
-            		    	return PLResolutionResult.LITERAL_NOT_A;
-            		    } else if (containsLiteral_a_neg) {
-            		    	return PLResolutionResult.LITERAL_A;
-            		    }
-            		    
                 	} 
                 	/*
                 	else if (i == KB.getSubclauses().size() && j == KB.getSubclauses().size()) {
@@ -227,34 +171,17 @@ public class PLResolution {
                 		Vector<CNFSubClause> new_subclauses_for_a_a = CNFSubClause.resolution(aClause, aClause);
                 		Vector<CNFSubClause> new_subclauses_for_a_neg_a_neg = CNFSubClause.resolution(aNegationClause, aNegationClause);
                 		
-                		// if (checkNewSubclauses(new_subclauses_for_a_a, newsubclauses_a, clauses_a)) {
-                		//	  System.out.println("Redundant return: LITERAL_NOT_A");
-                		//	  return PLResolutionResult.LITERAL_NOT_A;
-                		// }
-                		// else if (checkNewSubclauses(new_subclauses_for_a_neg_a_neg, newsubclauses_a_neg, clauses_a_neg)) {
-                		//	  System.out.println("Redundant return: LITERAL_A");
-                		//	  return PLResolutionResult.LITERAL_A;
-                		// }
+                		if (checkNewSubclauses(new_subclauses_for_a_a, newsubclauses_a, clauses_a)) {
+                			System.out.println("Redundant return: LITERAL_NOT_A");
+                			KB.getSubclauses().add(aNegationClause);
+                			return PLResolutionResult.LITERAL_NOT_A;
+                		}
+                		else if (checkNewSubclauses(new_subclauses_for_a_neg_a_neg, newsubclauses_a_neg, clauses_a_neg)) {
+                			System.out.println("Redundant return: LITERAL_A");
+                			KB.getSubclauses().add(aClause);
+                			return PLResolutionResult.LITERAL_A;
+                		}
                 		
-                		// Implementation using 2 threads.
-                		ExecutorService pool = Executors.newFixedThreadPool(2);
-                		Future<Boolean> check_a = pool.submit(new CheckNewSubclauses(new_subclauses_for_a_a, newsubclauses_a, clauses_a));
-                		Future<Boolean> check_a_neg = pool.submit(new CheckNewSubclauses(new_subclauses_for_a_neg_a_neg, newsubclauses_a_neg, clauses_a_neg));
-                		Boolean containsLiteral_a = false;
-                		Boolean containsLiteral_a_neg = false;
-            		    try {
-            		    	containsLiteral_a = check_a.get();
-            		    	containsLiteral_a_neg = check_a_neg.get();            	 
-            	        } catch (InterruptedException | ExecutionException ex) {
-            	            ex.printStackTrace();
-            	        }
-            	        pool.shutdown();
-            		    if (containsLiteral_a) {
-            		    	return PLResolutionResult.LITERAL_NOT_A;
-            		    } else if (containsLiteral_a_neg) {
-            		    	return PLResolutionResult.LITERAL_A;
-            		    }
-            		    
                 	}
                 	*/
                     
@@ -334,7 +261,6 @@ public class PLResolution {
         }
         
         return false;
-		
 	}
     
 

@@ -5,9 +5,9 @@ package ai;
  */
 public class Literal implements Comparable<Literal>
 {
-    //The name of the literal
+    // The name of the literal
     private String Name;
-    //Whether or not the literal is negated; if negation is true then it is negated
+    // Whether or not the literal is negated; if negation is true then it is negated
     private boolean negation;
     
     public Literal(String n, boolean neg)
@@ -18,7 +18,7 @@ public class Literal implements Comparable<Literal>
     
     public void print()
     {
-        if(negation)
+        if (negation)
             System.out.println("NOT_" + Name);
         else
             System.out.println(Name);

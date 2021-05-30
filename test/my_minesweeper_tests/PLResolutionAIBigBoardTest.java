@@ -7,7 +7,7 @@ import minesweeper_gui.MinesweeperGUI;
 import utilities.Constants;
 
 
-class PLResolutionAITest {
+class PLResolutionAIBigBoardTest {
 
 	@Test
 	public void testCustomMineSweeper() {
