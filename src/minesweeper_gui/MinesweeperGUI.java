@@ -44,9 +44,11 @@ import javax.swing.border.LineBorder;
 import ai.CNFClause;
 import ai.CNFSubClause;
 import ai.Literal;
+import ai.PLResolution;
 import enumerations.CellContent;
 import enumerations.CellType;
 import enumerations.GuiStyle;
+import enumerations.PLResolutionResult;
 import enumerations.PlayerType;
 import minesweeper.Cell;
 import minesweeper.MinesweeperBoard;
@@ -296,12 +298,11 @@ public class MinesweeperGUI {
 						"I've implemented two AI algorithms that use Propositional Logic with subclauses in CNF, to win the game.\n"
 						+ "    1) The first AI is faster, but has lower probability to win. I've named it \"Fast AI\".\n"
 						+ "The \"Fast AI\" searches the Knowledge Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
-						+ "    2) The second AI is slower, but has higher probability to win. I've named it \"Slow Safe AI\".\n"
-						+ "The \"Slow Safe AI\" does the following process:\n"
+						+ "    2) The second AI is slightly slower, but has higher probability to win. I've named it \"PL Resolution AI\".\n"
+						+ "The \"PL Resolution AI\" does the following process:\n"
 						+ "First, just like the \"Fast AI\", it searches the Knowledge Base (KB) for subclauses with a single literal,\n"
 						+ "for all the cells of the board.\n"
-						+ "Then, if no such subclause is found, it applies PL resolution on all the cells of the board.\n"
-						+ "The PL resolution algorithm is slow, thus sometimes the AI may take longer to make a move.",
+						+ "Then, if no such subclause is found, it applies PL resolution on all the cells of the board.",
 						"Artificial Intelligence", JOptionPane.INFORMATION_MESSAGE);
 			}
 		});
@@ -324,7 +325,7 @@ public class MinesweeperGUI {
 				//		gameParameters.cellSize, gameParameters.cellSize, BufferedImage.TYPE_INT_ARGB);
 				
 				Image dimg = img.getScaledInstance(
-						gameParameters.cellSize, gameParameters.cellSize, Image.SCALE_SMOOTH);
+						gameParameters.cellPixelSize, gameParameters.cellPixelSize, Image.SCALE_SMOOTH);
 				ImageIcon icon = new ImageIcon(dimg);
 				
 				JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, icon);
@@ -585,7 +586,7 @@ public class MinesweeperGUI {
 				// Our cells will be 64x64 px in size, so we'll
 				// "fill this in" using a transparent icon...
 				ImageIcon icon = new ImageIcon(new BufferedImage(
-						gameParameters.cellSize, gameParameters.cellSize, BufferedImage.TYPE_INT_ARGB));
+						gameParameters.cellPixelSize, gameParameters.cellPixelSize, BufferedImage.TYPE_INT_ARGB));
 				button.setIcon(icon);
 								
 				button.setBackground(Constants.UNPROBED_CELL_COLOR);
@@ -695,6 +696,8 @@ public class MinesweeperGUI {
 			// This is our Knowledge Base (KB).
 	        CNFClause KB = new CNFClause();
 	        
+	        buttonsEnabled = false;
+	        
 			while (!minesweeperBoard.isTerminalState()) {
 					// This is just a safe guard to avoid an endless loop.
 					//&& minesweeperBoard.getCellsOfGivenCellType(CellType.UNPROBED).size() != 0) {
@@ -768,7 +771,11 @@ public class MinesweeperGUI {
 	// Gets called after the human player makes a move.
 	// It makes a random or logical AI move, depending on the Knowledge Base.
 	public static void aiMove(CNFClause KB) {
-        Cell cellToProbeOrFlag = getCellToProbeOrFlag(KB);
+        Cell cellToProbeOrFlag = null;
+        // If there are mines left on the board and it's not the first turn, run the CNF AI algorithm.
+        if (minesweeperBoard.getTurn() > 1 && minesweeperBoard.getNumOfRemainingFlags() > 0) {
+        	cellToProbeOrFlag = getCellToProbeOrFlag(KB);
+        }
         
         int row = -1, column = -1;
         if (cellToProbeOrFlag != null) {
@@ -786,7 +793,12 @@ public class MinesweeperGUI {
         	row = cellToProbe.getRow();
         	column = cellToProbe.getColumn();
         	
-        	System.out.println("Probing a random cell, row: " + row + ", column: " + column);
+            if (minesweeperBoard.getNumOfRemainingFlags() > 0) {
+            	System.out.println("Probing a random cell, row: " + row + ", column: " + column);
+            } else if (minesweeperBoard.getNumOfRemainingFlags() == 0) {
+            	System.out.println("Probing a safe random cell, row: " + row + ", column: " + column);
+            }
+        	
         	System.out.println("mine probability: " + minesweeperBoard.getMineProbabilities()[row][column]);
         	probeCell(cellToProbe.getRow(), cellToProbe.getColumn());
     	} else if (cellToProbeOrFlag.getCellType() == CellType.PROBED) {
@@ -854,17 +866,17 @@ public class MinesweeperGUI {
 			}
 		}
 		
-		
-		if (gameParameters.playerType == PlayerType.SLOW_SAFE_AI) {
+		if (gameParameters.playerType == PlayerType.PL_RESOLUTION_AI) {
 			// Iterate the array randomly again.
 	        Collections.shuffle(is);
 	        Collections.shuffle(js);
 			for (int i: is) {
 				for (int j: js) {
 					Cell currentCell = minesweeperBoard.getGameBoard()[i][j];
-					List<Cell> probedNeighbourCells = minesweeperBoard.getNeighbourCellsOfGivenCellType(currentCell, CellType.PROBED);
+					List<Cell> probedNeighborCells = minesweeperBoard.getNeighborCellsOfGivenCellType(currentCell, CellType.PROBED);
+					// Check only the UNRPOBED cells that have at least one PROBED neighbor cell.
 					if (currentCell.getCellType() == CellType.UNPROBED
-							&& probedNeighbourCells.size() >= 1) {
+							&& probedNeighborCells.size() >= 1) {
 						int number = i * gameParameters.numOfColumns + j;
 						
 						// A mine certainly exists on (i, j).
@@ -874,24 +886,30 @@ public class MinesweeperGUI {
 						Literal notXk = new Literal("X" + number, true);
 						
 						// We run the PL resolution algorithm to determine if the literal
-						// can be inferred from our Knowledge Base.
-						if (Utilities.PL_Resolution(KB, Xk)) {
-							// System.out.println("Extracted literal with PL resolution: X" + number);
+						// "Xk" or "notXk" can be inferred from our Knowledge Base.
+						System.out.println("Running parallel PL Resolution for " + Xk + " and " + notXk + "...");
+						PLResolutionResult plResolutionResult = PLResolution.PL_Resolution_Parallel(KB, Xk);
+						
+						// if (PLResolution.PL_Resolution(KB, Xk)) {  // Comment this. It is slow!
+						if (plResolutionResult == PLResolutionResult.LITERAL_A) {
+							System.out.println("Extracted literal with PL resolution: X" + number);
 							Cell cell = new Cell(minesweeperBoard.getGameBoard()[i][j]);
 							cell.setCellType(CellType.FLAGGED);
 							return cell;
-						} else if (Utilities.PL_Resolution(KB, notXk)) {
-							// System.out.println("Extracted literal with PL resolution: notX" + number);
+						// } else if (PLResolution.PL_Resolution(KB, notXk)) {  // Comment this. It is slow!
+						} else if (plResolutionResult == PLResolutionResult.LITERAL_NOT_A) {
+							System.out.println("Extracted literal with PL resolution: notX" + number);
 							Cell cell = new Cell(minesweeperBoard.getGameBoard()[i][j]);
 							cell.setCellType(CellType.PROBED);
 							return cell;
 						}
+						
 					}
 				}
 			}
 		
 		}
-
+		
 		return null;
 	}
 	
@@ -907,17 +925,17 @@ public class MinesweeperGUI {
 				
             	Cell currentCell = minesweeperBoard.getGameBoard()[i][j];
             	
-				List<Cell> unprobedNeighbourCells = minesweeperBoard.getNeighbourCellsOfGivenCellType(currentCell, CellType.UNPROBED);
-				List<Cell> flaggedNeighbourCells = minesweeperBoard.getNeighbourCellsOfGivenCellType(currentCell, CellType.FLAGGED);
+				List<Cell> unprobedNeighborCells = minesweeperBoard.getNeighborCellsOfGivenCellType(currentCell, CellType.UNPROBED);
+				List<Cell> flaggedNeighborCells = minesweeperBoard.getNeighborCellsOfGivenCellType(currentCell, CellType.FLAGGED);
 				
-				// Check only the RPOBED cells that contain a number and that have UNRPOBED neighbour cells. 
-				if (unprobedNeighbourCells.size() != 0
+				// Check only the RPOBED cells that contain a number and that have UNRPOBED neighbor cells. 
+				if (unprobedNeighborCells.size() != 0
 						&& currentCell.getCellType() == CellType.PROBED
 		    			&& currentCell.getCellContent() == CellContent.NUMBER) {
 						
 					// System.out.println("Setting literals for i: " + i + ", j: " + j);
 					
-    				constructCNFSubClausesForNeighbourCells(KB, currentCell.getValue(), unprobedNeighbourCells, flaggedNeighbourCells);
+    				constructCNFSubClausesForNeighborCells(KB, currentCell.getValue(), unprobedNeighborCells, flaggedNeighborCells);
 				}
 				
 			}
@@ -927,18 +945,18 @@ public class MinesweeperGUI {
 	}
 
 
-	// Here are the cases that determine if the neighbours of a cell have a mine or not.
-	private static void constructCNFSubClausesForNeighbourCells(CNFClause KB, int cellValue, List<Cell> unprobedNeighbourCells,
-			List<Cell> flaggedNeighbourCells) {
+	// Here are the cases that determine if the neighbors of a cell have a mine or not.
+	private static void constructCNFSubClausesForNeighborCells(CNFClause KB, int cellValue, List<Cell> unprobedNeighborCells,
+			List<Cell> flaggedNeighborCells) {
 		
-		boolean minesExist = (unprobedNeighbourCells.size() + flaggedNeighbourCells.size() == cellValue)
-								&& flaggedNeighbourCells.size() != cellValue;
+		boolean minesExist = (unprobedNeighborCells.size() + flaggedNeighborCells.size() == cellValue)
+								&& flaggedNeighborCells.size() != cellValue;
 		
 		// Set the literals for mine cells.
 		if (minesExist) {
-			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
-				int row = unprobedNeighbourCell.getRow();
-				int column = unprobedNeighbourCell.getColumn();
+			for (Cell unprobedNeighborCell: unprobedNeighborCells) {
+				int row = unprobedNeighborCell.getRow();
+				int column = unprobedNeighborCell.getColumn();
 				int number = row * gameParameters.numOfColumns + column;
 				String literalName = "X" + number;
 				Literal Xk = new Literal(literalName, false);
@@ -946,15 +964,15 @@ public class MinesweeperGUI {
 				subClause.getLiterals().add(Xk);
 				KB.getSubclauses().add(subClause);
 				
-				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbour cells equal to: 1
+				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 1
 				minesweeperBoard.getMineProbabilities()[row][column] = 1;
 			}
 		} 
 		// Set the literals for safe cells.
-		else if (flaggedNeighbourCells.size() == cellValue) {
-			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
-				int row = unprobedNeighbourCell.getRow();
-				int column = unprobedNeighbourCell.getColumn();
+		else if (flaggedNeighborCells.size() == cellValue) {
+			for (Cell unprobedNeighborCell: unprobedNeighborCells) {
+				int row = unprobedNeighborCell.getRow();
+				int column = unprobedNeighborCell.getColumn();
 				int number = row * gameParameters.numOfColumns + column;
 				String literalName = "X" + number;
 				Literal notXk = new Literal(literalName, true);
@@ -962,25 +980,25 @@ public class MinesweeperGUI {
 				subClause.getLiterals().add(notXk);
 				KB.getSubclauses().add(subClause);
 				
-				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbour cells equal to: 0
+				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 0
 				minesweeperBoard.getMineProbabilities()[row][column] = 0;
 			}
 		}
-		// In the final case, we add in the KB a CNF subclause with all the UNPROBED neighbour cells.
-		else if (gameParameters.playerType == PlayerType.SLOW_SAFE_AI) {
+		// In the final case, we add in the KB a CNF subclause with all the UNPROBED neighbor cells.
+		else if (gameParameters.playerType == PlayerType.PL_RESOLUTION_AI) {
 			CNFSubClause subClause = new CNFSubClause();
-			for (Cell unprobedNeighbourCell: unprobedNeighbourCells) {
-				int row = unprobedNeighbourCell.getRow();
-				int column = unprobedNeighbourCell.getColumn();
+			for (Cell unprobedNeighborCell: unprobedNeighborCells) {
+				int row = unprobedNeighborCell.getRow();
+				int column = unprobedNeighborCell.getColumn();
 				int number = row * gameParameters.numOfColumns + column;
 				String literalName = "X" + number;
 				Literal Xk = new Literal(literalName, false);
 				subClause.getLiterals().add(Xk);
 				
-				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbour cells equal to:
-				// (cellValue - flaggedNeighbourCells.size()) / unprobedNeighbourCells.size()
-				minesweeperBoard.getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighbourCells.size())
-						/ unprobedNeighbourCells.size();
+				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to:
+				// (cellValue - flaggedNeighborCells.size()) / unprobedNeighborCells.size()
+				minesweeperBoard.getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighborCells.size())
+						/ unprobedNeighborCells.size();
 			}
 			KB.getSubclauses().add(subClause);
 		}
@@ -1172,7 +1190,7 @@ public class MinesweeperGUI {
 		button.setBackground(Constants.UNPROBED_CELL_COLOR);
 		
 		ImageIcon icon = new ImageIcon(new BufferedImage(
-				gameParameters.cellSize, gameParameters.cellSize, BufferedImage.TYPE_INT_ARGB));
+				gameParameters.cellPixelSize, gameParameters.cellPixelSize, BufferedImage.TYPE_INT_ARGB));
 		button.setIcon(icon);
 		
 		Move move = new Move(row, column, CellType.UNPROBED);
@@ -1262,7 +1280,7 @@ public class MinesweeperGUI {
 					
 					if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED) {
 						ImageIcon icon = new ImageIcon(new BufferedImage(
-								gameParameters.cellSize, gameParameters.cellSize, BufferedImage.TYPE_INT_ARGB));
+								gameParameters.cellPixelSize, gameParameters.cellPixelSize, BufferedImage.TYPE_INT_ARGB));
 						button.setIcon(icon);
 					} else if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.FLAGGED) {
 						drawImageOnButton(button, Constants.FLAG_IMG_PATH);
@@ -1291,7 +1309,7 @@ public class MinesweeperGUI {
 		for (int i=0; i<gameParameters.numOfRows; i++) {
 			for (int j=0; j<gameParameters.numOfColumns; j++) {
 				JButton button = minesweeperBoardSquares[gameParameters.numOfRows - 1 - i][j];
-					
+				
 				if (minesweeperBoard.getGameBoard()[i][j].getCellType() != CellType.PROBED
 						 || minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
 					
@@ -1318,14 +1336,14 @@ public class MinesweeperGUI {
 			}
 		}
 	}
-
+	
 	
 	private static ImageIcon getScaledImage(BufferedImage img) {
 		double width = img.getWidth();
 		double height = img.getHeight();
 		
 		Image dimg = img.getScaledInstance(
-				(int) (width / (height / gameParameters.cellSize)), gameParameters.cellSize, Image.SCALE_SMOOTH);
+				(int) (width / (height / gameParameters.cellPixelSize)), gameParameters.cellPixelSize, Image.SCALE_SMOOTH);
 		ImageIcon icon = new ImageIcon(dimg);
 		
 		return icon;
@@ -1338,6 +1356,7 @@ public class MinesweeperGUI {
 	
 	
 	public static void main(String[] args) {
+		
 		@SuppressWarnings("unused")
 		MinesweeperGUI cbg = new MinesweeperGUI(TITLE);
 		

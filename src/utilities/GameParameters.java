@@ -9,7 +9,7 @@ public class GameParameters {
 	// Default constructor
 	public GameParameters() {
 		if (Constants.SCREEN_SIZE.getHeight() < 1080) {
-			cellSize = Constants.SMALL_SCREEN_CELL_PIXEL_SIZE;
+			cellPixelSize = Constants.SMALL_SCREEN_CELL_PIXEL_SIZE;
 		}
 	}
 	
@@ -25,12 +25,12 @@ public class GameParameters {
 		this.numOfMines = otherGameParameters.numOfMines;
 		this.enableTimeLimit = otherGameParameters.enableTimeLimit;
 		this.gameOverSeconds = otherGameParameters.gameOverSeconds;
-		this.cellSize = otherGameParameters.cellSize;
+		this.cellPixelSize = otherGameParameters.cellPixelSize;
 	}
 	
 	
 	public GameParameters(GuiStyle guiStyle, boolean enableSounds, PlayerType playerType, int numOfRows,
-						  int numOfColumns, int numOfMines, boolean timeLimit, int gameOverSeconds, int cellSize) {
+						  int numOfColumns, int numOfMines, boolean timeLimit, int gameOverSeconds, int cellPixelSize) {
 		this.guiStyle = guiStyle;
 		this.enableSounds = enableSounds;
 		this.playerType = playerType;
@@ -41,7 +41,7 @@ public class GameParameters {
 		this.numOfMines = numOfMines;
 		this.enableTimeLimit = timeLimit;
 		this.gameOverSeconds = gameOverSeconds;
-		this.cellSize = cellSize;
+		this.cellPixelSize = cellPixelSize;
 	}
 
 
@@ -68,7 +68,7 @@ public class GameParameters {
 	
 	public int gameOverSeconds = Constants.DEFAULT_GAMEOVER_SECONDS;
 	
-	public int cellSize = Constants.BIG_SCREEN_CELL_PIXEL_SIZE;
+	public int cellPixelSize = Constants.BIG_SCREEN_CELL_PIXEL_SIZE;
 	// public int cellSize = Constants.SMALL_CELL_PIXEL_SIZE;
 
 }

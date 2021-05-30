@@ -8,7 +8,7 @@ public class Constants {
 	
 	private Constants() { }  // Prevents instantiation.
 	
-	public static final double VERSION = 2.8;
+	public static final double VERSION = 2.9;
 
 	public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -31,7 +31,7 @@ public class Constants {
 	public static final int DEFAULT_NUM_OF_MINES = 10;
 	public static final int DEFAULT_GAMEOVER_SECONDS = 100;
 	
-	public static final long AI_MOVE_MILLISECONDS = 250;
+	public static final long AI_MOVE_MILLISECONDS = 200;
 	
 	public static final String MINE_IMG_PATH = "images/gui/mine.png";
 	public static final String FLAG_IMG_PATH = "images/gui/flag.png";

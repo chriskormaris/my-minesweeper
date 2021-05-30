@@ -137,13 +137,13 @@ public class SettingsWindow extends JFrame {
 		player_type_drop_down = new JComboBox<String>();
 		player_type_drop_down.addItem("Human");
 		player_type_drop_down.addItem("Fast AI");
-		player_type_drop_down.addItem("Slow Safe AI");
+		player_type_drop_down.addItem("PL Resolution AI");
 		
 		if (selectedPlayerType == PlayerType.HUMAN)
 			player_type_drop_down.setSelectedIndex(0);
 		else if (selectedPlayerType == PlayerType.FAST_AI)
 			player_type_drop_down.setSelectedIndex(1);
-		else if (selectedPlayerType == PlayerType.SLOW_SAFE_AI)
+		else if (selectedPlayerType == PlayerType.PL_RESOLUTION_AI)
 			player_type_drop_down.setSelectedIndex(2);
 		/*----------*/
 		
@@ -249,12 +249,13 @@ public class SettingsWindow extends JFrame {
 					numOfMines = (numOfMines > numOfRows * numOfColumns) ? numOfRows * numOfColumns : numOfMines;
 					boolean enableTimeLimit = enable_time_limit_check_box.isSelected();
 					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
-					int cellSize = (Constants.SCREEN_SIZE.getHeight() >= 1080) ? Constants.BIG_SCREEN_CELL_PIXEL_SIZE : Constants.SMALL_SCREEN_CELL_PIXEL_SIZE;
-					cellSize = (numOfRows <= 12 || numOfColumns <= 12) ? cellSize : Constants.SMALL_CELL_PIXEL_SIZE;
+					int cellPixelSize = (Constants.SCREEN_SIZE.getHeight() >= 1080) 
+							? Constants.BIG_SCREEN_CELL_PIXEL_SIZE : Constants.SMALL_SCREEN_CELL_PIXEL_SIZE;
+					cellPixelSize = (numOfRows <= 12 || numOfColumns <= 12) ? cellPixelSize : Constants.SMALL_CELL_PIXEL_SIZE;
 					
 					// Change game parameters based on the settings.
 					MinesweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds, 
-							playerType, numOfRows, numOfColumns, numOfMines, enableTimeLimit, gameOverSeconds, cellSize); 
+							playerType, numOfRows, numOfColumns, numOfMines, enableTimeLimit, gameOverSeconds, cellPixelSize); 
 					
 					JOptionPane.showMessageDialog(MinesweeperGUI.frame,
 							"Game settings have been changed.\nThe changes will be applied in the next new game.",
