@@ -935,11 +935,17 @@ public class MinesweeperGUI {
 				if (unprobedNeighborCells.size() != 0
 						&& currentCell.getCellType() == CellType.PROBED
 		    			&& currentCell.getCellContent() == CellContent.NUMBER) {
-						
 					// System.out.println("Setting literals for i: " + i + ", j: " + j);
-					
     				constructCNFSubClausesForNeighborCells(KB, currentCell, unprobedNeighborCells, flaggedNeighborCells, cellsWithUnflaggedNeighborCells);
+				} 
+				
+				// If the remaining number of flags is 0, then all the rest UNPROBED cells are safe to probe.
+				else if (currentCell.getCellType() == CellType.UNPROBED
+						&& minesweeperBoard.getNumOfRemainingFlags() == 0) {
+					// System.out.println("Special Case (0 flags remaining): Adding cell to KB as safe to probe...");
+					addCellLiteralToKB(KB, currentCell, true);
 				}
+				
 				
 			}
 		}
@@ -1006,11 +1012,6 @@ public class MinesweeperGUI {
 		}
 		
 		/* Special cases. */
-		
-		// If the remaining number of flags is 0, then all the rest UNPROBED cells are safe.
-		else if (minesweeperBoard.getNumOfRemainingFlags() == 0) {
-			addCellLiteralToKB(KB, currentCell, true);
-		}
 		
 		// If the remaining number of flags is 1 and we can't find for sure the cell to flag,
 		// we search for a common UNPROBED neighbor between the cells that have unflagged mine neighbor cells.
