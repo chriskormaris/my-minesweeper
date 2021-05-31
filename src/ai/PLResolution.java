@@ -130,22 +130,6 @@ public class PLResolution {
                 			return PLResolutionResult.LITERAL_A;
                 		}
                 		
-                	} else if (i == KB.getSubclauses().size() && j < KB.getSubclauses().size()) {
-                		CNFSubClause Cj = KB.getSubclauses().get(j);
-
-                		// ...we try to apply resolution and we collect any new clauses
-                		Vector<CNFSubClause> new_subclauses_for_a_cj = CNFSubClause.resolution(aClause, Cj);
-                		Vector<CNFSubClause> new_subclauses_for_a_neg_cj = CNFSubClause.resolution(aNegationClause, Cj);
-                		
-                		if (checkNewSubclauses(new_subclauses_for_a_cj, newsubclauses_a, clauses_a)) {
-                			KB.getSubclauses().add(aNegationClause);
-                			return PLResolutionResult.LITERAL_NOT_A;
-                		}
-                		else if (checkNewSubclauses(new_subclauses_for_a_neg_cj, newsubclauses_a_neg, clauses_a_neg)) {
-                			KB.getSubclauses().add(aClause);
-                			return PLResolutionResult.LITERAL_A;
-                		}
-                		
                 	} else if (i < KB.getSubclauses().size() && j == KB.getSubclauses().size()) {
                 		CNFSubClause Ci = KB.getSubclauses().get(i);
 
@@ -162,28 +146,7 @@ public class PLResolution {
                 			return PLResolutionResult.LITERAL_A;
                 		}
                 		
-                	} 
-                	/*
-                	else if (i == KB.getSubclauses().size() && j == KB.getSubclauses().size()) {
-            			System.out.println("Running redundant resolution...");
-
-                		// ...we try to apply resolution and we collect any new clauses
-                		Vector<CNFSubClause> new_subclauses_for_a_a = CNFSubClause.resolution(aClause, aClause);
-                		Vector<CNFSubClause> new_subclauses_for_a_neg_a_neg = CNFSubClause.resolution(aNegationClause, aNegationClause);
-                		
-                		if (checkNewSubclauses(new_subclauses_for_a_a, newsubclauses_a, clauses_a)) {
-                			System.out.println("Redundant return: LITERAL_NOT_A");
-                			KB.getSubclauses().add(aNegationClause);
-                			return PLResolutionResult.LITERAL_NOT_A;
-                		}
-                		else if (checkNewSubclauses(new_subclauses_for_a_neg_a_neg, newsubclauses_a_neg, clauses_a_neg)) {
-                			System.out.println("Redundant return: LITERAL_A");
-                			KB.getSubclauses().add(aClause);
-                			return PLResolutionResult.LITERAL_A;
-                		}
-                		
                 	}
-                	*/
                     
                 }
             }                        
