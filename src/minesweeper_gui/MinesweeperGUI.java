@@ -951,7 +951,7 @@ public class MinesweeperGUI {
 		
 		if (minesweeperBoard.getNumOfRemainingFlags() == 1) {
 			// Search for the common UNPROBED neighbor to flag.
-			System.out.println("Special Case (1 flag remaining): Searching for a common neighbor to probe...");
+			// System.out.println("Special Case (1 flag remaining): Searching for a common neighbor to probe...");
 			List<Cell> previousUnprobedNeighborCells = new ArrayList<>();
 			for (Cell cellWithUnflaggedNeighborCells: cellsWithUnflaggedNeighborCells) {
 				List<Cell> currentUnprobedNeighborCells = minesweeperBoard.getNeighborsOfGivenCellType(cellWithUnflaggedNeighborCells, CellType.UNPROBED);
