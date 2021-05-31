@@ -1,5 +1,6 @@
 package ai;
 
+import java.util.Iterator;
 import java.util.Vector;
 
 /*
@@ -26,10 +27,10 @@ public class CNFClause
     public boolean containsLiteral(Literal literal) {
     	for (CNFSubClause cnfSubClause: theClauses) {
 			if (cnfSubClause.getLiterals().size() == 1) {
-				for (Literal otherLiteral: cnfSubClause.getLiterals()) {
-					if (literal.getName().equals(otherLiteral.getName()) && literal.getNeg() == otherLiteral.getNeg()) {
-						return true;
-					}
+				Iterator<Literal> iter = cnfSubClause.getLiterals().iterator();
+				Literal otherLiteral = iter.next();
+				if (literal.getName().equals(otherLiteral.getName()) && literal.getNeg() == otherLiteral.getNeg()) {
+					return true;
 				}
 			}
 		}

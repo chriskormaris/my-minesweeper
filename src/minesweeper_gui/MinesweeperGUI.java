@@ -946,7 +946,6 @@ public class MinesweeperGUI {
 					addCellLiteralToKB(KB, currentCell, true);
 				}
 				
-				
 			}
 		}
 		
