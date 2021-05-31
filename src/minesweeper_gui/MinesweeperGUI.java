@@ -972,11 +972,15 @@ public class MinesweeperGUI {
 			}
 			
 			if (commonNeighbor != null) {
-				for (Cell unprobedNeighborCell: allUnprobedNeighborCells) {
-					if (commonNeighbor.getRow() != unprobedNeighborCell.getRow()
-						&& commonNeighbor.getColumn() != unprobedNeighborCell.getColumn()) {
-						// Add the UNPROBED neighbors to KB as safe cells.
-						addCellLiteralToKB(KB, unprobedNeighborCell, true);
+				for (int i=0; i<gameParameters.numOfRows; i++) {
+					for (int j=0; j<gameParameters.numOfColumns; j++) {
+						Cell currentCell = minesweeperBoard.getGameBoard()[i][j];
+						if (currentCell.getCellType() == CellType.UNPROBED
+							&& commonNeighbor.getRow() != currentCell.getRow()
+							&& commonNeighbor.getColumn() != currentCell.getColumn()) {
+							// Add the UNPROBED neighbors to KB as safe cells.
+							addCellLiteralToKB(KB, currentCell, true);
+						}
 					}
 				}
 			}
