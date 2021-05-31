@@ -298,7 +298,7 @@ public class MinesweeperGUI {
 						"I've implemented two AI algorithms that use Propositional Logic with subclauses in CNF, to win the game.\n"
 						+ "    1) The first AI is faster, but has lower probability to win. I've named it \"Fast AI\".\n"
 						+ "The \"Fast AI\" searches the Knowledge Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
-						+ "    2) The second AI is slightly slower, but has higher probability to win. I've named it \"PL Resolution AI\".\n"
+						+ "    2) The second AI is slower in big boards, but has higher probability to win. I've named it \"PL Resolution AI\".\n"
 						+ "The \"PL Resolution AI\" does the following process:\n"
 						+ "First, just like the \"Fast AI\", it searches the Knowledge Base (KB) for subclauses with a single literal,\n"
 						+ "for all the cells of the board.\n"
