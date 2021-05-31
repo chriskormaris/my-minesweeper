@@ -777,7 +777,7 @@ public class MinesweeperGUI {
 	public static void aiMove(CNFClause KB) {
         Cell cellToProbeOrFlag = null;
         // If there are mines left on the board and it's not the first turn, run the CNF AI algorithm.
-        if (minesweeperBoard.getTurn() > 1 && minesweeperBoard.getNumOfRemainingFlags() > 0) {
+        if (minesweeperBoard.getTurn() > 1) {
         	cellToProbeOrFlag = getCellToProbeOrFlag(KB);
         }
         
@@ -797,12 +797,7 @@ public class MinesweeperGUI {
         	row = cellToProbe.getRow();
         	column = cellToProbe.getColumn();
         	
-            if (minesweeperBoard.getNumOfRemainingFlags() > 0) {
-            	System.out.println("Probing a random cell, row: " + row + ", column: " + column);
-            } else if (minesweeperBoard.getNumOfRemainingFlags() == 0) {
-            	System.out.println("Probing a safe random cell, row: " + row + ", column: " + column);
-            }
-        	
+        	System.out.println("Probing a random cell, row: " + row + ", column: " + column);
         	System.out.println("mine probability: " + minesweeperBoard.getMineProbabilities()[row][column]);
         	probeCell(cellToProbe.getRow(), cellToProbe.getColumn());
     	} else if (cellToProbeOrFlag.getCellType() == CellType.PROBED) {
@@ -950,20 +945,35 @@ public class MinesweeperGUI {
 		}
 		
 		if (minesweeperBoard.getNumOfRemainingFlags() == 1) {
+			Cell commonNeighbor = null;
+			List<Cell> allUnprobedNeighborCells = new ArrayList<>();
+			
 			// Search for the common UNPROBED neighbor to flag.
 			// System.out.println("Special Case (1 flag remaining): Searching for a common neighbor to probe...");
 			List<Cell> previousUnprobedNeighborCells = new ArrayList<>();
 			for (Cell cellWithUnflaggedNeighborCells: cellsWithUnflaggedNeighborCells) {
 				List<Cell> currentUnprobedNeighborCells = minesweeperBoard.getNeighborsOfGivenCellType(cellWithUnflaggedNeighborCells, CellType.UNPROBED);
-				// Find the common elements
+				allUnprobedNeighborCells = Utilities.union(allUnprobedNeighborCells, currentUnprobedNeighborCells);
+				// Find the common elements.
 				previousUnprobedNeighborCells.retainAll(currentUnprobedNeighborCells);
 				if (previousUnprobedNeighborCells.size() == 1) {
-					// Return the common neighbor
-					Cell commonNeighbor = currentUnprobedNeighborCells.get(0);
+					// Return the common neighbor.
+					commonNeighbor = currentUnprobedNeighborCells.get(0);
+					// Add the common mine neighbor to KB.
 					addCellLiteralToKB(KB, commonNeighbor, false);
 					break;
 				}
 				previousUnprobedNeighborCells = currentUnprobedNeighborCells;
+			}
+			
+			if (commonNeighbor != null) {
+				for (Cell unprobedNeighborCell: allUnprobedNeighborCells) {
+					if (commonNeighbor.getRow() != unprobedNeighborCell.getRow()
+						&& commonNeighbor.getColumn() != unprobedNeighborCell.getColumn()) {
+						// Add the UNPROBED neighbors to KB as safe cells.
+						addCellLiteralToKB(KB, unprobedNeighborCell, true);
+					}
+				}
 			}
 		}
 		
@@ -982,29 +992,26 @@ public class MinesweeperGUI {
 		// Set the literals for mine cells.
 		if (minesExist) {
 			for (Cell unprobedNeighborCell: unprobedNeighborCells) {
-				int row = unprobedNeighborCell.getRow();
-				int column = unprobedNeighborCell.getColumn();
 				addCellLiteralToKB(KB, unprobedNeighborCell, false);
-				
-				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 1
-				minesweeperBoard.getMineProbabilities()[row][column] = 1;
+				// It also sets the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 1
 			}
 		}
 		
 		// Set the literals for safe cells.
 		else if (flaggedNeighborCells.size() == cellValue) {
 			for (Cell unprobedNeighborCell: unprobedNeighborCells) {
-				int row = unprobedNeighborCell.getRow();
-				int column = unprobedNeighborCell.getColumn();
 				addCellLiteralToKB(KB, unprobedNeighborCell, true);
-
-				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 0
-				minesweeperBoard.getMineProbabilities()[row][column] = 0;
+				// It also sets the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 0
 			}
 		}
 		
 		/* Special cases. */
-
+		
+		// If the remaining number of flags is 0, then all the rest UNPROBED cells are safe.
+		else if (minesweeperBoard.getNumOfRemainingFlags() == 0) {
+			addCellLiteralToKB(KB, currentCell, true);
+		}
+		
 		// If the remaining number of flags is 1 and we can't find for sure the cell to flag,
 		// we search for a common UNPROBED neighbor between the cells that have unflagged mine neighbor cells.
 		else if (currentCell.getCellContent() == CellContent.NUMBER && minesweeperBoard.getNumOfRemainingFlags() == 1) {
@@ -1044,6 +1051,12 @@ public class MinesweeperGUI {
 		CNFSubClause subClause = new CNFSubClause();
 		subClause.getLiterals().add(Xk);
 		KB.getSubclauses().add(subClause);
+		
+		if (negation) {  // NO MINE
+			minesweeperBoard.getMineProbabilities()[row][column] = 0;
+		} else {  // MINE
+			minesweeperBoard.getMineProbabilities()[row][column] = 1;
+		}
 	}
 
 	
