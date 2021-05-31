@@ -978,7 +978,7 @@ public class MinesweeperGUI {
 						if (currentCell.getCellType() == CellType.UNPROBED
 							&& commonNeighbor.getRow() != currentCell.getRow()
 							&& commonNeighbor.getColumn() != currentCell.getColumn()) {
-							// Add the UNPROBED neighbors to KB as safe cells.
+							// Add the UNPROBED cell to the KB as a safe cell.
 							addCellLiteralToKB(KB, currentCell, true);
 						}
 					}
