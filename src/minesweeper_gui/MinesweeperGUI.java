@@ -838,7 +838,7 @@ public class MinesweeperGUI {
         }
         Collections.shuffle(js);
         
-        		
+        
         // Iterate the array randomly.
 		for (int i: is) {
 			for (int j: js) {
