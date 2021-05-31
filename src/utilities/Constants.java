@@ -8,10 +8,10 @@ public class Constants {
 	
 	private Constants() { }  // Prevents instantiation.
 	
-	public static final double VERSION = 2.9;
-
+	public static final double VERSION = 3.0;
+	
 	public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-
+	
 	public static final int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 40;
 	public static final int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
 	public static final int WIDE_WIDTH = (int) SCREEN_SIZE.getWidth() - (int) SCREEN_SIZE.getWidth() / 4;
@@ -37,7 +37,7 @@ public class Constants {
 	public static final String FLAG_IMG_PATH = "images/gui/flag.png";
 	public static final String ICON_PATH = FLAG_IMG_PATH;
 	public static final String QUESTION_MARK_IMG_PATH = "images/gui/question-mark.png";
-
+	
 	public static final String ONE_IMG_PATH = "images/gui/grunge-number-2-1-122x300.png";
 	public static final String TWO_IMG_PATH = "images/gui/grunge-number-2-2-177x300.png";
 	public static final String THREE_IMG_PATH = "images/gui/grunge-number-2-3-145x300.png";
@@ -46,5 +46,5 @@ public class Constants {
 	public static final String SIX_IMG_PATH = "images/gui/grunge-number-2-6-149x300.png";
 	public static final String SEVEN_IMG_PATH = "images/gui/grunge-number-2-7-173x300.png";
 	public static final String EIGHT_IMG_PATH = "images/gui/grunge-number-2-8-148x300.png";
-
+	
 }
