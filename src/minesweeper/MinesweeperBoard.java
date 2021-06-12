@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import enumerations.CellContent;
-import enumerations.CellType;
+import enumeration.CellContent;
+import enumeration.CellType;
 import minesweeper_gui.MinesweeperGUI;
 
 

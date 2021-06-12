@@ -1,7 +1,7 @@
 package minesweeper;
 
-import enumerations.CellContent;
-import enumerations.CellType;
+import enumeration.CellContent;
+import enumeration.CellType;
 
 public class Cell {
 	

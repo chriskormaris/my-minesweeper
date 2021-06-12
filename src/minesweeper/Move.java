@@ -1,6 +1,6 @@
 package minesweeper;
 
-import enumerations.CellType;
+import enumeration.CellType;
 
 /* A class describing a move in the board
  * Every produced child corresponds to a move

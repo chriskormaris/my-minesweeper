@@ -2,9 +2,9 @@ package my_minesweeper_tests;
 
 import org.junit.jupiter.api.Test;
 
-import enumerations.PlayerType;
+import enumeration.PlayerType;
 import minesweeper_gui.MinesweeperGUI;
-import utilities.Constants;
+import utility.Constants;
 
 
 class PLResolutionAIBigBoardTest {

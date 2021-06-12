@@ -45,18 +45,18 @@ import ai.CNFClause;
 import ai.CNFSubClause;
 import ai.Literal;
 import ai.PLResolution;
-import enumerations.CellContent;
-import enumerations.CellType;
-import enumerations.GuiStyle;
-import enumerations.PLResolutionResult;
-import enumerations.PlayerType;
+import enumeration.CellContent;
+import enumeration.CellType;
+import enumeration.GuiStyle;
+import enumeration.PLResolutionResult;
+import enumeration.PlayerType;
 import minesweeper.Cell;
 import minesweeper.MinesweeperBoard;
 import minesweeper.Move;
-import utilities.Constants;
-import utilities.GameParameters;
-import utilities.ResourceLoader;
-import utilities.Utilities;
+import utility.Constants;
+import utility.GameParameters;
+import utility.ResourceLoader;
+import utility.Utilities;
 
 
 public class MinesweeperGUI {

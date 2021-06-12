@@ -2,9 +2,9 @@ package my_minesweeper_tests;
 
 import org.junit.jupiter.api.Test;
 
-import enumerations.CellContent;
-import enumerations.CellType;
-import enumerations.PlayerType;
+import enumeration.CellContent;
+import enumeration.CellType;
+import enumeration.PlayerType;
 import minesweeper.Cell;
 import minesweeper_gui.MinesweeperGUI;
 // import utilities.Constants;

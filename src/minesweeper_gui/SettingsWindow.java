@@ -14,10 +14,10 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 
-import enumerations.PlayerType;
-import enumerations.GuiStyle;
-import utilities.Constants;
-import utilities.GameParameters;
+import enumeration.GuiStyle;
+import enumeration.PlayerType;
+import utility.Constants;
+import utility.GameParameters;
 
 
 public class SettingsWindow extends JFrame {

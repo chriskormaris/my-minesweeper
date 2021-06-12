@@ -1,7 +1,7 @@
-package utilities;
+package utility;
 
-import enumerations.PlayerType;
-import enumerations.GuiStyle;
+import enumeration.GuiStyle;
+import enumeration.PlayerType;
 
 public class GameParameters {
 	

@@ -2,7 +2,7 @@ package ai;
 
 import java.util.Vector;
 
-import enumerations.PLResolutionResult;
+import enumeration.PLResolutionResult;
 
 
 public class PLResolution {
