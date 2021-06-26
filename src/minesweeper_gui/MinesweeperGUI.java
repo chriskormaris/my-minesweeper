@@ -412,8 +412,8 @@ public class MinesweeperGUI {
 			// The terminal states are: "land on mine", "out of time" and "win".
 			if (!buttonsEnabled) {
 				buttonsEnabled = true;
-			}			
-
+			}
+			
 			redrawCells();
 			
 			System.out.println();
@@ -921,10 +921,13 @@ public class MinesweeperGUI {
 	// "notXk" is a literal that means that the k-th cell is certainly safe.
 	private static void constructKnowldedgeBase(CNFClause KB) {
 		
+		// This list is used when we have only 1 flag left and we are not sure
+		// which cell to flag.
 		List<Cell> cellsWithUnflaggedNeighborCells = new ArrayList<>();
 		
 		for (int i=0; i<gameParameters.numOfRows; i++) {
 			for (int j=0; j<gameParameters.numOfColumns; j++) {
+				// System.out.println("Setting literals for i: " + i + ", j: " + j);
 				
             	Cell currentCell = minesweeperBoard.getGameBoard()[i][j];
             	
@@ -935,15 +938,34 @@ public class MinesweeperGUI {
 				if (unprobedNeighborCells.size() != 0
 						&& currentCell.getCellType() == CellType.PROBED
 		    			&& currentCell.getCellContent() == CellContent.NUMBER) {
-					// System.out.println("Setting literals for i: " + i + ", j: " + j);
-    				constructCNFSubClausesForNeighborCells(KB, currentCell, unprobedNeighborCells, flaggedNeighborCells, cellsWithUnflaggedNeighborCells);
-				} 
+										
+					// If the remaining number of flags is 1 and we can't find for sure the cell to flag,
+					// we search for a common UNPROBED neighbor between the cells that have unflagged mine neighbor cells.
+					if (currentCell.getCellContent() == CellContent.NUMBER && minesweeperBoard.getNumOfRemainingFlags() == 1) {
+						if (currentCell.getValue() != flaggedNeighborCells.size()) {
+							cellsWithUnflaggedNeighborCells.add(currentCell);
+						}
+					} 
+					
+					else {
+	    				constructCNFSubClausesForNeighborCells(KB, currentCell, unprobedNeighborCells, flaggedNeighborCells);	
+					}
+				}
+				
+				/* Special cases. */
 				
 				// If the remaining number of flags is 0, then all the rest UNPROBED cells are safe to probe.
 				else if (currentCell.getCellType() == CellType.UNPROBED
 						&& minesweeperBoard.getNumOfRemainingFlags() == 0) {
 					// System.out.println("Special Case (0 flags remaining): Adding cell to KB as safe to probe...");
 					addCellLiteralToKB(KB, currentCell, true);
+				}
+				
+				// If the remaining number of flags is equal to the unprobed cells, then all the rest UNPROBED cells certainly contain a mine.
+				else if (currentCell.getCellType() == CellType.UNPROBED
+						&& minesweeperBoard.getNumOfRemainingFlags() == minesweeperBoard.countNumberOfCellsOfGivenType(CellType.UNPROBED)) {
+					// System.out.println("Special Case (remaining flags are equal to the unprobed cells): Adding cell to KB as a mine cell...");
+					addCellLiteralToKB(KB, currentCell, false);
 				}
 				
 			}
@@ -991,41 +1013,31 @@ public class MinesweeperGUI {
 
 	// Here are the cases that determine if the neighbors of a cell have a mine or not.
 	private static void constructCNFSubClausesForNeighborCells(CNFClause KB, Cell currentCell, List<Cell> unprobedNeighborCells,
-			List<Cell> flaggedNeighborCells, List<Cell> cellsWithUnflaggedNeighborCells) {
+			List<Cell> flaggedNeighborCells) {
 		
 		int cellValue = currentCell.getValue();
 		
 		boolean minesExist = (unprobedNeighborCells.size() + flaggedNeighborCells.size() == cellValue)
 								&& flaggedNeighborCells.size() != cellValue;
 		
-		// Set the literals for mine cells.
+		// Set the literals for the mine cells.
 		if (minesExist) {
 			for (Cell unprobedNeighborCell: unprobedNeighborCells) {
-				addCellLiteralToKB(KB, unprobedNeighborCell, false);
 				// It also sets the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 1
+				addCellLiteralToKB(KB, unprobedNeighborCell, false);
 			}
 		}
 		
-		// Set the literals for safe cells.
+		// Set the literals for the safe cells.
 		else if (flaggedNeighborCells.size() == cellValue) {
 			for (Cell unprobedNeighborCell: unprobedNeighborCells) {
-				addCellLiteralToKB(KB, unprobedNeighborCell, true);
 				// It also sets the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 0
+				addCellLiteralToKB(KB, unprobedNeighborCell, true);
 			}
 		}
 		
-		/* Special cases. */
-		
-		// If the remaining number of flags is 1 and we can't find for sure the cell to flag,
-		// we search for a common UNPROBED neighbor between the cells that have unflagged mine neighbor cells.
-		else if (currentCell.getCellContent() == CellContent.NUMBER && minesweeperBoard.getNumOfRemainingFlags() == 1) {
-			if (currentCell.getValue() != flaggedNeighborCells.size()) {
-				cellsWithUnflaggedNeighborCells.add(currentCell);
-			}
-		}
-		
-		// In the final case, we add in the KB a CNF subclause with all the UNPROBED neighbor cells,
-		// which may contain a mine.
+		// If we are unsure about which unprobed neighbor cells contain a mine or not,
+		// we add in the KB a CNF subclause with all the UNPROBED neighbor cells.
 		else if (gameParameters.playerType == PlayerType.PL_RESOLUTION_AI) {
 			CNFSubClause subClause = new CNFSubClause();
 			for (Cell unprobedNeighborCell: unprobedNeighborCells) {

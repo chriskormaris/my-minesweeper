@@ -189,7 +189,7 @@ public class MinesweeperBoard {
 		
 		if (move.getCellType() == CellType.FLAGGED
 				|| move.getCellType() == CellType.QUESTION_MARK) {
-			numOfRemainingFlags = numOfMines - countNumberOfFlaggedCells();
+			numOfRemainingFlags = numOfMines - countNumberOfCellsOfGivenType(CellType.FLAGGED);
 		}
 		
 		turn++;
@@ -373,14 +373,14 @@ public class MinesweeperBoard {
 		return unprobedCellsWithLowestMineProbs;
 	}
 	
-	public int countNumberOfFlaggedCells() {
+	public int countNumberOfCellsOfGivenType(CellType cellType) {
 		int numOfFlags = 0;
 		
 		int n1 = numOfRows;
     	int n2 = numOfColumns;
 		for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
-            	if (gameBoard[i][j].getCellType() == CellType.FLAGGED) {
+            	if (gameBoard[i][j].getCellType() == cellType) {
             		numOfFlags++;
             	}
             }
