@@ -965,6 +965,7 @@ public class MinesweeperGUI {
 					// If the remaining number of flags is 1 and we can't find for sure the cell to flag,
 					// we search for a common UNPROBED neighbor between the cells that have unflagged mine neighbor cells.
 					if (currentCell.getCellContent() == CellContent.NUMBER && minesweeperBoard.getNumOfRemainingFlags() == 1) {
+						/* Special case. */
 						if (currentCell.getValue() != flaggedNeighborCells.size()) {
 							allUnprobedNeighborCells = Utilities.union(allUnprobedNeighborCells, unprobedNeighborCells);
 							// Find the common elements.
