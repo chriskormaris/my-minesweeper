@@ -921,10 +921,12 @@ public class MinesweeperGUI {
 	// "notXk" is a literal that means that the k-th cell is certainly safe.
 	private static void constructKnowldedgeBase(CNFClause KB) {
 		
-		// This list is used when we have only 1 flag left and we are not sure
+		// This variables are used when we have only 1 flag left and we are not sure
 		// which cell to flag.
-		List<Cell> cellsWithUnflaggedNeighborCells = new ArrayList<>();
-		
+		Cell commonNeighbor = null;
+		List<Cell> allUnprobedNeighborCells = new ArrayList<>();
+		List<Cell> previousUnprobedNeighborCells = new ArrayList<>();
+
 		for (int i=0; i<gameParameters.numOfRows; i++) {
 			for (int j=0; j<gameParameters.numOfColumns; j++) {
 				// System.out.println("Setting literals for i: " + i + ", j: " + j);
@@ -943,9 +945,22 @@ public class MinesweeperGUI {
 					// we search for a common UNPROBED neighbor between the cells that have unflagged mine neighbor cells.
 					if (currentCell.getCellContent() == CellContent.NUMBER && minesweeperBoard.getNumOfRemainingFlags() == 1) {
 						if (currentCell.getValue() != flaggedNeighborCells.size()) {
-							cellsWithUnflaggedNeighborCells.add(currentCell);
+							allUnprobedNeighborCells = Utilities.union(allUnprobedNeighborCells, unprobedNeighborCells);
+							// Find the common elements.
+							previousUnprobedNeighborCells.retainAll(unprobedNeighborCells);
+							if (previousUnprobedNeighborCells.size() == 1) {
+								// Return the common neighbor.
+								commonNeighbor = unprobedNeighborCells.get(0);
+								// System.out.println("Special Case (1 remaining flag and this is the common neighbor): "
+								//	   				  + "Adding cell to KB as a mine cell...");
+								// Add the common mine neighbor to KB.
+								addCellLiteralToKB(KB, commonNeighbor, false);
+								i = 1000;
+								j = 1000;
+							}
+							previousUnprobedNeighborCells = unprobedNeighborCells;
 						}
-					} 
+					}
 					
 					else {
 	    				constructCNFSubClausesForNeighborCells(KB, currentCell, unprobedNeighborCells, flaggedNeighborCells);	
@@ -954,56 +969,31 @@ public class MinesweeperGUI {
 				
 				/* Special cases. */
 				
-				// If the remaining number of flags is 0, then all the rest UNPROBED cells are safe to probe.
-				else if (currentCell.getCellType() == CellType.UNPROBED
-						&& minesweeperBoard.getNumOfRemainingFlags() == 0) {
-					// System.out.println("Special Case (0 flags remaining): Adding cell to KB as safe to probe...");
-					addCellLiteralToKB(KB, currentCell, true);
-				}
-				
-				// If the remaining number of flags is equal to the unprobed cells, then all the rest UNPROBED cells certainly contain a mine.
-				else if (currentCell.getCellType() == CellType.UNPROBED
-						&& minesweeperBoard.getNumOfRemainingFlags() == minesweeperBoard.countNumberOfCellsOfGivenType(CellType.UNPROBED)) {
-					// System.out.println("Special Case (remaining flags are equal to the unprobed cells): Adding cell to KB as a mine cell...");
-					addCellLiteralToKB(KB, currentCell, false);
+				else if (currentCell.getCellType() == CellType.UNPROBED) {
+					// If the remaining number of flags is 0, then all the rest UNPROBED cells are safe to probe.
+					if (minesweeperBoard.getNumOfRemainingFlags() == 0) {
+						// System.out.println("Special Case (0 flags remaining): Adding cell to KB as safe to probe...");
+						addCellLiteralToKB(KB, currentCell, true);
+					}
+					// If the remaining number of flags is equal to the unprobed cells, then all the rest UNPROBED cells certainly contain a mine.
+					else if (minesweeperBoard.getNumOfRemainingFlags() == minesweeperBoard.countNumberOfCellsOfGivenType(CellType.UNPROBED)) {
+						// System.out.println("Special Case (remaining flags are equal to the unprobed cells): Adding cell to KB as a mine cell...");
+						addCellLiteralToKB(KB, currentCell, false);
+					}
 				}
 				
 			}
 		}
 		
-		if (minesweeperBoard.getNumOfRemainingFlags() == 1) {
-			Cell commonNeighbor = null;
-			List<Cell> allUnprobedNeighborCells = new ArrayList<>();
-			
-			// Search for the common UNPROBED neighbor to flag.
-			// System.out.println("Special Case (1 flag remaining): Searching for a common neighbor to probe...");
-			List<Cell> previousUnprobedNeighborCells = new ArrayList<>();
-			for (Cell cellWithUnflaggedNeighborCells: cellsWithUnflaggedNeighborCells) {
-				List<Cell> currentUnprobedNeighborCells = minesweeperBoard.getNeighborsOfGivenCellType(cellWithUnflaggedNeighborCells, CellType.UNPROBED);
-				allUnprobedNeighborCells = Utilities.union(allUnprobedNeighborCells, currentUnprobedNeighborCells);
-				// Find the common elements.
-				previousUnprobedNeighborCells.retainAll(currentUnprobedNeighborCells);
-				if (previousUnprobedNeighborCells.size() == 1) {
-					// Return the common neighbor.
-					commonNeighbor = currentUnprobedNeighborCells.get(0);
-					// Add the common mine neighbor to KB.
-					addCellLiteralToKB(KB, commonNeighbor, false);
-					break;
-				}
-				previousUnprobedNeighborCells = currentUnprobedNeighborCells;
-			}
-			
-			if (commonNeighbor != null) {
-				for (int i=0; i<gameParameters.numOfRows; i++) {
-					for (int j=0; j<gameParameters.numOfColumns; j++) {
-						Cell currentCell = minesweeperBoard.getGameBoard()[i][j];
-						if (currentCell.getCellType() == CellType.UNPROBED
-							&& commonNeighbor.getRow() != currentCell.getRow()
-							&& commonNeighbor.getColumn() != currentCell.getColumn()) {
-							// Add the UNPROBED cell to the KB as a safe cell.
-							addCellLiteralToKB(KB, currentCell, true);
-						}
-					}
+		if (minesweeperBoard.getNumOfRemainingFlags() == 1 && commonNeighbor != null) {
+			for (Cell unprobedNeighborCell: allUnprobedNeighborCells) {
+				if (unprobedNeighborCell.getCellType() == CellType.UNPROBED
+					&& commonNeighbor.getRow() != unprobedNeighborCell.getRow()
+					&& commonNeighbor.getColumn() != unprobedNeighborCell.getColumn()) {
+					// System.out.println("Special Case (1 remaining flag and this is NOT the common neighbor): "
+					//				   + "Adding cell to KB as a safe cell...");
+					// Add the UNPROBED cell to the KB as a safe cell.
+					addCellLiteralToKB(KB, unprobedNeighborCell, true);
 				}
 			}
 		}
