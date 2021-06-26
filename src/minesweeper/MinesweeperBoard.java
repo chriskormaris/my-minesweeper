@@ -187,8 +187,7 @@ public class MinesweeperBoard {
 		
 		gameBoard[move.getRow()][move.getColumn()].setCellType(move.getCellType());
 		
-		if (move.getCellType() == CellType.FLAGGED
-				|| move.getCellType() == CellType.QUESTION_MARK) {
+		if (move.getCellType() == CellType.FLAGGED || move.getCellType() == CellType.QUESTION_MARK) {
 			numOfRemainingFlags = numOfMines - countNumberOfCellsOfGivenType(CellType.FLAGGED);
 		}
 		
