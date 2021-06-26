@@ -83,16 +83,13 @@ public class MinesweeperBoard {
 
     	lastMove = new Move();
 
-    	int n1 = numOfRows;
-    	int n2 = numOfColumns;
-    	
-    	gameBoard = new Cell[n1][n2];
-    	mineProbabilities = new double[n1][n2];
-    	
-        for (int i=0; i<n1; i++) {
-            for (int j=0; j<n2; j++) {
+    	gameBoard = new Cell[numOfRows][numOfColumns];
+    	mineProbabilities = new double[numOfRows][numOfColumns];
+
+		for (int i = 0; i< numOfRows; i++) {
+			for (int j = 0; j< numOfColumns; j++) {
             	gameBoard[i][j] = new Cell(i,j, CellContent.OPEN, 0, CellType.UNPROBED);
-            	mineProbabilities[i][j] = (double) numOfMines / (n1 * n2);
+            	mineProbabilities[i][j] = (double) numOfMines / (numOfRows * numOfColumns);
             }
 		}
 
@@ -138,10 +135,8 @@ public class MinesweeperBoard {
     
     
     public void addNumbers() {
-    	int n1 = numOfRows;
-    	int n2 = numOfColumns;
-        for (int i=0; i<n1; i++) {
-            for (int j=0; j<n2; j++) {
+		for (int i = 0; i< numOfRows; i++) {
+			for (int j = 0; j< numOfColumns; j++) {
             	List<Cell> neighborMineCell = getNeighborsOfGivenCellContent(gameBoard[i][j], CellContent.MINE);            	
             	int numOfNeighborMines = neighborMineCell.size();
             	if (numOfNeighborMines > 0 && gameBoard[i][j].getCellContent() != CellContent.MINE) {
@@ -313,10 +308,8 @@ public class MinesweeperBoard {
     	if (landedOnMine || timeUp || numOfRemainingFlags != 0)
     		return false;
     	
-    	int n1 = numOfRows;
-    	int n2 = numOfColumns;
-        for (int i=0; i<n1; i++) {
-            for (int j=0; j<n2; j++) {
+		for (int i = 0; i< numOfRows; i++) {
+			for (int j = 0; j< numOfColumns; j++) {
             	if (gameBoard[i][j].getCellType() != CellType.PROBED 
         			&& gameBoard[i][j].getCellType() != CellType.FLAGGED) {
             			return false;
@@ -339,10 +332,8 @@ public class MinesweeperBoard {
 	
 	public List<Cell> getCellsOfGivenCellType(CellType cellType) {
 		List<Cell> unprobedCells = new ArrayList<Cell>();
-		int n1 = numOfRows;
-    	int n2 = numOfColumns;
-		for (int i=0; i<n1; i++) {
-            for (int j=0; j<n2; j++) {
+		for (int i = 0; i< numOfRows; i++) {
+			for (int j = 0; j< numOfColumns; j++) {
             	if (gameBoard[i][j].getCellType() == cellType) {
             		unprobedCells.add(gameBoard[i][j]);
             	}
@@ -355,10 +346,8 @@ public class MinesweeperBoard {
 		List<Cell> unprobedCellsWithLowestMineProbs = new ArrayList<Cell>();
     	double lowestMineProbability = 1;
 
-		int n1 = numOfRows;
-    	int n2 = numOfColumns;
-		for (int i=0; i<n1; i++) {
-            for (int j=0; j<n2; j++) {
+		for (int i = 0; i< numOfRows; i++) {
+			for (int j = 0; j< numOfColumns; j++) {
             	Cell currentCell = gameBoard[i][j];
             	if (currentCell.getCellType() == CellType.UNPROBED) {
             		double cellMineProb = mineProbabilities[i][j];
@@ -372,13 +361,27 @@ public class MinesweeperBoard {
 		return unprobedCellsWithLowestMineProbs;
 	}
 	
+	
+	public List<Cell> getAllCellsOfGivenType(CellType cellType) {
+		List<Cell> cellsOfGivenType = new ArrayList<>();
+		
+		for (int i = 0; i< numOfRows; i++) {
+			for (int j = 0; j< numOfColumns; j++) {
+            	Cell currentCell = gameBoard[i][j];
+            	if (currentCell.getCellType() == cellType) {
+            		cellsOfGivenType.add(currentCell);
+            	}
+            }
+		}
+		return cellsOfGivenType;
+	}
+	
+	
 	public int countNumberOfCellsOfGivenType(CellType cellType) {
 		int numOfFlags = 0;
 		
-		int n1 = numOfRows;
-    	int n2 = numOfColumns;
-		for (int i=0; i<n1; i++) {
-            for (int j=0; j<n2; j++) {
+		for (int i = 0; i< numOfRows; i++) {
+			for (int j = 0; j< numOfColumns; j++) {
             	if (gameBoard[i][j].getCellType() == cellType) {
             		numOfFlags++;
             	}
@@ -390,74 +393,63 @@ public class MinesweeperBoard {
 	
 	public List<Cell> getNeighborsOfGivenCellType(Cell cell, CellType cellType) {
 		List<Cell> neighborCells = new ArrayList<>();
-		
-		int n1 = numOfRows;
-		int n2 = numOfColumns;
-		
+
 		int row = cell.getRow();
 		int column = cell.getColumn();
 		
 		/* |-|-|-|
 		 * |*|x|-|
-		 * |-|-|-|
-		 */
+		 * |-|-|-| */
 		if (column > 0 && gameBoard[row][column-1].getCellType() == cellType) {
 			neighborCells.add(gameBoard[row][column-1]);
 		}
 		
 		/* |-|-|-|
 		 * |-|x|*|
-		 * |-|-|-|
-		 */
-		if (column < n2-1 && gameBoard[row][column+1].getCellType() == cellType) {
+		 * |-|-|-| */
+		if (column < numOfColumns-1 && gameBoard[row][column+1].getCellType() == cellType) {
 			neighborCells.add(gameBoard[row][column+1]);
 		}
 		
 		/* |-|-|-|
 		 * |-|x|-|
-		 * |-|*|-|
-		 */
+		 * |-|*|-| */
 		if (row > 0 && gameBoard[row-1][column].getCellType() == cellType) {
 			neighborCells.add(gameBoard[row-1][column]);
 		}
 		
 		/* |-|*|-|
 		 * |-|x|-|
-		 * |-|-|-|
-		 */
-		if (row < n1-1 && gameBoard[row+1][column].getCellType() == cellType) {
+		 * |-|-|-| */
+		if (row < numOfRows-1 && gameBoard[row+1][column].getCellType() == cellType) {
 			neighborCells.add(gameBoard[row+1][column]);
 		}
 		
 		/* |-|-|-|
 		 * |-|x|-|
-		 * |*|-|-|
-		 */
+		 * |*|-|-| */
 		if (row > 0 && column > 0 && gameBoard[row-1][column-1].getCellType() == cellType) {
 			neighborCells.add(gameBoard[row-1][column-1]);
 		}
 		
 		/* |*|-|-|
 		 * |-|x|-|
-		 * |-|-|-|
-		 */
-		if (row < n1-1 && column > 0 && gameBoard[row+1][column-1].getCellType() == cellType) {
+		 * |-|-|-| */
+		if (row < numOfRows-1 && column > 0 && gameBoard[row+1][column-1].getCellType() == cellType) {
 			neighborCells.add(gameBoard[row+1][column-1]);
 		}
 		
 		/* |-|-|-|
 		 * |-|x|-|
-		 * |-|-|*|
-		 */
-		if (row > 0 && column < n2-1 && gameBoard[row-1][column+1].getCellType() == cellType) {
+		 * |-|-|*| */
+		if (row > 0 && column < numOfColumns-1 && gameBoard[row-1][column+1].getCellType() == cellType) {
 			neighborCells.add(gameBoard[row-1][column+1]);
 		}
 		
 		/* |-|-|*|
 		 * |-|x|-|
-		 * |-|-|-|
-		 */
-		if (row < n1-1 && column < n2-1 && gameBoard[row+1][column+1].getCellType() == cellType) {
+		 * |-|-|-| */
+		if (row < numOfRows-1 && column < numOfColumns-1 && gameBoard[row+1][column+1].getCellType() == cellType) {
 			neighborCells.add(gameBoard[row+1][column+1]);
 		}
 		
@@ -467,74 +459,63 @@ public class MinesweeperBoard {
 	
 	public List<Cell> getNeighborsOfGivenCellContent(Cell cell, CellContent cellContent) {
 		List<Cell> neighborCells = new ArrayList<>();
-		
-		int n1 = numOfRows;
-		int n2 = numOfColumns;
-		
+
 		int row = cell.getRow();
 		int column = cell.getColumn();
 		
 		/* |-|-|-|
 		 * |*|x|-|
-		 * |-|-|-|
-		 */
+		 * |-|-|-| */
 		if (column > 0 && gameBoard[row][column-1].getCellContent() == cellContent) {
 			neighborCells.add(gameBoard[row][column-1]);
 		}
 		
 		/* |-|-|-|
 		 * |-|x|*|
-		 * |-|-|-|
-		 */
-		if (column < n2-1 && gameBoard[row][column+1].getCellContent() == cellContent) {
+		 * |-|-|-| */
+		if (column < numOfColumns-1 && gameBoard[row][column+1].getCellContent() == cellContent) {
 			neighborCells.add(gameBoard[row][column+1]);
 		}
 		
 		/* |-|-|-|
 		 * |-|x|-|
-		 * |-|*|-|
-		 */
+		 * |-|*|-| */
 		if (row > 0 && gameBoard[row-1][column].getCellContent() == cellContent) {
 			neighborCells.add(gameBoard[row-1][column]);
 		}
 		
 		/* |-|*|-|
 		 * |-|x|-|
-		 * |-|-|-|
-		 */
-		if (row < n1-1 && gameBoard[row+1][column].getCellContent() == cellContent) {
+		 * |-|-|-| */
+		if (row < numOfRows-1 && gameBoard[row+1][column].getCellContent() == cellContent) {
 			neighborCells.add(gameBoard[row+1][column]);
 		}
 		
 		/* |-|-|-|
 		 * |-|x|-|
-		 * |*|-|-|
-		 */
+		 * |*|-|-| */
 		if (row > 0 && column > 0 && gameBoard[row-1][column-1].getCellContent() == cellContent) {
 			neighborCells.add(gameBoard[row-1][column-1]);
 		}
 		
 		/* |*|-|-|
 		 * |-|x|-|
-		 * |-|-|-|
-		 */
-		if (row < n1-1 && column > 0 && gameBoard[row+1][column-1].getCellContent() == cellContent) {
+		 * |-|-|-| */
+		if (row < numOfRows-1 && column > 0 && gameBoard[row+1][column-1].getCellContent() == cellContent) {
 			neighborCells.add(gameBoard[row+1][column-1]);
 		}
 		
 		/* |-|-|-|
 		 * |-|x|-|
-		 * |-|-|*|
-		 */
-		if (row > 0 && column < n2-1 && gameBoard[row-1][column+1].getCellContent() == cellContent) {
+		 * |-|-|*| */
+		if (row > 0 && column < numOfColumns-1 && gameBoard[row-1][column+1].getCellContent() == cellContent) {
 			neighborCells.add(gameBoard[row-1][column+1]);
 		}
 		
 		/* |-|-|*|
 		 * |-|x|-|
-		 * |-|-|-|
-		 */
-		if (row < n1-1 && column < n2-1 && gameBoard[row+1][column+1].getCellContent() == cellContent) {
+		 * |-|-|-| */
+		if (row < numOfRows-1 && column < numOfColumns-1 && gameBoard[row+1][column+1].getCellContent() == cellContent) {
 			neighborCells.add(gameBoard[row+1][column+1]);
 		}
 		

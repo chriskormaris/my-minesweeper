@@ -921,6 +921,27 @@ public class MinesweeperGUI {
 	// "notXk" is a literal that means that the k-th cell is certainly safe.
 	private static void constructKnowldedgeBase(CNFClause KB) {
 		
+		/* Special cases. */
+		
+		// If the remaining number of flags is 0, then all the rest UNPROBED cells are safe to probe.
+		if (minesweeperBoard.getNumOfRemainingFlags() == 0) {
+			List<Cell> unprobedCells = minesweeperBoard.getAllCellsOfGivenType(CellType.UNPROBED);
+			for (Cell unprobedSafeCell: unprobedCells) {
+				// System.out.println("Special Case (0 flags remaining)");
+				addCellLiteralToKB(KB, unprobedSafeCell, true);
+			}
+			return;
+		}
+		// If the remaining number of flags is equal to the unprobed cells, then all the rest UNPROBED cells certainly contain a mine.
+		else if (minesweeperBoard.getNumOfRemainingFlags() == minesweeperBoard.countNumberOfCellsOfGivenType(CellType.UNPROBED)) {
+			List<Cell> unprobedCells = minesweeperBoard.getAllCellsOfGivenType(CellType.UNPROBED);
+			for (Cell unprobedMineCell: unprobedCells) {
+				// System.out.println("Special Case (remaining flags are equal to the unprobed cells)");
+				addCellLiteralToKB(KB, unprobedMineCell, false);
+			}
+			return;
+		}
+		
 		// This variables are used when we have only 1 flag left and we are not sure
 		// which cell to flag.
 		Cell commonNeighbor = null;
@@ -951,8 +972,7 @@ public class MinesweeperGUI {
 							if (previousUnprobedNeighborCells.size() == 1) {
 								// Return the common neighbor.
 								commonNeighbor = unprobedNeighborCells.get(0);
-								// System.out.println("Special Case (1 remaining flag and this is the common neighbor): "
-								//	   				  + "Adding cell to KB as a mine cell...");
+								// System.out.println("Special Case (1 remaining flag and this is the common neighbor)");
 								// Add the common mine neighbor to KB.
 								addCellLiteralToKB(KB, commonNeighbor, false);
 								i = 1000;
@@ -967,21 +987,6 @@ public class MinesweeperGUI {
 					}
 				}
 				
-				/* Special cases. */
-				
-				else if (currentCell.getCellType() == CellType.UNPROBED) {
-					// If the remaining number of flags is 0, then all the rest UNPROBED cells are safe to probe.
-					if (minesweeperBoard.getNumOfRemainingFlags() == 0) {
-						// System.out.println("Special Case (0 flags remaining): Adding cell to KB as safe to probe...");
-						addCellLiteralToKB(KB, currentCell, true);
-					}
-					// If the remaining number of flags is equal to the unprobed cells, then all the rest UNPROBED cells certainly contain a mine.
-					else if (minesweeperBoard.getNumOfRemainingFlags() == minesweeperBoard.countNumberOfCellsOfGivenType(CellType.UNPROBED)) {
-						// System.out.println("Special Case (remaining flags are equal to the unprobed cells): Adding cell to KB as a mine cell...");
-						addCellLiteralToKB(KB, currentCell, false);
-					}
-				}
-				
 			}
 		}
 		
@@ -990,8 +995,7 @@ public class MinesweeperGUI {
 				if (unprobedNeighborCell.getCellType() == CellType.UNPROBED
 					&& commonNeighbor.getRow() != unprobedNeighborCell.getRow()
 					&& commonNeighbor.getColumn() != unprobedNeighborCell.getColumn()) {
-					// System.out.println("Special Case (1 remaining flag and this is NOT the common neighbor): "
-					//				   + "Adding cell to KB as a safe cell...");
+					// System.out.println("Special Case (1 remaining flag and this is NOT the common neighbor)");
 					// Add the UNPROBED cell to the KB as a safe cell.
 					addCellLiteralToKB(KB, unprobedNeighborCell, true);
 				}
@@ -1054,14 +1058,25 @@ public class MinesweeperGUI {
 		int number = row * gameParameters.numOfColumns + column;
 		String literalName = "X" + number;
 		Literal Xk = new Literal(literalName, negation);
-		CNFSubClause subClause = new CNFSubClause();
-		subClause.getLiterals().add(Xk);
-		KB.getSubclauses().add(subClause);
 		
-		if (negation) {  // NO MINE
-			minesweeperBoard.getMineProbabilities()[row][column] = 0;
-		} else {  // MINE
-			minesweeperBoard.getMineProbabilities()[row][column] = 1;
+		if (!KB.containsLiteral(Xk)) {
+			/*
+			if (negation) {
+				System.out.println("Adding cell to KB as a safe cell to probe...");
+			} else {
+				System.out.println("Adding cell to KB as a mine cell...");
+			}
+			*/
+			
+			CNFSubClause subClause = new CNFSubClause();
+			subClause.getLiterals().add(Xk);
+			KB.getSubclauses().add(subClause);
+			
+			if (negation) {  // NO MINE
+				minesweeperBoard.getMineProbabilities()[row][column] = 0;
+			} else {  // MINE
+				minesweeperBoard.getMineProbabilities()[row][column] = 1;
+			}
 		}
 	}
 
@@ -1136,7 +1151,7 @@ public class MinesweeperGUI {
 		
 		
 		if (!isGameOver) {  // This if-expression fixes a bug!
-			System.out.println("turn: " + minesweeperBoard.getTurn());
+			System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 			System.out.println(minesweeperBoard);
 			
 			minesweeperBoard.checkForWin();
@@ -1190,7 +1205,7 @@ public class MinesweeperGUI {
 			}
 		}
 		
-		System.out.println("turn: " + minesweeperBoard.getTurn());
+		System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
 
 	}
@@ -1226,7 +1241,7 @@ public class MinesweeperGUI {
 		setNumOfRemainingFlagsMessage();
 		setTurnMessage();
 
-		System.out.println("turn: " + minesweeperBoard.getTurn());
+		System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
 		
 	}
@@ -1262,7 +1277,7 @@ public class MinesweeperGUI {
 		
 		setTurnMessage();
 
-		System.out.println("turn: " + minesweeperBoard.getTurn());
+		System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
 			
 	}
