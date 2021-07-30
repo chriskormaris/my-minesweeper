@@ -54,5 +54,15 @@ Thumbs.db
 *.wmv
 
 # added by user
-bin/
+out/
 /jar/
+
+######################
+# Intellij
+######################
+.idea/
+*.iml
+*.iws
+*.ipr
+*.ids
+*.orig

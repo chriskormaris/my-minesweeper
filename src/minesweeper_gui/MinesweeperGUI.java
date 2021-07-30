@@ -8,8 +8,6 @@ import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
@@ -69,7 +67,7 @@ public class MinesweeperGUI {
 	private static int HEIGHT = Constants.DEFAULT_HEIGHT;
 	private static int WIDTH = Constants.DEFAULT_WIDTH;
 	
-	public static JFrame frame = new JFrame(TITLE);
+	public static JFrame frame;
 	public static JPanel gui = new JPanel();
 	
 	public static JPanel minesweeperBoardPanel;
@@ -109,8 +107,8 @@ public class MinesweeperGUI {
 	public static MinesweeperBoard minesweeperBoard = new MinesweeperBoard();
 	
 	// These stacks of "MinesweeperBoard" objects are used to handle the "undo" and "redo" functionality.
-	public static Stack<MinesweeperBoard> previousMinesweeperBoards = new Stack<MinesweeperBoard>();
-	public static Stack<MinesweeperBoard> redoMinesweeperBoards = new Stack<MinesweeperBoard>();
+	public static Stack<MinesweeperBoard> previousMinesweeperBoards = new Stack<>();
+	public static Stack<MinesweeperBoard> redoMinesweeperBoards = new Stack<>();
 	
 	public static boolean buttonsEnabled = false;
 	
@@ -152,7 +150,8 @@ public class MinesweeperGUI {
 				timer.stop();
 			}
 		}
-		
+
+		frame = new JFrame(title);
 		frame.add(getGui());
 		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		frame.setLocationByPlatform(true);
@@ -207,129 +206,94 @@ public class MinesweeperGUI {
 		
 		loadCheckpointItem.setEnabled(false);
 		
-		newGameItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		newGameItem.addActionListener(e -> startNewGame());
+		
+		undoItem.addActionListener(e -> {
+			undoLastMove();
+			saveCheckpointItem.setEnabled(true);
+		});
+		
+		redoItem.addActionListener(e -> redoNextMove());
+		
+		exportToGifItem.addActionListener(e -> exportToGif());
+		
+		settingsItem.addActionListener(e -> {
+			SettingsWindow settings = new SettingsWindow();
+			settings.setVisible(true);
+		});
+		
+		saveCheckpointItem.addActionListener(e -> {
+			if (!minesweeperBoard.isTerminalState()) {
+				System.out.println("Game saved!");
+				savedGameBoard = new MinesweeperBoard(minesweeperBoard);
+				loadCheckpointItem.setEnabled(true);
+			}
+		});
+		
+		loadCheckpointItem.addActionListener(e -> {
+			if (savedGameBoard != null) {
+				System.out.println("Game loaded!");
 				startNewGame();
-			}
-		});
-		
-		undoItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				undoLastMove();
-				saveCheckpointItem.setEnabled(true);
-			}
-		});
-		
-		redoItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				redoNextMove();
-			}
-		});
-		
-		exportToGifItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				exportToGif();
-			}
-		});
-		
-		settingsItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				SettingsWindow settings = new SettingsWindow();
-				settings.setVisible(true);
-			}
-		});
-		
-		saveCheckpointItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				if (!minesweeperBoard.isTerminalState()) {
-					System.out.println("Game saved!");
-					savedGameBoard = new MinesweeperBoard(minesweeperBoard);
-					loadCheckpointItem.setEnabled(true);
-				}
-			}
-		});
-		
-		loadCheckpointItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {				
-				if (savedGameBoard != null) {
-					System.out.println("Game loaded!");
-					startNewGame();
-					minesweeperBoard = new MinesweeperBoard(savedGameBoard);
-					
-					System.out.println();
-					System.out.println(minesweeperBoard);
-					
-					redrawCells();
-					
-					setNumOfRemainingFlagsMessage();
-					setTurnMessage();
-					
-					elapsedSeconds = 0;
-					if (timer != null) {
-						timer.restart();
-					}
-				}
-			}
+				minesweeperBoard = new MinesweeperBoard(savedGameBoard);
 
+				System.out.println();
+				System.out.println(minesweeperBoard);
+
+				redrawCells();
+
+				setNumOfRemainingFlagsMessage();
+				setTurnMessage();
+
+				elapsedSeconds = 0;
+				if (timer != null) {
+					timer.restart();
+				}
+			}
 		});
 
-		exitItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				System.exit(0);
-			}
-		});
+		exitItem.addActionListener(e -> System.exit(0));
 		
-		howToPlayItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null,
-						"Play the traditional Minesweeper game, on a 10x10 or 16x30 dimensions board (or with other dimensions of your choice).\n"
-						+ "Your goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!\n"
-						+ "The option to play with a time limit is optional.\n"
-				        + "To determine if a cell contains a mine, you need to look at the open neighbor cells,\n"
-				        + "which will either be empty or will contain a number, indicating the cell's number of neighbor cells with a mine.\n"   
-						+ "Do a left click to probe a cell. Do a right click to flag, unflag or place a question mark on a cell.",
-						"How to Play", JOptionPane.INFORMATION_MESSAGE);
-			}
-		});
+		howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(null,
+				"Play the traditional Minesweeper game, on a 10x10 or 16x30 dimensions board (or with other dimensions of your choice).\n"
+				+ "Your goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!\n"
+				+ "The option to play with a time limit is optional.\n"
+				+ "To determine if a cell contains a mine, you need to look at the open neighbor cells,\n"
+				+ "which will either be empty or will contain a number, indicating the cell's number of neighbor cells with a mine.\n"
+				+ "Do a left click to probe a cell. Do a right click to flag, un-flag or place a question mark on a cell.",
+				"How to Play", JOptionPane.INFORMATION_MESSAGE));
 		
-		aiItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null,
-						"I've implemented two AI algorithms that use Propositional Logic with subclauses in CNF, to win the game.\n"
-						+ "    1) The first AI is faster, but has lower probability to win. I've named it \"Fast AI\".\n"
-						+ "The \"Fast AI\" searches the Knowledge Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
-						+ "    2) The second AI is slower in big boards, but has higher probability to win. I've named it \"PL Resolution AI\".\n"
-						+ "The \"PL Resolution AI\" does the following process:\n"
-						+ "First, just like the \"Fast AI\", it searches the Knowledge Base (KB) for subclauses with a single literal,\n"
-						+ "for all the cells of the board.\n"
-						+ "Then, if no such subclause is found, it applies PL resolution on all the cells of the board.",
-						"Artificial Intelligence", JOptionPane.INFORMATION_MESSAGE);
-			}
-		});
+		aiItem.addActionListener(e -> JOptionPane.showMessageDialog(null,
+				"I've implemented two AI algorithms that use Propositional Logic with subclauses in CNF, to win the game.\n"
+				+ "    1) The first AI is faster, but has lower probability to win. I've named it \"Fast AI\".\n"
+				+ "The \"Fast AI\" searches the Knowledge Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
+				+ "    2) The second AI is slower in big boards, but has higher probability to win. I've named it \"PL Resolution AI\".\n"
+				+ "The \"PL Resolution AI\" does the following process:\n"
+				+ "First, just like the \"Fast AI\", it searches the Knowledge Base (KB) for subclauses with a single literal,\n"
+				+ "for all the cells of the board.\n"
+				+ "Then, if no such sub-clause is found, it applies PL resolution on all the cells of the board.",
+				"Artificial Intelligence", JOptionPane.INFORMATION_MESSAGE));
 		
-		aboutItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				String message = "A traditional minesweeper game.\n"
-						+ "© Created by: Christos Kormaris, Athens 2021\n"
-						+ "Version " + Constants.VERSION;
-				
-				BufferedImage img = null;
-				try {
-					img = ImageIO.read(ResourceLoader.load(Constants.ICON_PATH));
-				} catch (IOException e1) {
-					e1.printStackTrace();
-				}
-				
-				// ALTERNATIVELY, use an empty transparent icon as an image
-				// BufferedImage img = new BufferedImage(
-				//		gameParameters.cellSize, gameParameters.cellSize, BufferedImage.TYPE_INT_ARGB);
-				
-				Image dimg = img.getScaledInstance(
-						gameParameters.cellPixelSize, gameParameters.cellPixelSize, Image.SCALE_SMOOTH);
-				ImageIcon icon = new ImageIcon(dimg);
-				
-				JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, icon);
+		aboutItem.addActionListener(e -> {
+			String message = "A traditional minesweeper game.\n"
+					+ "© Created by: Christos Kormaris, Athens 2021\n"
+					+ "Version " + Constants.VERSION;
+
+			BufferedImage img = null;
+			try {
+				img = ImageIO.read(ResourceLoader.load(Constants.ICON_PATH));
+			} catch (IOException e1) {
+				e1.printStackTrace();
 			}
+
+			// ALTERNATIVELY, use an empty transparent icon as an image
+			// BufferedImage img = new BufferedImage(
+			//		gameParameters.cellSize, gameParameters.cellSize, BufferedImage.TYPE_INT_ARGB);
+
+			Image dImg = img.getScaledInstance(
+					gameParameters.cellPixelSize, gameParameters.cellPixelSize, Image.SCALE_SMOOTH);
+			ImageIcon icon1 = new ImageIcon(dImg);
+
+			JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, icon1);
 		});
 		
 		fileMenu.add(newGameItem);
@@ -499,7 +463,8 @@ public class MinesweeperGUI {
 			ImageIO.write(bi, "gif", new File(gifName));
 			System.out.println("Exported .gif file!");
 		} catch (Exception e) {
-			
+			System.err.println("Error exporting .gif file!");
+			System.err.flush();
 		}
 	}
 	
@@ -513,17 +478,15 @@ public class MinesweeperGUI {
 	
 	
 	private static void initializeTimer() {
-		timer = new Timer(1000, new ActionListener(){
-		    public void actionPerformed(ActionEvent e) {
-		    	if (!minesweeperBoard.isTerminalState()) {
-			    	if (gameParameters.gameOverSeconds - elapsedSeconds == 0 && gameParameters.enableTimeLimit) {
-			        	minesweeperBoard.setTimeUp(true);
-			        	gameOver(outOfTimeMessage, "Out of Time");
-			        }
-			        setRemainingSecondsMessage();
-			        elapsedSeconds++;
-		    	}
-		    }
+		timer = new Timer(1000, e -> {
+			if (!minesweeperBoard.isTerminalState()) {
+				if (gameParameters.gameOverSeconds - elapsedSeconds == 0 && gameParameters.enableTimeLimit) {
+					minesweeperBoard.setTimeUp(true);
+					gameOver(outOfTimeMessage, "Out of Time");
+				}
+				setRemainingSecondsMessage();
+				elapsedSeconds++;
+			}
 		});
 		timer.start();
 	}
@@ -607,12 +570,9 @@ public class MinesweeperGUI {
 				int row = gameParameters.numOfRows - 1 - i;
 				int column = j;
 				
-				button.addActionListener(new ActionListener() {
-					@Override
-					public void actionPerformed(ActionEvent e) {
-						if (buttonsEnabled) {
-							probeCell(row, column);
-						}
+				button.addActionListener(e -> {
+					if (buttonsEnabled) {
+						probeCell(row, column);
 					}
 				});
 				
@@ -810,7 +770,7 @@ public class MinesweeperGUI {
         
         updateMineProbabilities();
         
-        constructKnowldedgeBase(KB);
+        constructKnowledgeBase(KB);
 		
         // Print the Knowledge Base (KB).
         /*
@@ -826,13 +786,13 @@ public class MinesweeperGUI {
 	// Check for mine cells or safe cells.
 	private static Cell getCellToProbeOrFlag(CNFClause KB) {
 		// First, randomize the array indices.
-		List<Integer> is = new ArrayList<Integer>();
+		List<Integer> is = new ArrayList<>();
         for (int i=0; i<gameParameters.numOfRows; i++) {
         	is.add(i);
         }
         Collections.shuffle(is);
         
-        List<Integer> js = new ArrayList<Integer>();
+        List<Integer> js = new ArrayList<>();
         for (int j=0; j<gameParameters.numOfColumns; j++) {
         	js.add(j);
         }
@@ -919,7 +879,7 @@ public class MinesweeperGUI {
 	// and add them to the Knowledge Base (KB) CNFClause.
 	// "Xk" is a literal that means that a mine certainly exists in the k-th cell.
 	// "notXk" is a literal that means that the k-th cell is certainly safe.
-	private static void constructKnowldedgeBase(CNFClause KB) {
+	private static void constructKnowledgeBase(CNFClause KB) {
 		
 		/* Special cases. */
 		
@@ -963,7 +923,7 @@ public class MinesweeperGUI {
 		    			&& currentCell.getCellContent() == CellContent.NUMBER) {
 										
 					// If the remaining number of flags is 1 and we can't find for sure the cell to flag,
-					// we search for a common UNPROBED neighbor between the cells that have unflagged mine neighbor cells.
+					// we search for a common UNPROBED neighbor between the cells that have un-flagged mine neighbor cells.
 					if (currentCell.getCellContent() == CellContent.NUMBER && minesweeperBoard.getNumOfRemainingFlags() == 1) {
 						/* Special case. */
 						if (currentCell.getValue() != flaggedNeighborCells.size()) {
@@ -1371,14 +1331,13 @@ public class MinesweeperGUI {
 
 	
 	private static void drawImageOnButton(JButton button, String imagePath) {
-		BufferedImage img = null; 
 		try {
-			img = ImageIO.read(ResourceLoader.load(imagePath));
+			BufferedImage img = ImageIO.read(ResourceLoader.load(imagePath));
+			ImageIcon icon = getScaledImage(img);
+			button.setIcon(icon);
 		} catch (IOException e1) {
 			e1.printStackTrace();
 		}
-		ImageIcon icon = getScaledImage(img);
-		button.setIcon(icon);
 	}
 
 
@@ -1419,11 +1378,10 @@ public class MinesweeperGUI {
 		double width = img.getWidth();
 		double height = img.getHeight();
 		
-		Image dimg = img.getScaledInstance(
+		Image dImg = img.getScaledInstance(
 				(int) (width / (height / gameParameters.cellPixelSize)), gameParameters.cellPixelSize, Image.SCALE_SMOOTH);
-		ImageIcon icon = new ImageIcon(dimg);
-		
-		return icon;
+
+		return new ImageIcon(dImg);
 	}
 	
 	
