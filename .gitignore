@@ -17,14 +17,22 @@ dist/
 *.log
 
 # Package files
+jar/
 *.jar
 
 # Maven
 target/
-dist/
 
-# JetBrains IDE
+######################
+# Intellij
+######################
 .idea/
+out/
+*.iml
+*.iws
+*.ipr
+*.ids
+*.orig
 
 # Eclipse
 .settings/
@@ -52,17 +60,3 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
-
-# added by user
-out/
-/jar/
-
-######################
-# Intellij
-######################
-.idea/
-*.iml
-*.iws
-*.ipr
-*.ids
-*.orig
