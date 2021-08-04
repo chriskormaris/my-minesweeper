@@ -6,35 +6,54 @@ import enumeration.PlayerType;
 public class GameParameters {
 
 	/* Default values */
-	private GuiStyle guiStyle = GuiStyle.CROSS_PLATFORM_STYLE;
-	// private static GuiStyle guiStyle = GuiStyle.NIMBUS_STYLE;
+	private GuiStyle guiStyle;
 
-	private boolean enableSounds = true;
+	private boolean enableSounds;
 
-	private PlayerType playerType = PlayerType.HUMAN;
-	// private static PlayerType playerType = PlayerType.AI;
+	private PlayerType playerType;
+	// private static PlayerType playerType;
 
+	// private Color cellColor;
+	// private Color probedCellColor;
 
-	// private Color cellColor = Constants.UNPROBED_CELL_COLOR;
-	// private Color probedCellColor = Constants.PROBED_CELL_COLOR;
+	private int numOfRows;
+	private int numOfColumns;
 
+	private int numOfMines;
 
-	private int numOfRows = Constants.DEFAULT_NUM_OF_ROWS;  // the number of rows
-	private int numOfColumns = Constants.DEFAULT_NUM_OF_COLUMNS;  // the number of columns
+	private boolean enableTimeLimit;
 
-	private int numOfMines = Constants.DEFAULT_NUM_OF_MINES;
+	private int gameOverSeconds;
 
-	private boolean enableTimeLimit = false;
-
-	private int gameOverSeconds = Constants.DEFAULT_GAMEOVER_SECONDS;
-
-	private int cellPixelSize = Constants.BIG_SCREEN_CELL_PIXEL_SIZE;
-	// private int cellSize = Constants.SMALL_CELL_PIXEL_SIZE;
+	private int cellPixelSize;
 
 	// Default constructor
 	public GameParameters() {
+		/* Default values */
+		this.guiStyle = GuiStyle.CROSS_PLATFORM_STYLE;
+		// this.guiStyle = GuiStyle.NIMBUS_STYLE;
+
+		this.enableSounds = true;
+
+		this.playerType = PlayerType.HUMAN;
+		// this.playerType = PlayerType.AI;
+
+		// this.cellColor = Constants.UNPROBED_CELL_COLOR;
+		// this.probedCellColor = Constants.PROBED_CELL_COLOR;
+
+		this.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
+		this.numOfColumns = Constants.DEFAULT_NUM_OF_COLUMNS;
+
+		this.numOfMines = Constants.DEFAULT_NUM_OF_MINES;
+
+		this.enableTimeLimit = false;
+
+		this.gameOverSeconds = Constants.DEFAULT_GAMEOVER_SECONDS;
+
 		if (Constants.SCREEN_SIZE.getHeight() < 1080) {
-			cellPixelSize = Constants.SMALL_SCREEN_CELL_PIXEL_SIZE;
+			this.cellPixelSize = Constants.SMALL_SCREEN_CELL_PIXEL_SIZE;
+		} else {
+			this.cellPixelSize = Constants.BIG_SCREEN_CELL_PIXEL_SIZE;
 		}
 	}
 	
