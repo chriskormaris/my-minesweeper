@@ -59,8 +59,8 @@ class PLResolutionAISmallBoardTest {
 		
 		MinesweeperGUI.minesweeperBoard.addNumbers();
 
-		MinesweeperGUI.gameParameters.playerType = PlayerType.PL_RESOLUTION_AI;
-		MinesweeperGUI.newGameParameters.playerType = PlayerType.PL_RESOLUTION_AI;
+		MinesweeperGUI.gameParameters.setPlayerType(PlayerType.PL_RESOLUTION_AI);
+		MinesweeperGUI.newGameParameters.setPlayerType(PlayerType.PL_RESOLUTION_AI);
 		
 		MinesweeperGUI.playAsAi();
 		

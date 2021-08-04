@@ -79,14 +79,14 @@ public class SettingsWindow extends JFrame {
 		handler = new EventHandler();
 		
 		/* Get selected values. */
-		GuiStyle selectedGuiStyle = MinesweeperGUI.gameParameters.guiStyle;
-		boolean enableSounds = MinesweeperGUI.gameParameters.enableSounds;
-		PlayerType selectedPlayerType = MinesweeperGUI.gameParameters.playerType;
-		int numOfRows = MinesweeperGUI.gameParameters.numOfRows;
-		int numOfColumns = MinesweeperGUI.gameParameters.numOfColumns;
-		int numOfMines = MinesweeperGUI.gameParameters.numOfMines;
-		boolean enableTimeLimit = MinesweeperGUI.gameParameters.enableTimeLimit;
-		int gameOverSeconds = MinesweeperGUI.gameParameters.gameOverSeconds;
+		GuiStyle selectedGuiStyle = MinesweeperGUI.gameParameters.getGuiStyle();
+		boolean enableSounds = MinesweeperGUI.gameParameters.isEnableSounds();
+		PlayerType selectedPlayerType = MinesweeperGUI.gameParameters.getPlayerType();
+		int numOfRows = MinesweeperGUI.gameParameters.getNumOfRows();
+		int numOfColumns = MinesweeperGUI.gameParameters.getNumOfColumns();
+		int numOfMines = MinesweeperGUI.gameParameters.getNumOfMines();
+		boolean enableTimeLimit = MinesweeperGUI.gameParameters.isEnableTimeLimit();
+		int gameOverSeconds = MinesweeperGUI.gameParameters.getGameOverSeconds();
 		/*----------*/
 		
 		/* Initialize labels. */

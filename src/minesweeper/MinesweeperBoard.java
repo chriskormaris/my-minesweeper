@@ -73,9 +73,9 @@ public class MinesweeperBoard {
 	private double[][] mineProbabilities;
 	
     public MinesweeperBoard() {
-    	numOfRows = MinesweeperGUI.gameParameters.numOfRows;
-    	numOfColumns = MinesweeperGUI.gameParameters.numOfColumns;
-    	numOfMines = MinesweeperGUI.gameParameters.numOfMines;
+    	numOfRows = MinesweeperGUI.gameParameters.getNumOfRows();
+    	numOfColumns = MinesweeperGUI.gameParameters.getNumOfColumns();
+    	numOfMines = MinesweeperGUI.gameParameters.getNumOfMines();
     	
     	// System.out.println("numOfRows: " + numOfRows);
     	// System.out.println("numOfColumns: " + numOfColumns);

@@ -16,11 +16,11 @@ class PLResolutionAIBigBoardTest {
 		@SuppressWarnings("unused")
 		MinesweeperGUI msg = new MinesweeperGUI(title);
 		
-		MinesweeperGUI.newGameParameters.numOfRows = 16;
-		MinesweeperGUI.newGameParameters.numOfColumns = 30;
-		MinesweeperGUI.newGameParameters.cellPixelSize = Constants.SMALL_CELL_PIXEL_SIZE;
-		MinesweeperGUI.newGameParameters.numOfMines = 50;
-		MinesweeperGUI.newGameParameters.playerType = PlayerType.PL_RESOLUTION_AI;
+		MinesweeperGUI.newGameParameters.setNumOfRows(16);
+		MinesweeperGUI.newGameParameters.setNumOfColumns(30);
+		MinesweeperGUI.newGameParameters.setCellPixelSize(Constants.SMALL_CELL_PIXEL_SIZE);
+		MinesweeperGUI.newGameParameters.setNumOfMines(50);
+		MinesweeperGUI.newGameParameters.setPlayerType(PlayerType.PL_RESOLUTION_AI);
 		// MinesweeperGUI.newGameParameters.playerType = PlayerType.FAST_AI;
 		
 		MinesweeperGUI.startNewGame();

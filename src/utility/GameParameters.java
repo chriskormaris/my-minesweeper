@@ -4,8 +4,33 @@ import enumeration.GuiStyle;
 import enumeration.PlayerType;
 
 public class GameParameters {
-	
-	
+
+	/* Default values */
+	private GuiStyle guiStyle = GuiStyle.CROSS_PLATFORM_STYLE;
+	// private static GuiStyle guiStyle = GuiStyle.NIMBUS_STYLE;
+
+	private boolean enableSounds = true;
+
+	private PlayerType playerType = PlayerType.HUMAN;
+	// private static PlayerType playerType = PlayerType.AI;
+
+
+	// private Color cellColor = Constants.UNPROBED_CELL_COLOR;
+	// private Color probedCellColor = Constants.PROBED_CELL_COLOR;
+
+
+	private int numOfRows = Constants.DEFAULT_NUM_OF_ROWS;  // the number of rows
+	private int numOfColumns = Constants.DEFAULT_NUM_OF_COLUMNS;  // the number of columns
+
+	private int numOfMines = Constants.DEFAULT_NUM_OF_MINES;
+
+	private boolean enableTimeLimit = false;
+
+	private int gameOverSeconds = Constants.DEFAULT_GAMEOVER_SECONDS;
+
+	private int cellPixelSize = Constants.BIG_SCREEN_CELL_PIXEL_SIZE;
+	// private int cellSize = Constants.SMALL_CELL_PIXEL_SIZE;
+
 	// Default constructor
 	public GameParameters() {
 		if (Constants.SCREEN_SIZE.getHeight() < 1080) {
@@ -44,31 +69,76 @@ public class GameParameters {
 		this.cellPixelSize = cellPixelSize;
 	}
 
+	public GuiStyle getGuiStyle() {
+		return guiStyle;
+	}
 
-	/* Default values */
-	public GuiStyle guiStyle = GuiStyle.CROSS_PLATFORM_STYLE;
-	// public static GuiStyle guiStyle = GuiStyle.NIMBUS_STYLE;
-	
-	public boolean enableSounds = true;
-		
-	public PlayerType playerType = PlayerType.HUMAN;
-	// public static PlayerType playerType = PlayerType.AI;
-	
-	
-	// public Color cellColor = Constants.UNPROBED_CELL_COLOR;
-	// public Color probedCellColor = Constants.PROBED_CELL_COLOR;
-	
-	
-	public int numOfRows = Constants.DEFAULT_NUM_OF_ROWS;  // the number of rows
-	public int numOfColumns = Constants.DEFAULT_NUM_OF_COLUMNS;  // the number of columns
-	
-	public int numOfMines = Constants.DEFAULT_NUM_OF_MINES;
-	
-	public boolean enableTimeLimit = false;
-	
-	public int gameOverSeconds = Constants.DEFAULT_GAMEOVER_SECONDS;
-	
-	public int cellPixelSize = Constants.BIG_SCREEN_CELL_PIXEL_SIZE;
-	// public int cellSize = Constants.SMALL_CELL_PIXEL_SIZE;
+	public void setGuiStyle(GuiStyle guiStyle) {
+		this.guiStyle = guiStyle;
+	}
+
+	public boolean isEnableSounds() {
+		return enableSounds;
+	}
+
+	public void setEnableSounds(boolean enableSounds) {
+		this.enableSounds = enableSounds;
+	}
+
+	public PlayerType getPlayerType() {
+		return playerType;
+	}
+
+	public void setPlayerType(PlayerType playerType) {
+		this.playerType = playerType;
+	}
+
+	public int getNumOfRows() {
+		return numOfRows;
+	}
+
+	public void setNumOfRows(int numOfRows) {
+		this.numOfRows = numOfRows;
+	}
+
+	public int getNumOfColumns() {
+		return numOfColumns;
+	}
+
+	public void setNumOfColumns(int numOfColumns) {
+		this.numOfColumns = numOfColumns;
+	}
+
+	public int getNumOfMines() {
+		return numOfMines;
+	}
+
+	public void setNumOfMines(int numOfMines) {
+		this.numOfMines = numOfMines;
+	}
+
+	public boolean isEnableTimeLimit() {
+		return enableTimeLimit;
+	}
+
+	public void setEnableTimeLimit(boolean enableTimeLimit) {
+		this.enableTimeLimit = enableTimeLimit;
+	}
+
+	public int getGameOverSeconds() {
+		return gameOverSeconds;
+	}
+
+	public void setGameOverSeconds(int gameOverSeconds) {
+		this.gameOverSeconds = gameOverSeconds;
+	}
+
+	public int getCellPixelSize() {
+		return cellPixelSize;
+	}
+
+	public void setCellPixelSize(int cellPixelSize) {
+		this.cellPixelSize = cellPixelSize;
+	}
 
 }
