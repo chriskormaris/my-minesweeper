@@ -5,7 +5,6 @@ import enumeration.PlayerType;
 
 public class GameParameters {
 
-	/* Default values */
 	private GuiStyle guiStyle;
 
 	private boolean enableSounds;
