@@ -1140,7 +1140,7 @@ public class MinesweeperGUI {
 
 	// Places a flag on the cell.
 	public static void placeFlag(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED) {
+		if (minesweeperBoard.getGameBoard()[row][column].getCellType() != CellType.UNPROBED) {
 			return;
 		}
 		
@@ -1186,7 +1186,7 @@ public class MinesweeperGUI {
 	
 	// Places a question mark on the cell.
 	public static void placeQuestionMark(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED) {
+		if (minesweeperBoard.getGameBoard()[row][column].getCellType() != CellType.FLAGGED) {
 			return;
 		}
 
@@ -1224,7 +1224,7 @@ public class MinesweeperGUI {
 	
 	// Makes the cell UNPROBED.
 	public static void clearCell(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED) {
+		if (minesweeperBoard.getGameBoard()[row][column].getCellType() != CellType.QUESTION_MARK) {
 			return;
 		}
 		
