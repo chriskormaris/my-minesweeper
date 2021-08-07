@@ -493,8 +493,9 @@ public class MinesweeperGUI {
 
 
 	private static void initializeNorthToolbar() {
-		if (northTools != null)
+		if (northTools != null) {
 			gui.remove(northTools);
+		}
 		northTools = new JToolBar();
 		northTools.setFloatable(false);
 		gui.add(northTools, BorderLayout.NORTH);
@@ -510,8 +511,9 @@ public class MinesweeperGUI {
 
 	
 	private static void initializeSouthToolbar() {
-		if (southTools != null)
+		if (southTools != null) {
 			gui.remove(southTools);
+		}
 		southTools = new JToolBar();
 		southTools.setFloatable(false);
 		gui.add(southTools, BorderLayout.SOUTH);
@@ -526,8 +528,9 @@ public class MinesweeperGUI {
 
 
 	public static void initializeMinesweeperBoardPanel() {
-		if (minesweeperBoardPanel != null)
+		if (minesweeperBoardPanel != null) {
 			gui.remove(minesweeperBoardPanel);
+		}
 		minesweeperBoardPanel = new JPanel(new GridLayout(gameParameters.getNumOfRows(), gameParameters.getNumOfColumns()));
 		minesweeperBoardPanel.setBorder(new LineBorder(Color.BLACK));
 		minesweeperBoardPanel.setPreferredSize(new Dimension(WIDTH, HEIGHT - 100));
@@ -689,12 +692,15 @@ public class MinesweeperGUI {
 		previousMinesweeperBoards.clear();
 		redoMinesweeperBoards.clear();
 				
-		if (undoItem != null)
+		if (undoItem != null) {
 			undoItem.setEnabled(false);
-		if (redoItem != null)
+		}
+		if (redoItem != null) {
 			redoItem.setEnabled(false);
-		if (saveCheckpointItem != null)
+		}
+		if (saveCheckpointItem != null) {
 			saveCheckpointItem.setEnabled(true);
+		}
 		
 		setNumOfRemainingFlagsMessage();
 		setTurnMessage();
@@ -721,12 +727,15 @@ public class MinesweeperGUI {
 		if (dialogResult == JOptionPane.YES_OPTION) {
 			startNewGame();
 		} else {
-			if (undoItem != null)
+			if (undoItem != null) {
 				undoItem.setEnabled(true);
-			if (redoItem != null)
+			}
+			if (redoItem != null) {
 				redoItem.setEnabled(false);
-			if (saveCheckpointItem != null)
+			}
+			if (saveCheckpointItem != null) {
 				saveCheckpointItem.setEnabled(false);
+			}
 			buttonsEnabled = false;
 		}
 	}
@@ -968,8 +977,7 @@ public class MinesweeperGUI {
 
 	// Here are the cases that determine if the neighbors of a cell have a mine or not.
 	private static void constructCNFSubClausesForNeighborCells(CNFClause KB, Cell currentCell, List<Cell> unprobedNeighborCells,
-			List<Cell> flaggedNeighborCells) {
-		
+															   List<Cell> flaggedNeighborCells) {
 		int cellValue = currentCell.getValue();
 		
 		boolean minesExist = (unprobedNeighborCells.size() + flaggedNeighborCells.size() == cellValue)
@@ -1064,14 +1072,16 @@ public class MinesweeperGUI {
 	
 	// It probes and displays the cell with the given coordinates, on the Minesweeper board.
 	public static void probeCell(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() != CellType.UNPROBED)
+		if (minesweeperBoard.getGameBoard()[row][column].getCellType() != CellType.UNPROBED) {
 			return;
+		}
 
 		// For debugging
 		// System.out.println("row: " + row + ", column: " + column);
 		
-		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN)
+		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
 			Utilities.playSound("click.wav");
+		}
 		
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
@@ -1130,14 +1140,16 @@ public class MinesweeperGUI {
 
 	// Places a flag on the cell.
 	public static void placeFlag(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED)
+		if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED) {
 			return;
+		}
 		
 		// For debugging
 		// System.out.println("row: " + row + ", column: " + column);
 		
-		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN)
+		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
 			Utilities.playSound("click.wav");
+		}
 		
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
@@ -1174,14 +1186,16 @@ public class MinesweeperGUI {
 	
 	// Places a question mark on the cell.
 	public static void placeQuestionMark(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED)
+		if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED) {
 			return;
+		}
 
 		// For debugging
 		// System.out.println("row: " + row + ", column: " + column);
 		
-		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN)
+		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
 			Utilities.playSound("click.wav");
+		}
 		
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
@@ -1210,14 +1224,16 @@ public class MinesweeperGUI {
 	
 	// Makes the cell UNPROBED.
 	public static void clearCell(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED)
+		if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.PROBED) {
 			return;
+		}
 		
 		// For debugging
 		// System.out.println("row: " + row + ", column: " + column);
 		
-		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN)
+		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
 			Utilities.playSound("click.wav");
+		}
 		
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
