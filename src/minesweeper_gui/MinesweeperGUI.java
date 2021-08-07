@@ -64,7 +64,7 @@ public class MinesweeperGUI {
 	
 	private final static String TITLE = "My Minesweeper Game";
 		
-	private static int HEIGHT = Constants.DEFAULT_HEIGHT;
+	private static final int HEIGHT = Constants.DEFAULT_HEIGHT;
 	private static int WIDTH = Constants.DEFAULT_WIDTH;
 	
 	public static JFrame frame;
@@ -668,9 +668,10 @@ public class MinesweeperGUI {
         buttonsEnabled = false;
         
 		while (!minesweeperBoard.isTerminalState()) {
-				// This is just a safe guard to avoid an endless loop.
+				// This is just a safeguard to avoid an endless loop.
 				//&& minesweeperBoard.getCellsOfGivenCellType(CellType.UNPROBED).size() != 0) {
 			aiMove(KB);
+
 			frame.paint(frame.getGraphics());			
 			frame.revalidate();
 			
@@ -1000,7 +1001,7 @@ public class MinesweeperGUI {
 		}
 		
 		// If we are unsure about which unprobed neighbor cells contain a mine or not,
-		// we add in the KB a CNF subclause with all the UNPROBED neighbor cells.
+		// we add in the KB a CNF sub-clause with all the UNPROBED neighbor cells.
 		else if (gameParameters.getPlayerType() == PlayerType.PL_RESOLUTION_AI) {
 			CNFSubClause subClause = new CNFSubClause();
 			for (Cell unprobedNeighborCell: unprobedNeighborCells) {

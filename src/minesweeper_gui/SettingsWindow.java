@@ -26,43 +26,30 @@ public class SettingsWindow extends JFrame {
 	 * 
 	 */
 	private static final long serialVersionUID = 6651737783332653136L;
-	
-	private JLabel guiStyleLabel;
-	private JLabel enableSoundsLabel;
-	private JLabel playerTypeLabel;
-	// private JLabel cellColorLabel;
-	// private JLabel probedCellColorLabel;
-	private JLabel numOfRowsLabel;
-	private JLabel numOfColumnsLabel;
-	private JLabel numOfMinesLabel;
-	private JLabel enableTimeLimitLabel;
-	private JLabel gameOverSecondsLabel;
 
-	private JComboBox<String> gui_style_drop_down;
-	private JCheckBox enable_sounds_check_box;
-	private JComboBox<String> player_type_drop_down;
-	// private JComboBox<String> cell_color_drop_down;
-	// private JComboBox<String> probed_cell_color_drop_down;
+	private final JComboBox<String> gui_style_drop_down;
+	private final JCheckBox enable_sounds_check_box;
+	private final JComboBox<String> player_type_drop_down;
+	// private final JComboBox<String> cell_color_drop_down;
+	// private final JComboBox<String> probed_cell_color_drop_down;
 	
 	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 5, 16, 1);     
-	private JSpinner num_of_rows_spinner = new JSpinner(numOfRowsSpinnerModel);
+	private final JSpinner num_of_rows_spinner = new JSpinner(numOfRowsSpinnerModel);
 
 	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 5, 30, 1);     
-	private JSpinner num_of_columns_spinner = new JSpinner(numOfColumnsSpinnerModel);
+	private final JSpinner num_of_columns_spinner = new JSpinner(numOfColumnsSpinnerModel);
 	
 	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 0, 100, 1);     
-	private JSpinner num_of_mines_spinner = new JSpinner(numOfMinesSpinnerModel);
+	private final JSpinner num_of_mines_spinner = new JSpinner(numOfMinesSpinnerModel);
 	
-	private JCheckBox enable_time_limit_check_box;
+	private final JCheckBox enable_time_limit_check_box;
 
 	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 1, 1200, 1);     
-	private JSpinner gameover_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
+	private final JSpinner gameover_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
 	
-	private JButton apply;
-	private JButton cancel;
-	
-	private EventHandler handler;
-	
+	private final JButton apply;
+	private final JButton cancel;
+
 	public static int width = 480;
 	public static int height = 430;
 	
@@ -75,8 +62,8 @@ public class SettingsWindow extends JFrame {
 		setSize(width, height);
 		setLocationRelativeTo(null);
 		setResizable(false);
-		
-		handler = new EventHandler();
+
+		EventHandler handler = new EventHandler();
 		
 		/* Get selected values. */
 		GuiStyle selectedGuiStyle = MinesweeperGUI.gameParameters.getGuiStyle();
@@ -90,16 +77,16 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 		
 		/* Initialize labels. */
-		guiStyleLabel = new JLabel("GUI style");
-		enableSoundsLabel = new JLabel("Sounds");
-		playerTypeLabel = new JLabel("Player type");
-		// cellColorLabel = new JLabel("Cell color");
-		// probedCellColorLabel = new JLabel("Probed cell color");
-		numOfRowsLabel = new JLabel("Number of rows");
-		numOfColumnsLabel = new JLabel("Number of columns");
-		numOfMinesLabel = new JLabel("Number of mines");
-		enableTimeLimitLabel = new JLabel("Time limit");
-		gameOverSecondsLabel = new JLabel("Game Over seconds");
+		JLabel guiStyleLabel = new JLabel("GUI style");
+		JLabel enableSoundsLabel = new JLabel("Sounds");
+		JLabel playerTypeLabel = new JLabel("Player type");
+		// JLabel cellColorLabel = new JLabel("Cell color");
+		// JLabel probedCellColorLabel = new JLabel("Probed cell color");
+		JLabel numOfRowsLabel = new JLabel("Number of rows");
+		JLabel numOfColumnsLabel = new JLabel("Number of columns");
+		JLabel numOfMinesLabel = new JLabel("Number of mines");
+		JLabel enableTimeLimitLabel = new JLabel("Time limit");
+		JLabel gameOverSecondsLabel = new JLabel("Game Over seconds");
 		/*----------*/
 		
 		/* Add labels. */
@@ -118,14 +105,15 @@ public class SettingsWindow extends JFrame {
 		/* Initialize input items. */
 		
 		/*----------*/
-		gui_style_drop_down = new JComboBox<String>();
+		gui_style_drop_down = new JComboBox<>();
 		gui_style_drop_down.addItem("Cross-platform style");
 		gui_style_drop_down.addItem("Nimbus style");
 		
-		if (selectedGuiStyle == GuiStyle.CROSS_PLATFORM_STYLE)
+		if (selectedGuiStyle == GuiStyle.CROSS_PLATFORM_STYLE) {
 			gui_style_drop_down.setSelectedIndex(0);
-		else if (selectedGuiStyle == GuiStyle.NIMBUS_STYLE)
+		} else if (selectedGuiStyle == GuiStyle.NIMBUS_STYLE) {
 			gui_style_drop_down.setSelectedIndex(1);
+		}
 		/*----------*/
 		
 		/*----------*/
@@ -134,17 +122,18 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 		
 		/*----------*/
-		player_type_drop_down = new JComboBox<String>();
+		player_type_drop_down = new JComboBox<>();
 		player_type_drop_down.addItem("Human");
 		player_type_drop_down.addItem("Fast AI");
 		player_type_drop_down.addItem("PL Resolution AI");
 		
-		if (selectedPlayerType == PlayerType.HUMAN)
+		if (selectedPlayerType == PlayerType.HUMAN) {
 			player_type_drop_down.setSelectedIndex(0);
-		else if (selectedPlayerType == PlayerType.FAST_AI)
+		} else if (selectedPlayerType == PlayerType.FAST_AI) {
 			player_type_drop_down.setSelectedIndex(1);
-		else if (selectedPlayerType == PlayerType.PL_RESOLUTION_AI)
+		} else if (selectedPlayerType == PlayerType.PL_RESOLUTION_AI) {
 			player_type_drop_down.setSelectedIndex(2);
+		}
 		/*----------*/
 		
 		/*----------*/
@@ -246,7 +235,7 @@ public class SettingsWindow extends JFrame {
 					int numOfRows = (int) num_of_rows_spinner.getValue();
 					int numOfColumns = (int) num_of_columns_spinner.getValue();
 					int numOfMines = (int) num_of_mines_spinner.getValue();
-					numOfMines = (numOfMines > numOfRows * numOfColumns) ? numOfRows * numOfColumns : numOfMines;
+					numOfMines = Math.min(numOfMines, numOfRows * numOfColumns);
 					boolean enableTimeLimit = enable_time_limit_check_box.isSelected();
 					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
 					int cellPixelSize = (Constants.SCREEN_SIZE.getHeight() >= 1080) 
