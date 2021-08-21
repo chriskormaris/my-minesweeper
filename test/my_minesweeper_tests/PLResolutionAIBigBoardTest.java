@@ -3,7 +3,7 @@ package my_minesweeper_tests;
 import org.junit.jupiter.api.Test;
 
 import enumeration.PlayerType;
-import minesweeper_gui.MinesweeperGUI;
+import gui.MinesweeperGUI;
 import utility.Constants;
 
 

@@ -1,4 +1,4 @@
-package minesweeper_board;
+package minesweeper;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -6,7 +6,7 @@ import java.util.List;
 
 import enumeration.CellContent;
 import enumeration.CellType;
-import minesweeper_gui.MinesweeperGUI;
+import gui.MinesweeperGUI;
 
 
 public class MinesweeperBoard {

@@ -5,8 +5,8 @@ import org.junit.jupiter.api.Test;
 import enumeration.CellContent;
 import enumeration.CellType;
 import enumeration.PlayerType;
-import minesweeper_board.Cell;
-import minesweeper_gui.MinesweeperGUI;
+import minesweeper.Cell;
+import gui.MinesweeperGUI;
 // import utilities.Constants;
 
 

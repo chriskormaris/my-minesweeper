@@ -1,4 +1,4 @@
-package minesweeper_board;
+package minesweeper;
 
 import enumeration.CellType;
 

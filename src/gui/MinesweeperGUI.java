@@ -1,4 +1,4 @@
-package minesweeper_gui;
+package gui;
 
 
 import java.awt.BorderLayout;
@@ -48,9 +48,9 @@ import enumeration.CellType;
 import enumeration.GuiStyle;
 import enumeration.PLResolutionResult;
 import enumeration.PlayerType;
-import minesweeper_board.Cell;
-import minesweeper_board.MinesweeperBoard;
-import minesweeper_board.Move;
+import minesweeper.Cell;
+import minesweeper.MinesweeperBoard;
+import minesweeper.Move;
 import utility.Constants;
 import utility.GameParameters;
 import utility.ResourceLoader;

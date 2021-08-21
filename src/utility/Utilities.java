@@ -11,7 +11,7 @@ import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 
-import minesweeper_board.Cell;
+import minesweeper.Cell;
 
 
 public class Utilities {

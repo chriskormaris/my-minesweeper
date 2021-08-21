@@ -1,4 +1,4 @@
-package minesweeper_gui;
+package gui;
 
 
 import java.awt.event.ActionEvent;
