@@ -209,9 +209,9 @@ public class SettingsWindow extends JFrame {
 		add(cancel);
 		
 		int distance = 10;
-		apply.setBounds((int) (width / 2) - 110 - (int) (distance / 2), 330, 100, 30);
+		apply.setBounds((width / 2) - 110 - (distance / 2), 330, 100, 30);
 		apply.addActionListener(handler);
-		cancel.setBounds((int) (width / 2) - 10 + (int) (distance / 2), 330, 100, 30);
+		cancel.setBounds((width / 2) - 10 + (distance / 2), 330, 100, 30);
 		cancel.addActionListener(handler);
 	}
 
