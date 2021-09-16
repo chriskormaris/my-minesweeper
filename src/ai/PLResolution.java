@@ -149,8 +149,7 @@ public class PLResolution {
                 	}
                     
                 }
-            }                        
-            
+            }
             
             boolean newClauseFound_a = false;
             // Check if any new clauses were produced in this loop
