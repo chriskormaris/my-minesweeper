@@ -629,10 +629,12 @@ public class MinesweeperGUI {
 		frame.setSize(new Dimension(WIDTH, HEIGHT));
 		frame.setLocation((int) (Constants.SCREEN_SIZE.getWidth() - frame.getWidth()) / 2, 5);
 		
-		if (undoItem != null)
+		if (undoItem != null) {
 			undoItem.setEnabled(false);
-		if (redoItem != null)
+		}
+		if (redoItem != null) {
 			redoItem.setEnabled(false);
+		}
 		
 		configureGuiStyle();
 		
