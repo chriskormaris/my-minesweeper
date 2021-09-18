@@ -1,8 +1,8 @@
 package enumeration;
 
 public enum CellType {
-	UNPROBED,
-	PROBED,
-	FLAGGED,
-	QUESTION_MARK
+    UNPROBED,
+    PROBED,
+    FLAGGED,
+    QUESTION_MARK
 }

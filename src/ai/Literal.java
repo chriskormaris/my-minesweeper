@@ -3,93 +3,73 @@ package ai;
 /*
  * Represents a literal; a variable
  */
-public class Literal implements Comparable<Literal>
-{
+public class Literal implements Comparable<Literal> {
     // The name of the literal
     private String Name;
     // Whether or not the literal is negated; if negation is true then it is negated
     private boolean negation;
-    
-    public Literal(String n, boolean neg)
-    {
+
+    public Literal(String n, boolean neg) {
         this.Name = n;
         this.negation = neg;
     }
-    
-    public void print()
-    {
+
+    public void print() {
         if (negation)
             System.out.println("NOT_" + Name);
         else
             System.out.println(Name);
     }
-        
-    public void setName(String n)
-    {
-        this.Name = n;
-    }
-    
-    public String getName()
-    {
+
+    public String getName() {
         return this.Name;
     }
-    
-    public void setNeg(boolean b)
-    {
-        this.negation = b;
+
+    public void setName(String n) {
+        this.Name = n;
     }
-    
-    public boolean getNeg()
-    {
+
+    public boolean getNeg() {
         return this.negation;
     }
-    
-   //Override
-    public boolean equals(Object obj)
-    {
-        Literal l = (Literal)obj;
 
-        if(l.getName().compareTo(this.Name) ==0 && l.getNeg() == this.negation)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+    public void setNeg(boolean b) {
+        this.negation = b;
+    }
+
+    //Override
+    public boolean equals(Object obj) {
+        Literal l = (Literal) obj;
+
+        return l.getName().compareTo(this.Name) == 0 && l.getNeg() == this.negation;
 
     }
-	
+
     //@Override
-    public int hashCode()
-    {
-            if(this.negation)
-            {
-                return this.Name.hashCode() + 1;
-            }
-            else
-            {
-                return this.Name.hashCode() + 0;                        
-            }
+    public int hashCode() {
+        if (this.negation) {
+            return this.Name.hashCode() + 1;
+        } else {
+            return this.Name.hashCode() + 0;
+        }
     }
-	
+
     //@Override
-    public int compareTo(Literal x)
-    {
-            int a = 0;
-            int b = 0;
-            
-            if(x.getNeg())
-                a = 1;
-            
-            if(this.getNeg())
-                b = 1;
-            
-            return x.getName().compareTo(Name) + a-b;
+    public int compareTo(Literal x) {
+        int a = 0;
+        int b = 0;
+
+        if (x.getNeg())
+            a = 1;
+
+        if (this.getNeg())
+            b = 1;
+
+        return x.getName().compareTo(Name) + a - b;
     }
-    
+
     public String toString() {
-    	return (negation ? "not" : "") + Name;
+        return (negation ? "not" : "") + Name;
     }
-    
+
 }
