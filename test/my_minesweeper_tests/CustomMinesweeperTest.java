@@ -8,7 +8,7 @@ import minesweeper.Cell;
 import gui.MinesweeperGUI;
 
 
-class CustomMineSweeperTest {
+class CustomMinesweeperTest {
 
     @Test
     public void testCustomMineSweeper() {
