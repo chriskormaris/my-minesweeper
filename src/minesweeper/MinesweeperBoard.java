@@ -7,6 +7,7 @@ import java.util.List;
 import enumeration.CellContent;
 import enumeration.CellType;
 import gui.MinesweeperGUI;
+import utility.Constants;
 
 
 public class MinesweeperBoard {
@@ -73,9 +74,13 @@ public class MinesweeperBoard {
     private double[][] mineProbabilities;
 
     public MinesweeperBoard() {
-        numOfRows = MinesweeperGUI.gameParameters.getNumOfRows();
-        numOfColumns = MinesweeperGUI.gameParameters.getNumOfColumns();
-        numOfMines = MinesweeperGUI.gameParameters.getNumOfMines();
+        this(Constants.DEFAULT_NUM_OF_ROWS, Constants.DEFAULT_NUM_OF_COLUMNS, Constants.DEFAULT_NUM_OF_MINES);
+    }
+
+    public MinesweeperBoard(int numOfRows, int numOfColumns, int numOfMines) {
+        this.numOfRows = numOfRows;
+        this.numOfColumns = numOfColumns;
+        this.numOfMines = numOfMines;
 
         // System.out.println("numOfRows: " + numOfRows);
         // System.out.println("numOfColumns: " + numOfColumns);
@@ -106,7 +111,7 @@ public class MinesweeperBoard {
                 int column = mineIndex % numOfColumns;
                 gameBoard[row][column] = new Cell(row, column, CellContent.MINE, -1, CellType.UNPROBED);
             } catch (ArrayIndexOutOfBoundsException e) {
-                e.getMessage();
+                e.printStackTrace();
             }
         }
 
@@ -158,6 +163,7 @@ public class MinesweeperBoard {
         this.numOfRemainingFlags = otherBoard.getNumOfRemainingFlags();
         this.turn = otherBoard.getTurn();
         this.landedOnMine = otherBoard.hasLandedOnMine();
+        this.timeUp = otherBoard.isTimeUp();
         this.win = otherBoard.isWin();
     }
 

@@ -47,7 +47,7 @@ public class GameParameters {
 
         this.enableTimeLimit = false;
 
-        this.gameOverSeconds = Constants.DEFAULT_GAMEOVER_SECONDS;
+        this.gameOverSeconds = Constants.DEFAULT_GAME_OVER_SECONDS;
 
         if (Constants.SCREEN_SIZE.getHeight() < 1080) {
             this.cellPixelSize = Constants.SMALL_SCREEN_CELL_PIXEL_SIZE;

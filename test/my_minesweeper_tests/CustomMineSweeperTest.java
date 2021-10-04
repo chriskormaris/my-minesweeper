@@ -17,10 +17,8 @@ class CustomMineSweeperTest {
         @SuppressWarnings("unused")
         MinesweeperGUI msg = new MinesweeperGUI(title);
 
-        MinesweeperGUI.minesweeperBoard.getGameBoard();
-
-        int n1 = MinesweeperGUI.minesweeperBoard.getNumOfRows();
-        int n2 = MinesweeperGUI.minesweeperBoard.getNumOfColumns();
+        int n1 = MinesweeperGUI.gameParameters.getNumOfRows();
+        int n2 = MinesweeperGUI.gameParameters.getNumOfColumns();
         for (int i = 0; i < n1; i++) {
             for (int j = 0; j < n2; j++) {
                 MinesweeperGUI.minesweeperBoard.getGameBoard()[i][j] = new Cell(i, j, CellContent.OPEN, 0, CellType.UNPROBED);

@@ -59,42 +59,56 @@ import utility.Utilities;
 
 public class MinesweeperGUI {
 
-    public static final String humanLandedOnMineMessage = "You lose! You landed on a mine! Start a new game?";
-    public static final String aiLandedOnMineMessage = "AI loses! It landed on a mine! Start a new game?";
-    public static final String outOfTimeMessage = "You lose! You are out of time! Start a new game?";
-    public static final String humanWinsMessage = "You win! You have flagged all the correct mines! Start a new game?";
-    public static final String aiWinsMessage = "AI wins! All the correct mines have been flagged! Start a new game?";
+    private static final String HUMAN_LANDED_ON_MINE_MESSAGE = "You lose! You landed on a mine! Start a new game?";
+    private static final String AI_LANDED_ON_MINE_MESSAGE = "AI loses! It landed on a mine! Start a new game?";
+    private static final String OUT_OF_TIME_MESSAGE = "You lose! You are out of time! Start a new game?";
+    private static final String HUMAN_WINS_MESSAGE = "You win! You have flagged all the correct mines! Start a new game?";
+    private static final String AI_WINS_MESSAGE = "AI wins! All the correct mines have been flagged! Start a new game?";
+
     private final static String TITLE = "My Minesweeper Game";
+
     private static final int HEIGHT = Constants.DEFAULT_HEIGHT;
+
     public static GameParameters gameParameters = new GameParameters();
     public static GameParameters newGameParameters = new GameParameters(gameParameters);
+
     public static JFrame frame;
+
     public static JPanel gui = new JPanel();
     public static JPanel minesweeperBoardPanel;
+
     public static JToolBar northTools = new JToolBar();
     public static JToolBar southTools = new JToolBar();
+
     public static JLabel turnLabel;
     public static JLabel remainingFlagsLabel;
     public static JLabel remainingSecondsLabel;
+
     // The position (0, 0) of the gameBoardSquares,
     // corresponds to the position (numOfRows-1, 0) of the Minesweeper's gameBoard.
     public static JButton[][] minesweeperBoardSquares;
+
     // The position (0, 0) of the "minesweeperBoard.getGameBoard()" is the lower left button
     // of the JButton array "minesweeperBoardSquares".
     // The position (numOfRows-1, 0) of the "minesweeperBoard.getGameBoard()" is the upper left button
     // of the JButton array "minesweeperBoardSquares".
     public static MinesweeperBoard minesweeperBoard = new MinesweeperBoard();
+
     // These stacks of "MinesweeperBoard" objects are used to handle the "undo" and "redo" functionality.
     public static Stack<MinesweeperBoard> previousMinesweeperBoards = new Stack<>();
     public static Stack<MinesweeperBoard> redoMinesweeperBoards = new Stack<>();
+
     public static boolean buttonsEnabled = false;
     public static MinesweeperBoard savedGameBoard;
     public static Timer timer;
     public static int elapsedSeconds;
+
     // This variable is used to fix a bug about popping up the gameOver window twice,
     // when winning the game.
     public static boolean isGameOver = false;
+
     private static int WIDTH = Constants.DEFAULT_WIDTH;
+
     private static JMenuBar menuBar;
     private static JMenu fileMenu;
     private static JMenuItem newGameItem;
@@ -403,15 +417,15 @@ public class MinesweeperGUI {
 
             if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
                 if (minesweeperBoard.hasLandedOnMine()) {
-                    gameOver(humanLandedOnMineMessage, "You Lose");
+                    gameOver(HUMAN_LANDED_ON_MINE_MESSAGE, "You Lose");
                 } else if (minesweeperBoard.isWin()) {
-                    gameOver(humanWinsMessage, "You Win");
+                    gameOver(HUMAN_WINS_MESSAGE, "You Win");
                 }
             } else {
                 if (minesweeperBoard.hasLandedOnMine()) {
-                    gameOver(aiLandedOnMineMessage, "AI Loses");
+                    gameOver(AI_LANDED_ON_MINE_MESSAGE, "AI Loses");
                 } else if (minesweeperBoard.isWin()) {
-                    gameOver(humanWinsMessage, "AI Wins");
+                    gameOver(HUMAN_WINS_MESSAGE, "AI Wins");
                 }
             }
 
@@ -464,7 +478,7 @@ public class MinesweeperGUI {
             if (!minesweeperBoard.isTerminalState()) {
                 if (gameParameters.getGameOverSeconds() - elapsedSeconds == 0 && gameParameters.isEnableTimeLimit()) {
                     minesweeperBoard.setTimeUp(true);
-                    gameOver(outOfTimeMessage, "Out of Time");
+                    gameOver(OUT_OF_TIME_MESSAGE, "Out of Time");
                 }
                 setRemainingSecondsMessage();
                 elapsedSeconds++;
@@ -672,7 +686,8 @@ public class MinesweeperGUI {
     public static void restoreDefaultValues() {
         isGameOver = false;
 
-        minesweeperBoard = new MinesweeperBoard();
+        minesweeperBoard = new MinesweeperBoard(gameParameters.getNumOfRows(), gameParameters.getNumOfColumns(),
+                gameParameters.getNumOfMines());
 
         previousMinesweeperBoards.clear();
         redoMinesweeperBoards.clear();
@@ -1097,9 +1112,9 @@ public class MinesweeperGUI {
 
             probeAllCells();
             if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
-                gameOver(humanLandedOnMineMessage, "Game Over");
+                gameOver(HUMAN_LANDED_ON_MINE_MESSAGE, "Game Over");
             } else {
-                gameOver(aiLandedOnMineMessage, "Game Over");
+                gameOver(AI_LANDED_ON_MINE_MESSAGE, "Game Over");
             }
         }
 
@@ -1111,9 +1126,9 @@ public class MinesweeperGUI {
             minesweeperBoard.checkForWin();
             if (minesweeperBoard.isWin()) {
                 if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
-                    gameOver(humanWinsMessage, "You Win");
+                    gameOver(HUMAN_WINS_MESSAGE, "You Win");
                 } else {
-                    gameOver(aiWinsMessage, "AI Wins");
+                    gameOver(AI_WINS_MESSAGE, "AI Wins");
                 }
             }
         }
@@ -1155,9 +1170,9 @@ public class MinesweeperGUI {
         minesweeperBoard.checkForWin();
         if (minesweeperBoard.isWin()) {
             if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
-                gameOver(humanWinsMessage, "You Win");
+                gameOver(HUMAN_WINS_MESSAGE, "You Win");
             } else {
-                gameOver(aiWinsMessage, "AI Wins");
+                gameOver(AI_WINS_MESSAGE, "AI Wins");
             }
         }
 

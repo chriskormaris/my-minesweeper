@@ -19,8 +19,6 @@ class PLResolutionAISmallBoardTest {
         @SuppressWarnings("unused")
         MinesweeperGUI msg = new MinesweeperGUI(title);
 
-        MinesweeperGUI.minesweeperBoard.getGameBoard();
-
         int n1 = MinesweeperGUI.minesweeperBoard.getNumOfRows();
         int n2 = MinesweeperGUI.minesweeperBoard.getNumOfColumns();
         for (int i = 0; i < n1; i++) {
