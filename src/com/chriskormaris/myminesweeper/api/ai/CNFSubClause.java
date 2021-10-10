@@ -1,4 +1,4 @@
-package ai;
+package com.chriskormaris.myminesweeper.api.ai;
 
 import java.util.HashSet;
 import java.util.Iterator;
@@ -13,7 +13,7 @@ public class CNFSubClause implements Comparable<CNFSubClause> {
     private final HashSet<Literal> literals;
 
     public CNFSubClause() {
-        literals = new HashSet<Literal>();
+        literals = new HashSet<>();
     }
 
     /* Applies resolution on two CNFSubClauses

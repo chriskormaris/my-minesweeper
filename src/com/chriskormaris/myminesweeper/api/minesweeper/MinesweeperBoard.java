@@ -1,13 +1,12 @@
-package minesweeper;
+package com.chriskormaris.myminesweeper.api.minesweeper;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import enumeration.CellContent;
-import enumeration.CellType;
-import gui.MinesweeperGUI;
-import utility.Constants;
+import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
+import com.chriskormaris.myminesweeper.api.enumeration.CellType;
+import com.chriskormaris.myminesweeper.api.utility.Constants;
 
 
 public class MinesweeperBoard {
@@ -367,7 +366,7 @@ public class MinesweeperBoard {
     }
 
     public List<Cell> getCellsOfGivenCellType(CellType cellType) {
-        List<Cell> unprobedCells = new ArrayList<Cell>();
+        List<Cell> unprobedCells = new ArrayList<>();
         for (int i = 0; i < numOfRows; i++) {
             for (int j = 0; j < numOfColumns; j++) {
                 if (gameBoard[i][j].getCellType() == cellType) {

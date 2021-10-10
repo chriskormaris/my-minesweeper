@@ -1,12 +1,14 @@
-package ai;
+package com.chriskormaris.myminesweeper.api.ai;
 
 /*
  * Represents a literal; a variable
  */
 public class Literal implements Comparable<Literal> {
+
     // The name of the literal
     private String Name;
-    // Whether or not the literal is negated; if negation is true then it is negated
+
+    // Whether the literal is negated; if negation is true then it is negated
     private boolean negation;
 
     public Literal(String n, boolean neg) {

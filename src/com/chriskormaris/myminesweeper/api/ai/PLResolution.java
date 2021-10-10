@@ -1,8 +1,8 @@
-package ai;
+package com.chriskormaris.myminesweeper.api.ai;
 
 import java.util.Vector;
 
-import enumeration.PLResolutionResult;
+import com.chriskormaris.myminesweeper.api.enumeration.PLResolutionResult;
 
 
 public class PLResolution {
@@ -28,7 +28,7 @@ public class PLResolution {
         // int step = 1;
         // We will try resolution till either we reach a contradiction or cannot produce any new clauses.
         while (!stop) {
-            Vector<CNFSubClause> newsubclauses = new Vector<CNFSubClause>();
+            Vector<CNFSubClause> newsubclauses = new Vector<>();
             Vector<CNFSubClause> subclauses = clauses.getSubclauses();
 
             // System.out.println("Step: " + step);

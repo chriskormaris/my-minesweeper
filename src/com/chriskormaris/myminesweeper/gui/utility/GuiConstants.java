@@ -1,12 +1,10 @@
-package utility;
+package com.chriskormaris.myminesweeper.gui.utility;
 
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Toolkit;
+import java.awt.*;
 
-public class Constants {
+public class GuiConstants {
 
-    public static final String VERSION = "3.1.1";
+    public static final String VERSION = "3.2.0";
 
     public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -21,13 +19,6 @@ public class Constants {
     public static final Color UNPROBED_CELL_COLOR = Color.GRAY;
     public static final Color PROBED_CELL_COLOR = Color.WHITE;
     public static final Color CELL_BORDER_COLOR = Color.BLACK;
-
-    public static final int DEFAULT_NUM_OF_ROWS = 10;
-    public static final int DEFAULT_NUM_OF_COLUMNS = 10;
-    public static final int DEFAULT_NUM_OF_MINES = 10;
-    public static final int DEFAULT_GAME_OVER_SECONDS = 100;
-
-    public static final long AI_MOVE_MILLISECONDS = 200;
 
     public static final String MINE_IMG_PATH = "images/gui/mine.png";
     public static final String FLAG_IMG_PATH = "images/gui/flag.png";
@@ -44,7 +35,7 @@ public class Constants {
     public static final String SEVEN_IMG_PATH = "images/gui/grunge-number-2-7-173x300.png";
     public static final String EIGHT_IMG_PATH = "images/gui/grunge-number-2-8-148x300.png";
 
-    private Constants() {
+    private GuiConstants() {
     }  // Prevents instantiation.
 
 }

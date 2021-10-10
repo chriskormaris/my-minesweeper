@@ -1,7 +1,7 @@
-package minesweeper;
+package com.chriskormaris.myminesweeper.api.minesweeper;
 
-import enumeration.CellContent;
-import enumeration.CellType;
+import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
+import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 
 public class Cell {
 

@@ -1,18 +1,11 @@
-package utility;
+package com.chriskormaris.myminesweeper.api.utility;
 
-// import java.io.File;
-
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-
-import minesweeper.Cell;
+import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
 
 
 public class Utilities {
@@ -70,32 +63,13 @@ public class Utilities {
         return true;
     }
 
-    public static synchronized void playSound(final String path) {
-
-        try {
-            URL defaultSound = Utilities.class.getResource("/sounds/" + path);
-
-            // File soundFile = new File(defaultSound.toURI());
-            // System.out.println("soundFile: " + soundFile);  // check the URL!
-
-            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(defaultSound);
-            Clip clip = AudioSystem.getClip();
-            clip.open(audioInputStream);
-            clip.start();
-        } catch (Exception ex) {
-            // ex.printStackTrace();
-            System.err.println(ex.getMessage());
-        }
-
-    }
-
     public static <T> List<T> union(List<T> list1, List<T> list2) {
         Set<T> set = new HashSet<>();
 
         set.addAll(list1);
         set.addAll(list2);
 
-        return new ArrayList<T>(set);
+        return new ArrayList<>(set);
     }
 
     public static <T> List<T> intersection(List<T> list1, List<T> list2) {

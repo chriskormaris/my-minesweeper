@@ -1,10 +1,11 @@
 package my_minesweeper_tests;
 
+import com.chriskormaris.myminesweeper.api.enumeration.AiType;
+import com.chriskormaris.myminesweeper.gui.utility.GuiConstants;
 import org.junit.jupiter.api.Test;
 
-import enumeration.PlayerType;
-import gui.MinesweeperGUI;
-import utility.Constants;
+import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
+import com.chriskormaris.myminesweeper.gui.MinesweeperGUI;
 
 
 class PLResolutionAIBigBoardTest {
@@ -18,10 +19,11 @@ class PLResolutionAIBigBoardTest {
 
         MinesweeperGUI.newGameParameters.setNumOfRows(16);
         MinesweeperGUI.newGameParameters.setNumOfColumns(30);
-        MinesweeperGUI.newGameParameters.setCellPixelSize(Constants.SMALL_CELL_PIXEL_SIZE);
+        MinesweeperGUI.newGameParameters.setCellPixelSize(GuiConstants.SMALL_CELL_PIXEL_SIZE);
         MinesweeperGUI.newGameParameters.setNumOfMines(50);
-        MinesweeperGUI.newGameParameters.setPlayerType(PlayerType.PL_RESOLUTION_AI);
-        // MinesweeperGUI.newGameParameters.playerType = PlayerType.FAST_AI;
+        MinesweeperGUI.newGameParameters.setPlayerType(PlayerType.CNF_AI);
+        MinesweeperGUI.newGameParameters.setAiType(AiType.PL_RESOLUTION_AI);
+        // MinesweeperGUI.newGameParameters.setAiType(AiType.FAST_AI);
 
         MinesweeperGUI.startNewGame();
 
@@ -32,7 +34,6 @@ class PLResolutionAIBigBoardTest {
         System.out.println();
 
         while (true) ;
-
     }
 
 }

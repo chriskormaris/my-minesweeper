@@ -2,10 +2,10 @@ package my_minesweeper_tests;
 
 import org.junit.jupiter.api.Test;
 
-import enumeration.CellContent;
-import enumeration.CellType;
-import minesweeper.Cell;
-import gui.MinesweeperGUI;
+import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
+import com.chriskormaris.myminesweeper.api.enumeration.CellType;
+import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
+import com.chriskormaris.myminesweeper.gui.MinesweeperGUI;
 
 
 class CustomMinesweeperTest {
@@ -59,7 +59,6 @@ class CustomMinesweeperTest {
         System.out.println();
 
         while (true) ;
-
     }
 
 }

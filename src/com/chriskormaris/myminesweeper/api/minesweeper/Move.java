@@ -1,6 +1,6 @@
-package minesweeper;
+package com.chriskormaris.myminesweeper.api.minesweeper;
 
-import enumeration.CellType;
+import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 
 /* A class describing a move in the board
  * Every produced child corresponds to a move

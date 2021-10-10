@@ -1,4 +1,4 @@
-package gui;
+package com.chriskormaris.myminesweeper.gui;
 
 
 import java.awt.BorderLayout;
@@ -39,22 +39,20 @@ import javax.swing.UIManager;
 import javax.swing.UIManager.LookAndFeelInfo;
 import javax.swing.border.LineBorder;
 
-import ai.CNFClause;
-import ai.CNFSubClause;
-import ai.Literal;
-import ai.PLResolution;
-import enumeration.CellContent;
-import enumeration.CellType;
-import enumeration.GuiStyle;
-import enumeration.PLResolutionResult;
-import enumeration.PlayerType;
-import minesweeper.Cell;
-import minesweeper.MinesweeperBoard;
-import minesweeper.Move;
-import utility.Constants;
-import utility.GameParameters;
-import utility.ResourceLoader;
-import utility.Utilities;
+import com.chriskormaris.myminesweeper.api.enumeration.*;
+import com.chriskormaris.myminesweeper.gui.utility.GameParameters;
+import com.chriskormaris.myminesweeper.gui.utility.GuiConstants;
+import com.chriskormaris.myminesweeper.gui.utility.ResourceLoader;
+import com.chriskormaris.myminesweeper.api.utility.Utilities;
+import com.chriskormaris.myminesweeper.api.ai.CNFClause;
+import com.chriskormaris.myminesweeper.api.ai.CNFSubClause;
+import com.chriskormaris.myminesweeper.api.ai.Literal;
+import com.chriskormaris.myminesweeper.api.ai.PLResolution;
+import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
+import com.chriskormaris.myminesweeper.api.minesweeper.MinesweeperBoard;
+import com.chriskormaris.myminesweeper.api.minesweeper.Move;
+import com.chriskormaris.myminesweeper.api.utility.Constants;
+import com.chriskormaris.myminesweeper.gui.utility.SoundUtilities;
 
 
 public class MinesweeperGUI {
@@ -67,7 +65,7 @@ public class MinesweeperGUI {
 
     private final static String TITLE = "My Minesweeper Game";
 
-    private static final int HEIGHT = Constants.DEFAULT_HEIGHT;
+    private static final int HEIGHT = GuiConstants.DEFAULT_HEIGHT;
 
     public static GameParameters gameParameters = new GameParameters();
     public static GameParameters newGameParameters = new GameParameters(gameParameters);
@@ -107,7 +105,7 @@ public class MinesweeperGUI {
     // when winning the game.
     public static boolean isGameOver = false;
 
-    private static int WIDTH = Constants.DEFAULT_WIDTH;
+    private static int WIDTH = GuiConstants.DEFAULT_WIDTH;
 
     private static JMenuBar menuBar;
     private static JMenu fileMenu;
@@ -133,7 +131,7 @@ public class MinesweeperGUI {
         configureGuiStyle();
 
         // Set up the main GUI.
-        // gui.setBorder(new EmptyBorder(0, 0, 0, 0));
+        // com.chriskormaris.my_minesweeper.gui.setBorder(new EmptyBorder(0, 0, 0, 0));
         gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
 
         initializeGui();
@@ -161,14 +159,14 @@ public class MinesweeperGUI {
         // ensures the minimum size is enforced.
         frame.setMinimumSize(frame.getSize());
 
-        frame.setLocation((int) (Constants.SCREEN_SIZE.getWidth() - frame.getWidth()) / 2, 5);
+        frame.setLocation((int) (GuiConstants.SCREEN_SIZE.getWidth() - frame.getWidth()) / 2, 5);
 
         frame.setResizable(false);
         // frame.setFocusable(true);
 
         BufferedImage icon = null;
         try {
-            icon = ImageIO.read(ResourceLoader.load(Constants.ICON_PATH));
+            icon = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
             frame.setIconImage(icon);
         } catch (IOException e1) {
             e1.printStackTrace();
@@ -270,13 +268,13 @@ public class MinesweeperGUI {
                 "Artificial Intelligence", JOptionPane.INFORMATION_MESSAGE));
 
         aboutItem.addActionListener(e -> {
-            String message = "A traditional minesweeper game.\n"
+            String message = "A traditional com.chriskormaris.myminesweeper.minesweeper game.\n"
                     + "© Created by: Christos Kormaris, Athens 2021\n"
-                    + "Version " + Constants.VERSION;
+                    + "Version " + GuiConstants.VERSION;
 
             BufferedImage img = null;
             try {
-                img = ImageIO.read(ResourceLoader.load(Constants.ICON_PATH));
+                img = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
             } catch (IOException e1) {
                 e1.printStackTrace();
             }
@@ -449,7 +447,7 @@ public class MinesweeperGUI {
 
 
     public static void exportToGif() {
-        String gifName = JOptionPane.showInputDialog("Please type the exported \".gif\" file name:", "minesweeper.gif");
+        String gifName = JOptionPane.showInputDialog("Please type the exported \".gif\" file name:", "com.chriskormaris.myminesweeper.minesweeper.gif");
 
         BufferedImage bi = new BufferedImage(gui.getSize().width, gui.getSize().height, BufferedImage.TYPE_INT_ARGB);
         Graphics g = bi.createGraphics();
@@ -551,7 +549,7 @@ public class MinesweeperGUI {
                         gameParameters.getCellPixelSize(), gameParameters.getCellPixelSize(), BufferedImage.TYPE_INT_ARGB));
                 button.setIcon(icon);
 
-                button.setBackground(Constants.UNPROBED_CELL_COLOR);
+                button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
                 // button.setBorderPainted(false);
                 button.setFocusPainted(false);
@@ -562,8 +560,8 @@ public class MinesweeperGUI {
                 // button.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED));
                 // button.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
                 // button.setBorder(BorderFactory.createEtchedBorder(Color.LIGHT_GRAY, Color.YELLOW));
-                // button.setBorder(BorderFactory.createLineBorder(Constants.CELL_BORDER_COLOR));
-                // button.setBorder(BorderFactory.createLineBorder(Constants.CELL_BORDER_COLOR, 4));
+                // button.setBorder(BorderFactory.createLineBorder(GuiConstants.CELL_BORDER_COLOR));
+                // button.setBorder(BorderFactory.createLineBorder(GuiConstants.CELL_BORDER_COLOR, 4));
                 // button.setBorder(BorderFactory.createDashedBorder(null));
 
                 int row = gameParameters.getNumOfRows() - 1 - i;
@@ -618,12 +616,12 @@ public class MinesweeperGUI {
         gameParameters = new GameParameters(newGameParameters);
 
         if (gameParameters.getNumOfColumns() > gameParameters.getNumOfRows()) {
-            WIDTH = Constants.WIDE_WIDTH;
+            WIDTH = GuiConstants.WIDE_WIDTH;
         } else {
-            WIDTH = Constants.DEFAULT_WIDTH;
+            WIDTH = GuiConstants.DEFAULT_WIDTH;
         }
         frame.setSize(new Dimension(WIDTH, HEIGHT));
-        frame.setLocation((int) (Constants.SCREEN_SIZE.getWidth() - frame.getWidth()) / 2, 5);
+        frame.setLocation((int) (GuiConstants.SCREEN_SIZE.getWidth() - frame.getWidth()) / 2, 5);
 
         if (undoItem != null) {
             undoItem.setEnabled(false);
@@ -836,7 +834,7 @@ public class MinesweeperGUI {
             }
         }
 
-        if (gameParameters.getPlayerType() == PlayerType.PL_RESOLUTION_AI) {
+        if (gameParameters.getAiType() == AiType.PL_RESOLUTION_AI) {
             // Iterate the array randomly.
             Collections.shuffle(is);
             Collections.shuffle(js);
@@ -884,7 +882,7 @@ public class MinesweeperGUI {
     }
 
 
-    // It constructs the CNF sub clauses that are produced from the new RPOBED cells
+    // It constructs the CNF sub clauses that are produced from the new PROBED cells
     // and add them to the Knowledge Base (KB) CNFClause.
     // "Xk" is a literal that means that a mine certainly exists in the k-th cell.
     // "notXk" is a literal that means that the k-th cell is certainly safe.
@@ -911,7 +909,7 @@ public class MinesweeperGUI {
             return;
         }
 
-        // This variables are used when we have only 1 flag left and we are not sure
+        // These variables are used when we have only 1 flag left, and we are not sure
         // which cell to flag.
         Cell commonNeighbor = null;
         List<Cell> allUnprobedNeighborCells = new ArrayList<>();
@@ -999,7 +997,7 @@ public class MinesweeperGUI {
 
         // If we are unsure about which unprobed neighbor cells contain a mine or not,
         // we add in the KB a CNF sub-clause with all the UNPROBED neighbor cells.
-        else if (gameParameters.getPlayerType() == PlayerType.PL_RESOLUTION_AI) {
+        else if (gameParameters.getAiType() == AiType.PL_RESOLUTION_AI) {
             CNFSubClause subClause = new CNFSubClause();
             for (Cell unprobedNeighborCell : unprobedNeighborCells) {
                 int row = unprobedNeighborCell.getRow();
@@ -1078,7 +1076,7 @@ public class MinesweeperGUI {
         // System.out.println("row: " + row + ", column: " + column);
 
         if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
-            Utilities.playSound("click.wav");
+            SoundUtilities.playSound("click.wav");
         }
 
         previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
@@ -1094,7 +1092,7 @@ public class MinesweeperGUI {
 
         JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - row][column];
 
-        button.setBackground(Constants.PROBED_CELL_COLOR);
+        button.setBackground(GuiConstants.PROBED_CELL_COLOR);
 
         if (minesweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.OPEN) {
             minesweeperBoard.probeOpenNeighborCells(row, column);
@@ -1104,7 +1102,7 @@ public class MinesweeperGUI {
             drawImageOnButton(button, imagePath);
         } else if (minesweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.MINE) {
             minesweeperBoard.setLandedOnMine(true);
-            drawImageOnButton(button, Constants.MINE_IMG_PATH);
+            drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
 
             if (gameParameters.getPlayerType() != PlayerType.HUMAN) {
                 frame.paint(frame.getGraphics());
@@ -1146,7 +1144,7 @@ public class MinesweeperGUI {
         // System.out.println("row: " + row + ", column: " + column);
 
         if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
-            Utilities.playSound("click.wav");
+            SoundUtilities.playSound("click.wav");
         }
 
         previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
@@ -1154,9 +1152,9 @@ public class MinesweeperGUI {
 
         JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - row][column];
 
-        button.setBackground(Constants.UNPROBED_CELL_COLOR);
+        button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
-        drawImageOnButton(button, Constants.FLAG_IMG_PATH);
+        drawImageOnButton(button, GuiConstants.FLAG_IMG_PATH);
 
         Move move = new Move(row, column, CellType.FLAGGED);
         minesweeperBoard.makeMove(move);
@@ -1192,7 +1190,7 @@ public class MinesweeperGUI {
         // System.out.println("row: " + row + ", column: " + column);
 
         if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
-            Utilities.playSound("click.wav");
+            SoundUtilities.playSound("click.wav");
         }
 
         previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
@@ -1200,10 +1198,10 @@ public class MinesweeperGUI {
 
         JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - row][column];
 
-        button.setBackground(Constants.UNPROBED_CELL_COLOR);
+        button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
 
-        drawImageOnButton(button, Constants.QUESTION_MARK_IMG_PATH);
+        drawImageOnButton(button, GuiConstants.QUESTION_MARK_IMG_PATH);
 
         Move move = new Move(row, column, CellType.QUESTION_MARK);
         minesweeperBoard.makeMove(move);
@@ -1230,7 +1228,7 @@ public class MinesweeperGUI {
         // System.out.println("row: " + row + ", column: " + column);
 
         if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
-            Utilities.playSound("click.wav");
+            SoundUtilities.playSound("click.wav");
         }
 
         previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
@@ -1238,7 +1236,7 @@ public class MinesweeperGUI {
 
         JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - row][column];
 
-        button.setBackground(Constants.UNPROBED_CELL_COLOR);
+        button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
         ImageIcon icon = new ImageIcon(new BufferedImage(
                 gameParameters.getCellPixelSize(), gameParameters.getCellPixelSize(), BufferedImage.TYPE_INT_ARGB));
@@ -1262,28 +1260,28 @@ public class MinesweeperGUI {
         String imagePath = null;
         switch (value) {
             case 1:
-                imagePath = Constants.ONE_IMG_PATH;
+                imagePath = GuiConstants.ONE_IMG_PATH;
                 break;
             case 2:
-                imagePath = Constants.TWO_IMG_PATH;
+                imagePath = GuiConstants.TWO_IMG_PATH;
                 break;
             case 3:
-                imagePath = Constants.THREE_IMG_PATH;
+                imagePath = GuiConstants.THREE_IMG_PATH;
                 break;
             case 4:
-                imagePath = Constants.FOUR_IMG_PATH;
+                imagePath = GuiConstants.FOUR_IMG_PATH;
                 break;
             case 5:
-                imagePath = Constants.FIVE_IMG_PATH;
+                imagePath = GuiConstants.FIVE_IMG_PATH;
                 break;
             case 6:
-                imagePath = Constants.SIX_IMG_PATH;
+                imagePath = GuiConstants.SIX_IMG_PATH;
                 break;
             case 7:
-                imagePath = Constants.SEVEN_IMG_PATH;
+                imagePath = GuiConstants.SEVEN_IMG_PATH;
                 break;
             case 8:
-                imagePath = Constants.EIGHT_IMG_PATH;
+                imagePath = GuiConstants.EIGHT_IMG_PATH;
                 break;
             default:
                 break;
@@ -1299,7 +1297,7 @@ public class MinesweeperGUI {
                 JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - i][j];
 
                 if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED) {
-                    button.setBackground(Constants.PROBED_CELL_COLOR);
+                    button.setBackground(GuiConstants.PROBED_CELL_COLOR);
 
                     if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
                         String imagePath = getNumberImagePath(minesweeperBoard.getGameBoard()[i][j].getValue());
@@ -1317,26 +1315,26 @@ public class MinesweeperGUI {
                 JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - i][j];
 
                 if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED) {
-                    button.setBackground(Constants.PROBED_CELL_COLOR);
+                    button.setBackground(GuiConstants.PROBED_CELL_COLOR);
 
                     if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
-                        drawImageOnButton(button, Constants.MINE_IMG_PATH);
+                        drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
                     } else if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
                         String imagePath = getNumberImagePath(minesweeperBoard.getGameBoard()[i][j].getValue());
                         drawImageOnButton(button, imagePath);
                     }
 
                 } else {
-                    button.setBackground(Constants.UNPROBED_CELL_COLOR);
+                    button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
                     if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED) {
                         ImageIcon icon = new ImageIcon(new BufferedImage(
                                 gameParameters.getCellPixelSize(), gameParameters.getCellPixelSize(), BufferedImage.TYPE_INT_ARGB));
                         button.setIcon(icon);
                     } else if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.FLAGGED) {
-                        drawImageOnButton(button, Constants.FLAG_IMG_PATH);
+                        drawImageOnButton(button, GuiConstants.FLAG_IMG_PATH);
                     } else if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.QUESTION_MARK) {
-                        drawImageOnButton(button, Constants.QUESTION_MARK_IMG_PATH);
+                        drawImageOnButton(button, GuiConstants.QUESTION_MARK_IMG_PATH);
                     }
                 }
             }
@@ -1364,13 +1362,13 @@ public class MinesweeperGUI {
                         || minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
 
                     minesweeperBoard.getGameBoard()[i][j].setCellType(CellType.PROBED);
-                    button.setBackground(Constants.PROBED_CELL_COLOR);
+                    button.setBackground(GuiConstants.PROBED_CELL_COLOR);
 
                     if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
                         String imagePath = getNumberImagePath(minesweeperBoard.getGameBoard()[i][j].getValue());
                         drawImageOnButton(button, imagePath);
                     } else if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
-                        drawImageOnButton(button, Constants.MINE_IMG_PATH);
+                        drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
                     }
 
                     // Draw every probed cell, immediately when it's probed,

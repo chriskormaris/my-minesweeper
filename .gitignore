@@ -60,3 +60,6 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
+
+# Added by user
+errors/

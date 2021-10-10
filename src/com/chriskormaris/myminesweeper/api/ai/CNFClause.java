@@ -1,4 +1,4 @@
-package ai;
+package com.chriskormaris.myminesweeper.api.ai;
 
 import java.util.Iterator;
 import java.util.Vector;
@@ -8,7 +8,7 @@ import java.util.Vector;
  * And each CNFSubClause in turn consists of a disjunction of Literals
  */
 public class CNFClause {
-    public Vector<CNFSubClause> theClauses = new Vector<CNFSubClause>();
+    public Vector<CNFSubClause> theClauses = new Vector<>();
 
     public Vector<CNFSubClause> getSubclauses() {
         return theClauses;
