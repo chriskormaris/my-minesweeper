@@ -1,11 +1,11 @@
 package com.chriskormaris.myminesweeper.api.utility;
 
+import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
-import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
 
 
 public class Utilities {

@@ -1,24 +1,15 @@
 package com.chriskormaris.myminesweeper.gui;
 
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JSpinner;
-import javax.swing.SpinnerModel;
-import javax.swing.SpinnerNumberModel;
-
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
-import com.chriskormaris.myminesweeper.gui.utility.GameParameters;
 import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
+import com.chriskormaris.myminesweeper.gui.utility.GameParameters;
 import com.chriskormaris.myminesweeper.gui.utility.GuiConstants;
+
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 
 public class SettingsWindow extends JFrame {

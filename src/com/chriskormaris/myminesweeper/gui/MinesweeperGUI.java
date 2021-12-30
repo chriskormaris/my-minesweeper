@@ -17,11 +17,12 @@ import com.chriskormaris.myminesweeper.gui.utility.SoundUtilities;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import javax.swing.UIManager.*;
-import javax.swing.border.*;
+import javax.swing.UIManager.LookAndFeelInfo;
+import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.awt.event.*;
-import java.awt.image.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;

@@ -1,8 +1,8 @@
 package com.chriskormaris.myminesweeper.api.ai;
 
-import java.util.Vector;
-
 import com.chriskormaris.myminesweeper.api.enumeration.PLResolutionResult;
+
+import java.util.Vector;
 
 
 public class PLResolution {
