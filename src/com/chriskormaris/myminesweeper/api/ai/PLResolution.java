@@ -74,7 +74,7 @@ public class PLResolution {
 
 
     // The Propositional Logic (PL) Resolution algorithm.
-    // This resolution checks whether we can infer a literal and its negation from our Knowledge Base (KB).
+    // This resolution checks whether we can infer both a literal and its negation from our Knowledge Base (KB).
     public static PLResolutionResult PL_Resolution_Parallel(CNFClause KB, Literal a) {
         // We create a CNFClause that contains all the clauses of our Knowledge Base
         CNFClause clauses_a = new CNFClause();
