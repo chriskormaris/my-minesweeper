@@ -28,7 +28,7 @@ public class CNFClause {
             if (cnfSubClause.getLiterals().size() == 1) {
                 Iterator<Literal> iter = cnfSubClause.getLiterals().iterator();
                 Literal otherLiteral = iter.next();
-                if (literal.getName().equals(otherLiteral.getName()) && literal.getNeg() == otherLiteral.getNeg()) {
+                if (literal.equals(otherLiteral)) {
                     return true;
                 }
             }

@@ -6,29 +6,29 @@ package com.chriskormaris.myminesweeper.api.ai;
 public class Literal implements Comparable<Literal> {
 
     // The name of the literal
-    private String Name;
+    private String name;
 
     // Whether the literal is negated; if negation is true then it is negated
     private boolean negation;
 
     public Literal(String n, boolean neg) {
-        this.Name = n;
+        this.name = n;
         this.negation = neg;
     }
 
     public void print() {
         if (negation)
-            System.out.println("NOT_" + Name);
+            System.out.println("NOT_" + name);
         else
-            System.out.println(Name);
+            System.out.println(name);
     }
 
     public String getName() {
-        return this.Name;
+        return this.name;
     }
 
     public void setName(String n) {
-        this.Name = n;
+        this.name = n;
     }
 
     public boolean getNeg() {
@@ -43,16 +43,16 @@ public class Literal implements Comparable<Literal> {
     public boolean equals(Object obj) {
         Literal l = (Literal) obj;
 
-        return l.getName().compareTo(this.Name) == 0 && l.getNeg() == this.negation;
+        return l.getName().compareTo(this.name) == 0 && l.getNeg() == this.negation;
 
     }
 
     //@Override
     public int hashCode() {
         if (this.negation) {
-            return this.Name.hashCode() + 1;
+            return this.name.hashCode() + 1;
         } else {
-            return this.Name.hashCode() + 0;
+            return this.name.hashCode();
         }
     }
 
@@ -67,11 +67,11 @@ public class Literal implements Comparable<Literal> {
         if (this.getNeg())
             b = 1;
 
-        return x.getName().compareTo(Name) + a - b;
+        return x.getName().compareTo(name) + a - b;
     }
 
     public String toString() {
-        return (negation ? "not" : "") + Name;
+        return (negation ? "not" : "") + name;
     }
 
 }
