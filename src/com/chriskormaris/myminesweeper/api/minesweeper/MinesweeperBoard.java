@@ -398,8 +398,7 @@ public class MinesweeperBoard {
 					Cell currentCell = getGameBoard()[i][j];
 					List<Cell> probedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.PROBED);
 					// Check only the UNRPOBED cells that have at least one PROBED neighbor cell.
-					if (currentCell.getCellType() == CellType.UNPROBED
-							&& probedNeighborCells.size() > 0) {
+					if (currentCell.getCellType() == CellType.UNPROBED && probedNeighborCells.size() > 0) {
 						int number = i * getNumOfColumns() + j;
 
 						// A mine certainly exists on (i, j).
@@ -413,13 +412,11 @@ public class MinesweeperBoard {
 						// System.out.println("Running parallel PL Resolution for " + Xk + " and " + notXk + "...");
 						PLResolutionResult plResolutionResult = PLResolution.PL_Resolution_Parallel(KB, Xk);
 
-						// if (PLResolution.PL_Resolution(KB, Xk)) {  // Comment  It is slow!
 						if (plResolutionResult == PLResolutionResult.LITERAL_A) {
 							System.out.println("Extracted literal with PL resolution: X" + number);
 							Cell cell = new Cell(getGameBoard()[i][j]);
 							cell.setCellType(CellType.FLAGGED);
 							return cell;
-							// } else if (PLResolution.PL_Resolution(KB, notXk)) {  // Comment  It is slow!
 						} else if (plResolutionResult == PLResolutionResult.LITERAL_NOT_A) {
 							System.out.println("Extracted literal with PL resolution: notX" + number);
 							Cell cell = new Cell(getGameBoard()[i][j]);
