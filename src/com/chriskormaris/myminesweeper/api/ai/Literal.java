@@ -11,8 +11,8 @@ public class Literal implements Comparable<Literal> {
     // Whether the literal is negated; if negation is true then it is negated
     private boolean negation;
 
-    public Literal(String n, boolean neg) {
-        this.name = n;
+    public Literal(String name, boolean neg) {
+        this.name = name;
         this.negation = neg;
     }
 
