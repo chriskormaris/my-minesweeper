@@ -105,7 +105,7 @@ public class MinesweeperBoard {
 		}
 
 		// fill the board with N mines in random places
-		List<Integer> indices = new ArrayList<Integer>();
+		List<Integer> indices = new ArrayList<>();
 		for (int i = 0; i < numOfRows * numOfColumns; i++) {
 			indices.add(i);
 		}
@@ -362,27 +362,25 @@ public class MinesweeperBoard {
 		Collections.shuffle(js);
 
 		// Iterate the array randomly.
-		for (int i : is) {
-			for (int j : js) {
+		for (CNFSubClause cnfSubClause : KB.getSubclauses()) {
+			if (cnfSubClause.getLiterals().size() == 1) {
+				Literal Xk = cnfSubClause.getLiterals().iterator().next();
+				int number = Integer.parseInt(Xk.getName().replace("X", ""));
+				int i = number / numOfColumns;
+				int j = number % numOfColumns;
 				Cell currentCell = getGameBoard()[i][j];
 				if (currentCell.getCellType() == CellType.UNPROBED) {
-					int number = i * getNumOfColumns() + j;
-
-					// A mine certainly exists on (i, j).
-					Literal Xk = new Literal("X" + number, false);
-
 					// A mine certainly does not exist on (i, j).
-					Literal notXk = new Literal("X" + number, true);
-
-					if (KB.containsLiteral(Xk)) {
-						// System.out.println("Extracted literal: X" + number);
-						Cell cell = new Cell(currentCell);
-						cell.setCellType(CellType.FLAGGED);
-						return cell;
-					} else if (KB.containsLiteral(notXk)) {
+					if (Xk.getNeg()) {
 						// System.out.println("Extracted literal: notX" + number);
 						Cell cell = new Cell(currentCell);
 						cell.setCellType(CellType.PROBED);
+						return cell;
+					// A mine certainly exists on (i, j).
+					} else {
+						// System.out.println("Extracted literal: X" + number);
+						Cell cell = new Cell(currentCell);
+						cell.setCellType(CellType.FLAGGED);
 						return cell;
 					}
 				}

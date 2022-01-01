@@ -8,15 +8,15 @@ import java.util.Vector;
  * And each CNFSubClause in turn consists of a disjunction of Literals
  */
 public class CNFClause {
-    public Vector<CNFSubClause> theClauses = new Vector<>();
+    private final Vector<CNFSubClause> theClauses = new Vector<>();
 
     public Vector<CNFSubClause> getSubclauses() {
         return theClauses;
     }
 
     public boolean contains(CNFSubClause newS) {
-        for (int i = 0; i < theClauses.size(); i++) {
-            if (theClauses.get(i).getLiterals().equals(newS.getLiterals())) {
+        for (CNFSubClause theClause : theClauses) {
+            if (theClause.getLiterals().equals(newS.getLiterals())) {
                 return true;
             }
         }
