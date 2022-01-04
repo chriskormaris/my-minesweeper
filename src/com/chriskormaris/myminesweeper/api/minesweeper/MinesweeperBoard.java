@@ -395,20 +395,34 @@ public class MinesweeperBoard {
 				for (int j : js) {
 					Cell currentCell = getGameBoard()[i][j];
 					List<Cell> probedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.PROBED);
+
+					int number = i * getNumOfColumns() + j;
+
+					// A mine certainly exists on (i, j).
+					Literal Xk = new Literal("X" + number, false);
+
+					// A mine certainly does not exist on (i, j).
+					Literal notXk = new Literal("X" + number, true);
+
 					// Check only the UNRPOBED cells that have at least one PROBED neighbor cell.
-					if (currentCell.getCellType() == CellType.UNPROBED && probedNeighborCells.size() > 0) {
-						int number = i * getNumOfColumns() + j;
+					if ((!KB.containsLiteral(Xk) || !KB.containsLiteral(notXk))
+							&& currentCell.getCellType() == CellType.UNPROBED && probedNeighborCells.size() > 0) {
 
-						// A mine certainly exists on (i, j).
-						Literal Xk = new Literal("X" + number, false);
-
-						// A mine certainly does not exist on (i, j).
-						// Literal notXk = new Literal("X" + number, true);
-
-						// We run the PL resolution algorithm to determine if the literal
-						// "Xk" or "notXk" can be inferred from our Knowledge Base.
-						// System.out.println("Running parallel PL Resolution for " + Xk + " and " + notXk + "...");
-						PLResolutionResult plResolutionResult = PLResolution.PL_Resolution_Parallel(KB, Xk);
+						PLResolutionResult plResolutionResult = PLResolutionResult.NONE;
+						if (!KB.containsLiteral(Xk) && !KB.containsLiteral(notXk)) {
+							// We run the PL resolution algorithm to determine if the literal
+							// "Xk" or "notXk" can be inferred from our Knowledge Base.
+							System.out.println("Running parallel PL Resolution for " + Xk + " and " + notXk + "...");
+							plResolutionResult = PLResolution.PL_Resolution_Parallel(KB, Xk);
+						} else if (KB.containsLiteral(notXk)) {
+							System.out.println("Running PL Resolution for " + Xk + "...");
+							plResolutionResult = PLResolution.PL_Resolution(KB, Xk)
+									? PLResolutionResult.LITERAL_A : PLResolutionResult.NONE;
+						} else if (KB.containsLiteral(Xk)) {
+							System.out.println("Running PL Resolution for " + notXk + "...");
+							plResolutionResult = PLResolution.PL_Resolution(KB, notXk)
+									? PLResolutionResult.LITERAL_NOT_A : PLResolutionResult.NONE;
+						}
 
 						if (plResolutionResult == PLResolutionResult.LITERAL_A) {
 							System.out.println("Extracted literal with PL resolution: X" + number);
