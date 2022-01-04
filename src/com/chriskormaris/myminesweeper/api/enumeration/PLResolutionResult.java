@@ -2,8 +2,8 @@ package com.chriskormaris.myminesweeper.api.enumeration;
 
 public enum PLResolutionResult {
 
-    LITERAL_A,
-    LITERAL_NOT_A,
+    LITERAL_X,
+    LITERAL_NOT_X,
     NONE
 
 }

@@ -417,19 +417,19 @@ public class MinesweeperBoard {
 						} else if (KB.containsLiteral(notXk)) {
 							System.out.println("Running PL Resolution for " + Xk + "...");
 							plResolutionResult = PLResolution.PL_Resolution(KB, Xk)
-									? PLResolutionResult.LITERAL_A : PLResolutionResult.NONE;
+									? PLResolutionResult.LITERAL_X : PLResolutionResult.NONE;
 						} else if (KB.containsLiteral(Xk)) {
 							System.out.println("Running PL Resolution for " + notXk + "...");
 							plResolutionResult = PLResolution.PL_Resolution(KB, notXk)
-									? PLResolutionResult.LITERAL_NOT_A : PLResolutionResult.NONE;
+									? PLResolutionResult.LITERAL_NOT_X : PLResolutionResult.NONE;
 						}
 
-						if (plResolutionResult == PLResolutionResult.LITERAL_A) {
+						if (plResolutionResult == PLResolutionResult.LITERAL_X) {
 							System.out.println("Extracted literal with PL resolution: X" + number);
 							Cell cell = new Cell(getGameBoard()[i][j]);
 							cell.setCellType(CellType.FLAGGED);
 							return cell;
-						} else if (plResolutionResult == PLResolutionResult.LITERAL_NOT_A) {
+						} else if (plResolutionResult == PLResolutionResult.LITERAL_NOT_X) {
 							System.out.println("Extracted literal with PL resolution: notX" + number);
 							Cell cell = new Cell(getGameBoard()[i][j]);
 							cell.setCellType(CellType.PROBED);
