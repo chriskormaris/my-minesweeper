@@ -376,7 +376,7 @@ public class MinesweeperBoard {
 						Cell cell = new Cell(currentCell);
 						cell.setCellType(CellType.PROBED);
 						return cell;
-					// A mine certainly exists on (i, j).
+						// A mine certainly exists on (i, j).
 					} else {
 						// System.out.println("Extracted literal: X" + number);
 						Cell cell = new Cell(currentCell);

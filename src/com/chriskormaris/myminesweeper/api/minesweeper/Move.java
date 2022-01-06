@@ -8,53 +8,53 @@ import com.chriskormaris.myminesweeper.api.enumeration.CellType;
  */
 public class Move {
 
-    private int row;
-    private int column;
-    private CellType cellType;
+	private int row;
+	private int column;
+	private CellType cellType;
 
-    public Move() {
+	public Move() {
 
-    }
+	}
 
-    public Move(int row, int column, CellType cellType) {
-        this.row = row;
-        this.column = column;
-        this.cellType = cellType;
-    }
+	public Move(int row, int column, CellType cellType) {
+		this.row = row;
+		this.column = column;
+		this.cellType = cellType;
+	}
 
-    public Move(Move otherMove) {
-        this.row = otherMove.getRow();
-        this.column = otherMove.getColumn();
-        this.cellType = otherMove.getCellType();
-    }
+	public Move(Move otherMove) {
+		this.row = otherMove.getRow();
+		this.column = otherMove.getColumn();
+		this.cellType = otherMove.getCellType();
+	}
 
-    public int getRow() {
-        return row;
-    }
+	public int getRow() {
+		return row;
+	}
 
-    public void setRow(int row) {
-        this.row = row;
-    }
+	public void setRow(int row) {
+		this.row = row;
+	}
 
-    public int getColumn() {
-        return column;
-    }
+	public int getColumn() {
+		return column;
+	}
 
-    public void setColumn(int column) {
-        this.column = column;
-    }
+	public void setColumn(int column) {
+		this.column = column;
+	}
 
-    public CellType getCellType() {
-        return cellType;
-    }
+	public CellType getCellType() {
+		return cellType;
+	}
 
-    public void setCellType(CellType cellType) {
-        this.cellType = cellType;
-    }
+	public void setCellType(CellType cellType) {
+		this.cellType = cellType;
+	}
 
-    @Override
-    public String toString() {
-        return "row: " + row + ", column: " + column + ", cellType: " + cellType;
-    }
+	@Override
+	public String toString() {
+		return "row: " + row + ", column: " + column + ", cellType: " + cellType;
+	}
 
 }
