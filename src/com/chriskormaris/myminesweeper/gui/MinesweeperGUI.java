@@ -717,19 +717,19 @@ public class MinesweeperGUI {
     // Gets called after the human player makes a move.
     // It makes a random or logical AI move, depending on the Knowledge Base.
     public static void aiMove(CNFClause KB) {
-        Cell cellToProbeOrFlag = null;
+        Cell cellToProbeOrFlag = new Cell();
         // If there are mines left on the board and it's not the first turn, run the CNF AI algorithm.
         if (minesweeperBoard.getTurn() > 1) {
             cellToProbeOrFlag = minesweeperBoard.getCellToProbeOrFlag(KB, gameParameters.getAiType());
         }
 
         int row = -1, column = -1;
-        if (cellToProbeOrFlag != null) {
+        if (cellToProbeOrFlag.getCellType() != CellType.NULL) {
             row = cellToProbeOrFlag.getRow();
             column = cellToProbeOrFlag.getColumn();
         }
 
-        if (cellToProbeOrFlag == null) {
+		if (cellToProbeOrFlag.getCellType() != CellType.NULL) {
             List<Cell> unprobedCellsWithLowestMineProbs = minesweeperBoard.getUnprobedCellsWithLowestMineProbs();
 
             Random r = new Random();

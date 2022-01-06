@@ -4,5 +4,6 @@ public enum CellType {
     UNPROBED,
     PROBED,
     FLAGGED,
-    QUESTION_MARK
+    QUESTION_MARK,
+	NULL
 }

@@ -442,7 +442,7 @@ public class MinesweeperBoard {
 
 		}
 
-		return null;
+		return new Cell();
 	}
 
 

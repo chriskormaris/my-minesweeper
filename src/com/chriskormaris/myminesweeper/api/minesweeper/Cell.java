@@ -21,7 +21,7 @@ public class Cell {
     private CellType cellType;
 
     public Cell() {
-
+        this(-1, -1, CellContent.OPEN, 0, CellType.NULL);
     }
 
     public Cell(int row, int column, CellContent cellContent, int value, CellType cellType) {
