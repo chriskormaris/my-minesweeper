@@ -729,7 +729,7 @@ public class MinesweeperGUI {
 			column = cellToProbeOrFlag.getColumn();
 		}
 
-		if (cellToProbeOrFlag.getCellType() != CellType.NULL) {
+		if (cellToProbeOrFlag.getCellType() == CellType.NULL) {
 			List<Cell> unprobedCellsWithLowestMineProbs = minesweeperBoard.getUnprobedCellsWithLowestMineProbs();
 
 			Random r = new Random();
