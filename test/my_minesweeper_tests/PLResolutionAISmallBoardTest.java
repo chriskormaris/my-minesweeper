@@ -7,7 +7,6 @@ import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
 import com.chriskormaris.myminesweeper.gui.MinesweeperGUI;
 import org.junit.Test;
-// import utilities.Constants;
 
 
 public class PLResolutionAISmallBoardTest {
