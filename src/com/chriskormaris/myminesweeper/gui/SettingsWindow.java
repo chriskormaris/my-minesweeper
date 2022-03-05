@@ -4,8 +4,8 @@ package com.chriskormaris.myminesweeper.gui;
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
-import com.chriskormaris.myminesweeper.gui.utility.GameParameters;
-import com.chriskormaris.myminesweeper.gui.utility.GuiConstants;
+import com.chriskormaris.myminesweeper.gui.util.GameParameters;
+import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

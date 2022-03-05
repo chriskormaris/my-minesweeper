@@ -1,9 +1,9 @@
-package com.chriskormaris.myminesweeper.gui.utility;
+package com.chriskormaris.myminesweeper.gui.util;
 
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
-import com.chriskormaris.myminesweeper.api.utility.Constants;
+import com.chriskormaris.myminesweeper.api.util.Constants;
 
 public class GameParameters {
 

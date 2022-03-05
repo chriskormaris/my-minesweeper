@@ -1,4 +1,4 @@
-package com.chriskormaris.myminesweeper.api.utility;
+package com.chriskormaris.myminesweeper.api.util;
 
 import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
 

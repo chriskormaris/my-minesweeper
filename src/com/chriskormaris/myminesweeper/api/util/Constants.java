@@ -1,4 +1,4 @@
-package com.chriskormaris.myminesweeper.api.utility;
+package com.chriskormaris.myminesweeper.api.util;
 
 public class Constants {
 

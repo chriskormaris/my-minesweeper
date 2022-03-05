@@ -9,11 +9,11 @@ import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
 import com.chriskormaris.myminesweeper.api.minesweeper.MinesweeperBoard;
 import com.chriskormaris.myminesweeper.api.minesweeper.Move;
-import com.chriskormaris.myminesweeper.api.utility.Constants;
-import com.chriskormaris.myminesweeper.gui.utility.GameParameters;
-import com.chriskormaris.myminesweeper.gui.utility.GuiConstants;
-import com.chriskormaris.myminesweeper.gui.utility.ResourceLoader;
-import com.chriskormaris.myminesweeper.gui.utility.SoundUtilities;
+import com.chriskormaris.myminesweeper.api.util.Constants;
+import com.chriskormaris.myminesweeper.gui.util.GameParameters;
+import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
+import com.chriskormaris.myminesweeper.gui.util.ResourceLoader;
+import com.chriskormaris.myminesweeper.gui.util.SoundUtils;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -774,7 +774,7 @@ public class MinesweeperGUI {
 		// System.out.println("row: " + row + ", column: " + column);
 
 		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
-			SoundUtilities.playSound("click.wav");
+			SoundUtils.playSound("click.wav");
 		}
 
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
@@ -842,7 +842,7 @@ public class MinesweeperGUI {
 		// System.out.println("row: " + row + ", column: " + column);
 
 		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
-			SoundUtilities.playSound("click.wav");
+			SoundUtils.playSound("click.wav");
 		}
 
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
@@ -888,7 +888,7 @@ public class MinesweeperGUI {
 		// System.out.println("row: " + row + ", column: " + column);
 
 		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
-			SoundUtilities.playSound("click.wav");
+			SoundUtils.playSound("click.wav");
 		}
 
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
@@ -926,7 +926,7 @@ public class MinesweeperGUI {
 		// System.out.println("row: " + row + ", column: " + column);
 
 		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
-			SoundUtilities.playSound("click.wav");
+			SoundUtils.playSound("click.wav");
 		}
 
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));

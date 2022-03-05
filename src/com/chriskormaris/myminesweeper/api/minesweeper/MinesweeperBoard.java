@@ -8,8 +8,8 @@ import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
 import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 import com.chriskormaris.myminesweeper.api.enumeration.PLResolutionResult;
-import com.chriskormaris.myminesweeper.api.utility.Constants;
-import com.chriskormaris.myminesweeper.api.utility.Utilities;
+import com.chriskormaris.myminesweeper.api.util.Constants;
+import com.chriskormaris.myminesweeper.api.util.Utilities;
 
 import java.util.ArrayList;
 import java.util.Collections;

@@ -1,4 +1,4 @@
-package com.chriskormaris.myminesweeper.gui.utility;
+package com.chriskormaris.myminesweeper.gui.util;
 
 import java.net.URL;
 

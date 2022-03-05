@@ -1,4 +1,4 @@
-package com.chriskormaris.myminesweeper.gui.utility;
+package com.chriskormaris.myminesweeper.gui.util;
 
 // import java.io.File;
 
@@ -8,12 +8,12 @@ import javax.sound.sampled.Clip;
 import java.net.URL;
 
 
-public class SoundUtilities {
+public class SoundUtils {
 
 	public static synchronized void playSound(final String path) {
 
 		try {
-			URL defaultSound = SoundUtilities.class.getResource("/sounds/" + path);
+			URL defaultSound = SoundUtils.class.getResource("/sounds/" + path);
 
 			// File soundFile = new File(defaultSound.toURI());
 			// System.out.println("soundFile: " + soundFile);  // check the URL!
