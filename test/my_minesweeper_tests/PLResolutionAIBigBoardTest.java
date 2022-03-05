@@ -4,10 +4,10 @@ import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.gui.MinesweeperGUI;
 import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
 
-class PLResolutionAIBigBoardTest {
+public class PLResolutionAIBigBoardTest {
 
     @Test
     public void testCustomMineSweeper() {

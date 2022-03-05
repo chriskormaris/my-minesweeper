@@ -1,17 +1,16 @@
 package my_minesweeper_tests;
 
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
-import org.junit.jupiter.api.Test;
-
 import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
 import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
 import com.chriskormaris.myminesweeper.gui.MinesweeperGUI;
+import org.junit.Test;
 // import utilities.Constants;
 
 
-class PLResolutionAISmallBoardTest {
+public class PLResolutionAISmallBoardTest {
 
     @Test
     public void testCustomMineSweeper() {

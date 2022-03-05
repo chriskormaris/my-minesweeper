@@ -1,14 +1,13 @@
 package my_minesweeper_tests;
 
-import org.junit.jupiter.api.Test;
-
 import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
 import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
 import com.chriskormaris.myminesweeper.gui.MinesweeperGUI;
+import org.junit.Test;
 
 
-class CustomMinesweeperTest {
+public class CustomMinesweeperTest {
 
     @Test
     public void testCustomMineSweeper() {
