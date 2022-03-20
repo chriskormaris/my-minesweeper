@@ -11,6 +11,7 @@ import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.util.Constants;
 import com.chriskormaris.myminesweeper.gui.util.GameParameters;
+import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
 import com.chriskormaris.myminesweeper.gui.util.ResourceLoader;
 import com.chriskormaris.myminesweeper.gui.util.SoundUtils;
 
@@ -28,12 +29,12 @@ import java.util.List;
 import java.util.Random;
 import java.util.Stack;
 
-import static com.chriskormaris.myminesweeper.gui.GuiConstants.AI_LANDED_ON_MINE_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.GuiConstants.AI_WINS_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.GuiConstants.HUMAN_LANDED_ON_MINE_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.GuiConstants.HUMAN_WINS_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.GuiConstants.OUT_OF_TIME_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.GuiConstants.TITLE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.AI_LANDED_ON_MINE_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.AI_WINS_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.HUMAN_LANDED_ON_MINE_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.HUMAN_WINS_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.OUT_OF_TIME_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.TITLE;
 
 
 public class MinesweeperGUI {
