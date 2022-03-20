@@ -119,7 +119,7 @@ public class MinesweeperGUI {
 		}
 
 		frame = new JFrame(title);
-		frame.add(getGui());
+		frame.add(gui);
 		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		frame.setLocationByPlatform(true);
 
@@ -1094,10 +1094,6 @@ public class MinesweeperGUI {
 
 		System.out.println("Minesweeper game board\n");
 		System.out.println(minesweeperBoard);
-	}
-
-	public final JComponent getGui() {
-		return gui;
 	}
 
 }
