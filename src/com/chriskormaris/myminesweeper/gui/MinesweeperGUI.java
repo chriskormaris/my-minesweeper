@@ -2,13 +2,13 @@ package com.chriskormaris.myminesweeper.gui;
 
 
 import com.chriskormaris.myminesweeper.api.ai.CNFClause;
+import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
+import com.chriskormaris.myminesweeper.api.minesweeper.MinesweeperBoard;
+import com.chriskormaris.myminesweeper.api.minesweeper.Move;
 import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
 import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
-import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
-import com.chriskormaris.myminesweeper.api.minesweeper.MinesweeperBoard;
-import com.chriskormaris.myminesweeper.api.minesweeper.Move;
 import com.chriskormaris.myminesweeper.api.util.Constants;
 import com.chriskormaris.myminesweeper.gui.util.GameParameters;
 import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
@@ -58,12 +58,12 @@ public class MinesweeperGUI {
 	public static JLabel remainingSecondsLabel;
 
 	// The position (0, 0) of the gameBoardSquares,
-	// corresponds to the position (numOfRows-1, 0) of the Minesweeper's gameBoard.
+	// corresponds to the position (0, 0) of the Minesweeper's gameBoard.
 	public static JButton[][] minesweeperBoardSquares;
 
-	// The position (0, 0) of the "minesweeperBoard.getGameBoard()" is the lower left button
+	// The position (0, 0) of the "minesweeperBoard.getGameBoard()" is the upper left button
 	// of the JButton array "minesweeperBoardSquares".
-	// The position (numOfRows-1, 0) of the "minesweeperBoard.getGameBoard()" is the upper left button
+	// The position (numOfRows-1, 0) of the "minesweeperBoard.getGameBoard()" is the lower left button
 	// of the JButton array "minesweeperBoardSquares".
 	public static MinesweeperBoard minesweeperBoard = new MinesweeperBoard();
 
@@ -539,7 +539,7 @@ public class MinesweeperGUI {
 				// button.setBorder(BorderFactory.createLineBorder(GuiConstants.CELL_BORDER_COLOR, 4));
 				// button.setBorder(BorderFactory.createDashedBorder(null));
 
-				int row = gameParameters.getNumOfRows() - 1 - i;
+				int row = i;
 				int column = j;
 
 				button.addActionListener(e -> {
@@ -788,7 +788,7 @@ public class MinesweeperGUI {
 
 		setTurnMessage();
 
-		JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - row][column];
+		JButton button = minesweeperBoardSquares[row][column];
 
 		button.setBackground(GuiConstants.PROBED_CELL_COLOR);
 
@@ -848,7 +848,7 @@ public class MinesweeperGUI {
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
-		JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - row][column];
+		JButton button = minesweeperBoardSquares[row][column];
 
 		button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
@@ -894,7 +894,7 @@ public class MinesweeperGUI {
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
-		JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - row][column];
+		JButton button = minesweeperBoardSquares[row][column];
 
 		button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
@@ -932,7 +932,7 @@ public class MinesweeperGUI {
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
-		JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - row][column];
+		JButton button = minesweeperBoardSquares[row][column];
 
 		button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
@@ -992,7 +992,7 @@ public class MinesweeperGUI {
 	private static void drawProbedCells() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
-				JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - i][j];
+				JButton button = minesweeperBoardSquares[i][j];
 
 				if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED) {
 					button.setBackground(GuiConstants.PROBED_CELL_COLOR);
@@ -1010,7 +1010,7 @@ public class MinesweeperGUI {
 	private static void redrawCells() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
-				JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - i][j];
+				JButton button = minesweeperBoardSquares[i][j];
 
 				if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED) {
 					button.setBackground(GuiConstants.PROBED_CELL_COLOR);
@@ -1054,7 +1054,7 @@ public class MinesweeperGUI {
 	private static void probeAllCells() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
-				JButton button = minesweeperBoardSquares[gameParameters.getNumOfRows() - 1 - i][j];
+				JButton button = minesweeperBoardSquares[i][j];
 
 				if (minesweeperBoard.getGameBoard()[i][j].getCellType() != CellType.PROBED
 						|| minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {

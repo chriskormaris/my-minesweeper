@@ -1,8 +1,8 @@
 package my_minesweeper_tests;
 
+import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
 import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
 import com.chriskormaris.myminesweeper.api.enumeration.CellType;
-import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
 import com.chriskormaris.myminesweeper.gui.MinesweeperGUI;
 import org.junit.Test;
 
@@ -26,16 +26,16 @@ public class CustomMinesweeperTest {
 
         /* This will be the custom MineSweeper:
          *        0  1  2  3  4  5  6  7  8  9
-         *	   9| 0| 1| 2| *| 1| 0| 0| 0| 0| 0| 9
-         *	   8| 0| 1| *| 2| 1| 0| 0| 0| 0| 0| 8
-         *	   7| 0| 1| 1| 1| 0| 0| 1| 1| 1| 0| 7
-         *	   6| 0| 0| 0| 0| 0| 1| 2| *| 1| 0| 6
-         *	   5| 0| 0| 1| 1| 1| 1| *| 2| 1| 0| 5
-         *	   4| 1| 1| 1| *| 2| 2| 1| 2| 1| 1| 4
-         *	   3| *| 2| 2| 2| *| 1| 0| 1| *| 1| 3
-         *	   2| 2| *| 2| 2| 2| 1| 0| 1| 1| 1| 2
-         *	   1| 1| 1| 2| *| 1| 0| 0| 0| 0| 0| 1
          *	   0| 0| 0| 1| 1| 1| 0| 0| 0| 0| 0| 0
+         *	   1| 1| 1| 2| *| 1| 0| 0| 0| 0| 0| 1
+         *	   2| 2| *| 2| 2| 2| 1| 0| 1| 1| 1| 2
+         *	   3| *| 2| 2| 2| *| 1| 0| 1| *| 1| 3
+         *	   4| 1| 1| 1| *| 2| 2| 1| 2| 1| 1| 4
+         *	   5| 0| 0| 1| 1| 1| 1| *| 2| 1| 0| 5
+         *	   6| 0| 0| 0| 0| 0| 1| 2| *| 1| 0| 6
+         *	   7| 0| 1| 1| 1| 0| 0| 1| 1| 1| 0| 7
+         *	   8| 0| 1| *| 2| 1| 0| 0| 0| 0| 0| 8
+         *	   9| 0| 1| 2| *| 1| 0| 0| 0| 0| 0| 9
          *	      0  1  2  3  4  5  6  7  8  9
          */
         MinesweeperGUI.minesweeperBoard.getGameBoard()[1][3] = new Cell(1, 3, CellContent.MINE, -1, CellType.UNPROBED);
