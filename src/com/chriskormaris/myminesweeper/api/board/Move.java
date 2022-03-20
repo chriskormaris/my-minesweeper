@@ -1,4 +1,4 @@
-package com.chriskormaris.myminesweeper.api.minesweeper;
+package com.chriskormaris.myminesweeper.api.board;
 
 import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 

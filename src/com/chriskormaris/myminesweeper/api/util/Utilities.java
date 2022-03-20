@@ -1,6 +1,6 @@
 package com.chriskormaris.myminesweeper.api.util;
 
-import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
+import com.chriskormaris.myminesweeper.api.board.Cell;
 
 import java.util.ArrayList;
 import java.util.HashSet;

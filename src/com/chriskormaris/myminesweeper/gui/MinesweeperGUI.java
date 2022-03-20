@@ -2,9 +2,9 @@ package com.chriskormaris.myminesweeper.gui;
 
 
 import com.chriskormaris.myminesweeper.api.ai.CNFClause;
-import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
-import com.chriskormaris.myminesweeper.api.minesweeper.MinesweeperBoard;
-import com.chriskormaris.myminesweeper.api.minesweeper.Move;
+import com.chriskormaris.myminesweeper.api.board.Cell;
+import com.chriskormaris.myminesweeper.api.board.MinesweeperBoard;
+import com.chriskormaris.myminesweeper.api.board.Move;
 import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
 import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;

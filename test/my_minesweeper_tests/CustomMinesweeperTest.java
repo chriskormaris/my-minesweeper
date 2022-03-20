@@ -1,6 +1,6 @@
 package my_minesweeper_tests;
 
-import com.chriskormaris.myminesweeper.api.minesweeper.Cell;
+import com.chriskormaris.myminesweeper.api.board.Cell;
 import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
 import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 import com.chriskormaris.myminesweeper.gui.MinesweeperGUI;

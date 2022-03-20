@@ -4,7 +4,7 @@ import java.awt.*;
 
 public class GuiConstants {
 
-	public static final String VERSION = "3.4.0";
+	public static final String VERSION = "3.4.1";
 
 	public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -18,7 +18,7 @@ public class GuiConstants {
 
 	public static final Color UNPROBED_CELL_COLOR = Color.GRAY;
 	public static final Color PROBED_CELL_COLOR = Color.WHITE;
-	public static final Color CELL_BORDER_COLOR = Color.BLACK;
+	// public static final Color CELL_BORDER_COLOR = Color.BLACK;
 
 	public static final String MINE_IMG_PATH = "images/gui/mine.png";
 	public static final String FLAG_IMG_PATH = "images/gui/flag.png";
