@@ -814,7 +814,6 @@ public class MinesweeperGUI {
 			}
 		}
 
-
 		if (!isGameOver) {  // This if-expression fixes a bug!
 			System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 			System.out.println(minesweeperBoard);
