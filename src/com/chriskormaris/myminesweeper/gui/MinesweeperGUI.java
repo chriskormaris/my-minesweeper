@@ -873,7 +873,6 @@ public class MinesweeperGUI {
 
 		System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
-
 	}
 
 
@@ -911,7 +910,6 @@ public class MinesweeperGUI {
 
 		System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
-
 	}
 
 
@@ -949,7 +947,6 @@ public class MinesweeperGUI {
 
 		System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
-
 	}
 
 
@@ -1094,7 +1091,6 @@ public class MinesweeperGUI {
 	}
 
 	public static void main(String[] args) {
-
 		@SuppressWarnings("unused")
 		MinesweeperGUI cbg = new MinesweeperGUI(TITLE);
 
