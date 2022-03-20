@@ -29,18 +29,18 @@ import java.util.List;
 import java.util.Random;
 import java.util.Stack;
 
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.AI_LANDED_ON_MINE_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.AI_WINS_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.HUMAN_LANDED_ON_MINE_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.HUMAN_WINS_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.OUT_OF_TIME_MESSAGE;
+import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.TITLE;
+
 
 public class MinesweeperGUI {
 
-	private static final String HUMAN_LANDED_ON_MINE_MESSAGE = "You lose! You landed on a mine! Start a new game?";
-	private static final String AI_LANDED_ON_MINE_MESSAGE = "AI loses! It landed on a mine! Start a new game?";
-	private static final String OUT_OF_TIME_MESSAGE = "You lose! You are out of time! Start a new game?";
-	private static final String HUMAN_WINS_MESSAGE = "You win! You have flagged all the correct mines! Start a new game?";
-	private static final String AI_WINS_MESSAGE = "AI wins! All the correct mines have been flagged! Start a new game?";
-
-	private final static String TITLE = "My Minesweeper Game";
-
 	private static final int HEIGHT = GuiConstants.DEFAULT_HEIGHT;
+	private static int WIDTH = GuiConstants.DEFAULT_WIDTH;
 
 	public static GameParameters gameParameters = new GameParameters();
 	public static GameParameters newGameParameters = new GameParameters(gameParameters);
@@ -79,8 +79,6 @@ public class MinesweeperGUI {
 	// This variable is used to fix a bug about popping up the gameOver window twice,
 	// when winning the game.
 	public static boolean isGameOver = false;
-
-	private static int WIDTH = GuiConstants.DEFAULT_WIDTH;
 
 	private static JMenuBar menuBar;
 	private static JMenu fileMenu;
