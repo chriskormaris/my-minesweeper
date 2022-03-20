@@ -4,6 +4,8 @@ import java.awt.*;
 
 public class GuiConstants {
 
+	static final String TITLE = "My Minesweeper Game";
+
 	static final String VERSION = "3.4.1";
 
 	static final String HUMAN_LANDED_ON_MINE_MESSAGE = "You lose! You landed on a mine! Start a new game?";
@@ -11,8 +13,6 @@ public class GuiConstants {
 	static final String OUT_OF_TIME_MESSAGE = "You lose! You are out of time! Start a new game?";
 	static final String HUMAN_WINS_MESSAGE = "You win! You have flagged all the correct mines! Start a new game?";
 	static final String AI_WINS_MESSAGE = "AI wins! All the correct mines have been flagged! Start a new game?";
-
-	static final String TITLE = "My Minesweeper Game";
 
 	public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 
