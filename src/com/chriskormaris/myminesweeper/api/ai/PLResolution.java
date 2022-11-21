@@ -28,7 +28,7 @@ public class PLResolution {
 		// int step = 1;
 		// We will try resolution till either we reach a contradiction or cannot produce any new clauses.
 		while (!stop) {
-			Vector<CNFSubClause> newsubclauses = new Vector<>();
+			Vector<CNFSubClause> newSubclauses = new Vector<>();
 			Vector<CNFSubClause> subclauses = clauses.getSubclauses();
 
 			// System.out.println("Step: " + step);
@@ -40,10 +40,10 @@ public class PLResolution {
 				for (int j = i + 1; j < subclauses.size(); j++) {
 					CNFSubClause Cj = subclauses.get(j);
 
-					// ...we try to apply resolution and we collect any new clauses
+					// ...we try to apply resolution, and we collect any new clauses
 					Vector<CNFSubClause> new_subclauses_for_ci_cj = CNFSubClause.resolution(Ci, Cj);
 
-					if (checkNewSubclauses(new_subclauses_for_ci_cj, newsubclauses, clauses)) {
+					if (containsEmptySubclauseAndAddNew(new_subclauses_for_ci_cj, newSubclauses, clauses)) {
 						CNFSubClause XClause = new CNFSubClause();
 						XClause.getLiterals().add(X);
 						KB.getSubclauses().add(XClause);
@@ -56,9 +56,9 @@ public class PLResolution {
 			boolean newClauseFound = false;
 
 			// Check if any new clauses were produced in this loop
-			for (int i = 0; i < newsubclauses.size(); i++) {
-				if (!clauses.contains(newsubclauses.get(i))) {
-					clauses.getSubclauses().addAll(newsubclauses);
+			for (int i = 0; i < newSubclauses.size(); i++) {
+				if (!clauses.contains(newSubclauses.get(i))) {
+					clauses.getSubclauses().addAll(newSubclauses);
 					newClauseFound = true;
 				}
 			}
@@ -80,15 +80,15 @@ public class PLResolution {
 		CNFClause clauses_X = new CNFClause();
 		clauses_X.getSubclauses().addAll(KB.getSubclauses());
 
-		CNFClause clauses_X_neg = new CNFClause();
-		clauses_X_neg.getSubclauses().addAll(KB.getSubclauses());
-
-		// ...plus a clause containing the negation of the literal we want to prove
 		CNFSubClause XClause = new CNFSubClause();
 		XClause.getLiterals().add(X);
 		clauses_X.getSubclauses().add(XClause);
 
+		// ...plus a CNFClause containing the negation of the literal we want to prove
 		Literal XNegation = new Literal(X.getName(), !X.getNeg());
+		CNFClause clauses_X_neg = new CNFClause();
+		clauses_X_neg.getSubclauses().addAll(KB.getSubclauses());
+
 		CNFSubClause XNegationClause = new CNFSubClause();
 		XNegationClause.getLiterals().add(XNegation);
 		clauses_X_neg.getSubclauses().add(XNegationClause);
@@ -103,9 +103,9 @@ public class PLResolution {
 		// int step = 1;
 		// We will try resolution till either we reach a contradiction or cannot produce any new clauses.
 		while (!(stop_X_neg && stop_X)) {
-			Vector<CNFSubClause> newsubclauses_X = new Vector<>();
+			Vector<CNFSubClause> newSubclauses_X = new Vector<>();
 
-			Vector<CNFSubClause> newsubclauses_X_neg = new Vector<>();
+			Vector<CNFSubClause> newSubclauses_X_neg = new Vector<>();
 
 			// System.out.println("Step: " + step);
 			// step++;
@@ -118,13 +118,13 @@ public class PLResolution {
 						CNFSubClause Ci = KB.getSubclauses().get(i);
 						CNFSubClause Cj = KB.getSubclauses().get(j);
 
-						// ...we try to apply resolution and we collect any new clauses
+						// ...we try to apply resolution, and we collect any new clauses
 						Vector<CNFSubClause> new_subclauses_for_ci_cj = CNFSubClause.resolution(Ci, Cj);
 
-						if (checkNewSubclauses(new_subclauses_for_ci_cj, newsubclauses_X, clauses_X)) {
+						if (containsEmptySubclauseAndAddNew(new_subclauses_for_ci_cj, newSubclauses_X, clauses_X)) {
 							KB.getSubclauses().add(XNegationClause);
 							return PLResolutionResult.LITERAL_NOT_X;
-						} else if (checkNewSubclauses(new_subclauses_for_ci_cj, newsubclauses_X_neg, clauses_X_neg)) {
+						} else if (containsEmptySubclauseAndAddNew(new_subclauses_for_ci_cj, newSubclauses_X_neg, clauses_X_neg)) {
 							KB.getSubclauses().add(XClause);
 							return PLResolutionResult.LITERAL_X;
 						}
@@ -132,14 +132,14 @@ public class PLResolution {
 					} else if (i < KB.getSubclauses().size() && j == KB.getSubclauses().size()) {
 						CNFSubClause Ci = KB.getSubclauses().get(i);
 
-						// ...we try to apply resolution and we collect any new clauses
+						// ...we try to apply resolution, and we collect any new clauses
 						Vector<CNFSubClause> new_subclauses_for_ci_X = CNFSubClause.resolution(Ci, XClause);
 						Vector<CNFSubClause> new_subclauses_for_ci_X_neg = CNFSubClause.resolution(Ci, XNegationClause);
 
-						if (checkNewSubclauses(new_subclauses_for_ci_X, newsubclauses_X, clauses_X)) {
+						if (containsEmptySubclauseAndAddNew(new_subclauses_for_ci_X, newSubclauses_X, clauses_X)) {
 							KB.getSubclauses().add(XNegationClause);
 							return PLResolutionResult.LITERAL_NOT_X;
-						} else if (checkNewSubclauses(new_subclauses_for_ci_X_neg, newsubclauses_X_neg, clauses_X_neg)) {
+						} else if (containsEmptySubclauseAndAddNew(new_subclauses_for_ci_X_neg, newSubclauses_X_neg, clauses_X_neg)) {
 							KB.getSubclauses().add(XClause);
 							return PLResolutionResult.LITERAL_X;
 						}
@@ -151,9 +151,9 @@ public class PLResolution {
 
 			boolean newClauseFound_X = false;
 			// Check if any new clauses were produced in this loop
-			for (int i = 0; i < newsubclauses_X.size(); i++) {
-				if (!clauses_X.contains(newsubclauses_X.get(i))) {
-					clauses_X.getSubclauses().addAll(newsubclauses_X);
+			for (int i = 0; i < newSubclauses_X.size(); i++) {
+				if (!clauses_X.contains(newSubclauses_X.get(i))) {
+					clauses_X.getSubclauses().addAll(newSubclauses_X);
 					newClauseFound_X = true;
 				}
 			}
@@ -165,9 +165,9 @@ public class PLResolution {
 
 			boolean newClauseFound_X_neg = false;
 			// Check if any new clauses were produced in this loop
-			for (int i = 0; i < newsubclauses_X_neg.size(); i++) {
-				if (!clauses_X_neg.contains(newsubclauses_X_neg.get(i))) {
-					clauses_X_neg.getSubclauses().addAll(newsubclauses_X_neg);
+			for (int i = 0; i < newSubclauses_X_neg.size(); i++) {
+				if (!clauses_X_neg.contains(newSubclauses_X_neg.get(i))) {
+					clauses_X_neg.getSubclauses().addAll(newSubclauses_X_neg);
 					newClauseFound_X_neg = true;
 				}
 			}
@@ -181,15 +181,22 @@ public class PLResolution {
 	}
 
 
-	public static boolean checkNewSubclauses(Vector<CNFSubClause> new_subclauses_for_ci_cj,
-											 Vector<CNFSubClause> newsubclauses, CNFClause clauses) {
+	// It checks if
+	// The "newSubclauses" argument is passed by reference using a Vector collection,
+	// and it may increase in volume with new sub-clauses.
+	public static boolean containsEmptySubclauseAndAddNew(
+			Vector<CNFSubClause> new_subclauses_for_ci_cj, 
+			Vector<CNFSubClause> newSubclauses,
+			CNFClause clauses
+	) {
 
-		// We check the new subclauses...
+		// We check the new sub-clauses...
 		for (int k = 0; k < new_subclauses_for_ci_cj.size(); k++) {
-			CNFSubClause newsubclause = new_subclauses_for_ci_cj.get(k);
+			CNFSubClause newSubclause = new_subclauses_for_ci_cj.get(k);
 
-			// ...and if an empty subclause has been generated we have reached contradiction; and the literal has been proved
-			if (newsubclause.isEmpty()) {
+			// ...and if an empty sub-clause has been generated we have reached contradiction; 
+			// and the literal has been proved
+			if (newSubclause.isEmpty()) {
             	/*
                 System.out.println("----------------------------------");
                 System.out.println("Resolution between");
@@ -197,14 +204,14 @@ public class PLResolution {
                 System.out.println("and");
                 Cj.print();
                 System.out.println("produced:");
-                System.out.println("Empty subclause!!!");
+                System.out.println("Empty sub-clause!!!");
                 System.out.println("----------------------------------");
                 */
 				return true;
 			}
 
 			// All clauses produced that don't exist already are added
-			if (!newsubclauses.contains(newsubclause) && !clauses.contains(newsubclause)) {
+			if (!newSubclauses.contains(newSubclause) && !clauses.contains(newSubclause)) {
             	/*
                 System.out.println("----------------------------------");
                 System.out.println("Resolution between");
@@ -214,7 +221,7 @@ public class PLResolution {
                 System.out.println("produced:");
                 newsubclause.print();
                 */
-				newsubclauses.add(newsubclause);
+				newSubclauses.add(newSubclause);
 				// System.out.println("----------------------------------");
 			}
 
