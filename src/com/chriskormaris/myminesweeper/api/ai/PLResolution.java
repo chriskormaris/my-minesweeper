@@ -181,9 +181,10 @@ public class PLResolution {
 	}
 
 
-	// It checks if
-	// The "newSubclauses" argument is passed by reference using a Vector collection,
-	// and it may increase in volume with new sub-clauses.
+	// It checks if the "new_subclauses_for_ci_cj" argument contains any empty CNFSubClause.
+	// Also, the "newSubclauses" argument may increase in volume with new sub-clauses,
+	// The outside parameter of "newSubclauses" will be exactly the same as the inside one, in the memory,
+	// since it is passed by reference using a Vector collection.
 	public static boolean containsEmptySubclauseAndAddNew(
 			Vector<CNFSubClause> new_subclauses_for_ci_cj, 
 			Vector<CNFSubClause> newSubclauses,
