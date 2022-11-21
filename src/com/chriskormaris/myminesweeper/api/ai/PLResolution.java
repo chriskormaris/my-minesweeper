@@ -186,7 +186,7 @@ public class PLResolution {
 	// The outside parameter of "newSubclauses" will be exactly the same as the inside one, in the memory,
 	// since it is passed by reference using a Vector collection.
 	public static boolean containsEmptySubclauseAndAddNew(
-			Vector<CNFSubClause> new_subclauses_for_ci_cj, 
+			Vector<CNFSubClause> new_subclauses_for_ci_cj,
 			Vector<CNFSubClause> newSubclauses,
 			CNFClause clauses
 	) {
