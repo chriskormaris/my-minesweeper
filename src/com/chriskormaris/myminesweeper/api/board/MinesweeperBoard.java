@@ -383,12 +383,12 @@ public class MinesweeperBoard {
 		}
 
 		if (aiType == AiType.PL_RESOLUTION_AI) {
-			// Return an un-probed cell which is neighbour to a probed or flagged cell
+			// Return an un-probed cell which is neighbour to a probed cell
 			Set<Cell> candidateCells = new HashSet<>();
 			for (int i = 0; i < getNumOfRows(); i++) {
 				for (int j = 0; j < getNumOfColumns(); j++) {
 					Cell currentCell = getGameBoard()[i][j];
-					if (currentCell.getCellType() == CellType.PROBED || currentCell.getCellType() == CellType.FLAGGED) {
+					if (currentCell.getCellType() == CellType.PROBED) {
 						List<Cell> unprobedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.UNPROBED);
 						candidateCells.addAll(unprobedNeighborCells);
 					}
