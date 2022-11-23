@@ -13,7 +13,9 @@ import com.chriskormaris.myminesweeper.api.util.Utilities;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 
 public class MinesweeperBoard {
@@ -381,52 +383,56 @@ public class MinesweeperBoard {
 		}
 
 		if (aiType == AiType.PL_RESOLUTION_AI) {
-			// Iterate the array randomly.
-			Collections.shuffle(is);
-			Collections.shuffle(js);
-			for (int i : is) {
-				for (int j : js) {
+			// Return an un-probed cell which is neighbour to a probed or flagged cell
+			Set<Cell> candidateCells = new HashSet<>();
+			for (int i = 0; i < getNumOfRows(); i++) {
+				for (int j = 0; j < getNumOfColumns(); j++) {
 					Cell currentCell = getGameBoard()[i][j];
-					List<Cell> probedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.PROBED);
-
-					int number = i * getNumOfColumns() + j;
-
-					// A mine certainly exists on (i, j).
-					Literal Xk = new Literal("X" + number, false);
-
-					// A mine certainly does not exist on (i, j).
-					Literal notXk = new Literal("X" + number, true);
-
-					// Check only the UNRPOBED cells that have at least one PROBED neighbor cell.
-					if ((!KB.containsLiteral(Xk) || !KB.containsLiteral(notXk))
-							&& currentCell.getCellType() == CellType.UNPROBED && probedNeighborCells.size() > 0) {
-
-						ResolutionResult resolutionResult = ResolutionResult.NONE;
-						if (!KB.containsLiteral(Xk) && !KB.containsLiteral(notXk)) {
-							// We run the PL resolution algorithm to determine if the literal
-							// "Xk" or "notXk" can be inferred from our Knowledge Base.
-							resolutionResult = PLResolution.resolutionParallel(KB, Xk);
-						} else if (KB.containsLiteral(notXk)) {
-							resolutionResult = PLResolution.resolution(KB, Xk)
-									? ResolutionResult.LITERAL_X : ResolutionResult.NONE;
-						} else if (KB.containsLiteral(Xk)) {
-							resolutionResult = PLResolution.resolution(KB, notXk)
-									? ResolutionResult.LITERAL_NOT_X : ResolutionResult.NONE;
-						}
-
-						if (resolutionResult == ResolutionResult.LITERAL_X) {
-							System.out.println("Extracted literal with PL resolution: X" + number);
-							Cell cell = new Cell(getGameBoard()[i][j]);
-							cell.setCellType(CellType.FLAGGED);
-							return cell;
-						} else if (resolutionResult == ResolutionResult.LITERAL_NOT_X) {
-							System.out.println("Extracted literal with PL resolution: notX" + number);
-							Cell cell = new Cell(getGameBoard()[i][j]);
-							cell.setCellType(CellType.PROBED);
-							return cell;
-						}
-
+					if (currentCell.getCellType() == CellType.PROBED || currentCell.getCellType() == CellType.FLAGGED) {
+						List<Cell> unprobedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.UNPROBED);
+						candidateCells.addAll(unprobedNeighborCells);
 					}
+				}
+			}
+
+			for (Cell candidateCell: candidateCells) {
+				int row = candidateCell.getRow();
+				int column = candidateCell.getColumn();
+				int number = row * getNumOfColumns() + column;
+
+				// A mine certainly exists on (i, j).
+				Literal Xk = new Literal("X" + number, false);
+
+				// A mine certainly does not exist on (i, j).
+				Literal notXk = new Literal("X" + number, true);
+
+				if ((!KB.containsLiteral(Xk) || !KB.containsLiteral(notXk))) {
+
+					ResolutionResult resolutionResult = ResolutionResult.NONE;
+					if (!KB.containsLiteral(Xk) && !KB.containsLiteral(notXk)) {
+						// We run the PL resolution algorithm to determine if the literal
+						// "Xk" or "notXk" can be inferred from our Knowledge Base.
+						resolutionResult = PLResolution.resolutionParallel(KB, Xk);
+					} else if (KB.containsLiteral(notXk)) {
+						resolutionResult = PLResolution.resolution(KB, Xk)
+								? ResolutionResult.LITERAL_X : ResolutionResult.NONE;
+					} else if (KB.containsLiteral(Xk)) {
+						resolutionResult = PLResolution.resolution(KB, notXk)
+								? ResolutionResult.LITERAL_NOT_X : ResolutionResult.NONE;
+					}
+
+					if (resolutionResult == ResolutionResult.LITERAL_X) {
+						System.out.println("Extracted literal with PL resolution: X" + number);
+						Cell cell = new Cell(getGameBoard()[row][column]);
+						cell.setCellType(CellType.FLAGGED);
+						return cell;
+					} else if (resolutionResult == ResolutionResult.LITERAL_NOT_X) {
+						System.out.println("Extracted literal with PL resolution: notX" + number);
+						Cell cell = new Cell(getGameBoard()[row][column]);
+						cell.setCellType(CellType.PROBED);
+						return cell;
+					}
+
 				}
 			}
 

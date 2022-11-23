@@ -144,6 +144,7 @@ public class PLResolution {
 							CNFSubClause Ck = clausesWithX.getSubClauses().get(k);
 							List<CNFSubClause> resolventsForCiCk = CNFSubClause.resolve(Ci, Ck); // resolution.
 							if (containsEmptySubClauseAndAddNew(resolventsForCiCk, newSubClausesForX, clausesWithX)) {
+								KB.getSubClauses().add(XNegationClause);
 								return ResolutionResult.LITERAL_NOT_X;
 							}
 						}
@@ -152,6 +153,7 @@ public class PLResolution {
 							CNFSubClause Ck = clausesWithXNegated.getSubClauses().get(k);
 							List<CNFSubClause> resolventsForCiCk = CNFSubClause.resolve(Ci, Ck); // resolution.
 							if (containsEmptySubClauseAndAddNew(resolventsForCiCk, newSubClausesForX, clausesWithXNegated)) {
+								KB.getSubClauses().add(XClause);
 								return ResolutionResult.LITERAL_X;
 							}
 						}
