@@ -1,7 +1,8 @@
 package com.chriskormaris.myminesweeper.api.ai;
 
+import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.Vector;
+import java.util.List;
 
 /*
  * A CNFClause consists of a conjunction of CNFSubClauses
@@ -9,15 +10,15 @@ import java.util.Vector;
  */
 public class CNFClause {
 
-	private final Vector<CNFSubClause> theClauses = new Vector<>();
+	private final List<CNFSubClause> subClauses = new ArrayList<>();
 
-	public Vector<CNFSubClause> getSubclauses() {
-		return theClauses;
+	public List<CNFSubClause> getSubClauses() {
+		return this.subClauses;
 	}
 
-	public boolean contains(CNFSubClause newS) {
-		for (CNFSubClause theClause : theClauses) {
-			if (theClause.getLiterals().equals(newS.getLiterals())) {
+	boolean contains(CNFSubClause c) {
+		for (CNFSubClause subClause : this.subClauses) {
+			if (subClause.getLiterals().equals(c.getLiterals())) {
 				return true;
 			}
 		}
@@ -25,7 +26,7 @@ public class CNFClause {
 	}
 
 	public boolean containsLiteral(Literal literal) {
-		for (CNFSubClause cnfSubClause : theClauses) {
+		for (CNFSubClause cnfSubClause : subClauses) {
 			if (cnfSubClause.getLiterals().size() == 1) {
 				Iterator<Literal> iter = cnfSubClause.getLiterals().iterator();
 				Literal otherLiteral = iter.next();

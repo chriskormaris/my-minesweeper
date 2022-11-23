@@ -7,7 +7,7 @@ import com.chriskormaris.myminesweeper.api.ai.PLResolution;
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
 import com.chriskormaris.myminesweeper.api.enumeration.CellType;
-import com.chriskormaris.myminesweeper.api.enumeration.PLResolutionResult;
+import com.chriskormaris.myminesweeper.api.enumeration.ResolutionResult;
 import com.chriskormaris.myminesweeper.api.util.Constants;
 import com.chriskormaris.myminesweeper.api.util.Utilities;
 
@@ -355,7 +355,7 @@ public class MinesweeperBoard {
 		Collections.shuffle(js);
 
 		// Iterate the array randomly.
-		for (CNFSubClause cnfSubClause : KB.getSubclauses()) {
+		for (CNFSubClause cnfSubClause : KB.getSubClauses()) {
 			if (cnfSubClause.getLiterals().size() == 1) {
 				Literal Xk = cnfSubClause.getLiterals().iterator().next();
 				int number = Integer.parseInt(Xk.getName().replace("X", ""));
@@ -364,7 +364,7 @@ public class MinesweeperBoard {
 				Cell currentCell = getGameBoard()[i][j];
 				if (currentCell.getCellType() == CellType.UNPROBED) {
 					// A mine certainly does not exist on (i, j).
-					if (Xk.getNeg()) {
+					if (Xk.isNegated()) {
 						// System.out.println("Extracted literal: notX" + number);
 						Cell cell = new Cell(currentCell);
 						cell.setCellType(CellType.PROBED);
@@ -401,28 +401,25 @@ public class MinesweeperBoard {
 					if ((!KB.containsLiteral(Xk) || !KB.containsLiteral(notXk))
 							&& currentCell.getCellType() == CellType.UNPROBED && probedNeighborCells.size() > 0) {
 
-						PLResolutionResult plResolutionResult = PLResolutionResult.NONE;
+						ResolutionResult resolutionResult = ResolutionResult.NONE;
 						if (!KB.containsLiteral(Xk) && !KB.containsLiteral(notXk)) {
 							// We run the PL resolution algorithm to determine if the literal
 							// "Xk" or "notXk" can be inferred from our Knowledge Base.
-							System.out.println("Running parallel PL Resolution for " + Xk + " and " + notXk + "...");
-							plResolutionResult = PLResolution.PL_Resolution_Parallel(KB, Xk);
+							resolutionResult = PLResolution.plResolutionParallel(KB, Xk);
 						} else if (KB.containsLiteral(notXk)) {
-							System.out.println("Running PL Resolution for " + Xk + "...");
-							plResolutionResult = PLResolution.PL_Resolution(KB, Xk)
-									? PLResolutionResult.LITERAL_X : PLResolutionResult.NONE;
+							resolutionResult = PLResolution.plResolution(KB, Xk)
+									? ResolutionResult.LITERAL_X : ResolutionResult.NONE;
 						} else if (KB.containsLiteral(Xk)) {
-							System.out.println("Running PL Resolution for " + notXk + "...");
-							plResolutionResult = PLResolution.PL_Resolution(KB, notXk)
-									? PLResolutionResult.LITERAL_NOT_X : PLResolutionResult.NONE;
+							resolutionResult = PLResolution.plResolution(KB, notXk)
+									? ResolutionResult.LITERAL_NOT_X : ResolutionResult.NONE;
 						}
 
-						if (plResolutionResult == PLResolutionResult.LITERAL_X) {
+						if (resolutionResult == ResolutionResult.LITERAL_X) {
 							System.out.println("Extracted literal with PL resolution: X" + number);
 							Cell cell = new Cell(getGameBoard()[i][j]);
 							cell.setCellType(CellType.FLAGGED);
 							return cell;
-						} else if (plResolutionResult == PLResolutionResult.LITERAL_NOT_X) {
+						} else if (resolutionResult == ResolutionResult.LITERAL_NOT_X) {
 							System.out.println("Extracted literal with PL resolution: notX" + number);
 							Cell cell = new Cell(getGameBoard()[i][j]);
 							cell.setCellType(CellType.PROBED);
@@ -570,7 +567,7 @@ public class MinesweeperBoard {
 				getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighborCells.size())
 						/ unprobedNeighborCells.size();
 			}
-			KB.getSubclauses().add(subClause);
+			KB.getSubClauses().add(subClause);
 		}
 	}
 
@@ -592,7 +589,7 @@ public class MinesweeperBoard {
 
 			CNFSubClause subClause = new CNFSubClause();
 			subClause.getLiterals().add(Xk);
-			KB.getSubclauses().add(subClause);
+			KB.getSubClauses().add(subClause);
 
 			if (negation) {  // NO MINE
 				getMineProbabilities()[row][column] = 0;

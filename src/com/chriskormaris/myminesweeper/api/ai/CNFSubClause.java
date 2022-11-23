@@ -1,113 +1,99 @@
 package com.chriskormaris.myminesweeper.api.ai;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Set;
-import java.util.Vector;
 
 
 /*
  * A CNFSubClause in turn consists of a disjunction of literals
  */
 public class CNFSubClause implements Comparable<CNFSubClause> {
-	// The literals contained in the clause
-	private final Set<Literal> literals;
+	private final Set<Literal> literals = new HashSet<>();
 
-	public CNFSubClause() {
-		literals = new HashSet<>();
+	public Set<Literal> getLiterals() { return this.literals; }
+
+	public Iterator<Literal> getLiteralsList() {
+		return literals.iterator();
+	}
+
+	public boolean isEmpty() { return this.literals.isEmpty(); }
+
+	@Override
+	public String toString() {
+		StringBuilder output = new StringBuilder();
+		for(Literal l: this.literals)
+		{
+			output.append(l).append(" ");
+		}
+		return output.toString();
 	}
 
 	/* Applies resolution on two CNFSubClauses
 	 * The resulting clause will contain all the literals of both CNFSubclauses
 	 * except the pair of literals that are a negation of each other.
 	 */
-	@SuppressWarnings({"unchecked", "rawtypes"})
-	public static Vector<CNFSubClause> resolution(CNFSubClause CNF_SC_1, CNFSubClause CNF_SC_2) {
-		Vector<CNFSubClause> newClauses = new Vector<CNFSubClause>();
+	public static List<CNFSubClause> resolve(CNFSubClause C1, CNFSubClause C2) {
+		List<CNFSubClause> newSubClause = new ArrayList<>();
 
-		Iterator<Literal> iter = CNF_SC_1.getLiteralsList();
-
-		// The iterator goes through all Literals of the first clause
-		while (iter.hasNext()) {
-			Literal l = iter.next();
-			Literal m = new Literal(l.getName(), !l.getNeg());
+		//The iterator goes through all Literals of the first clause
+		for (Literal l: C1.getLiterals()) {
+			Literal m = new Literal(l.getName(), !l.isNegated()); // negated l
 
 			// If the second clause contains the negation of a Literal in the first clause
-			if (CNF_SC_2.getLiterals().contains(m)) {
+			if (C2.getLiterals().contains(m)) {
 				// We construct a new clause that contains all the literals of both CNFSubclauses...
-				CNFSubClause newClause = new CNFSubClause();
+				Set<Literal> C1exceptL = new HashSet<>(C1.getLiterals());
+				C1exceptL.remove(l); // remove l
 
-				// ...except the pair the literals that were a negation of one another
-				Set<Literal> CNF_SC_1_Lits = new HashSet(CNF_SC_1.getLiterals());
-				Set<Literal> CNF_SC_2_Lits = new HashSet(CNF_SC_2.getLiterals());
-				CNF_SC_1_Lits.remove(l);
-				CNF_SC_2_Lits.remove(m);
+				Set<Literal> C2exceptM = new HashSet<>(C2.getLiterals());
+				C2exceptM.remove(m); // remove m
 
-				// Normally we have to remove duplicates of the same literal; the new clause must not contain the same literal more than once
+				// Normally we have to remove duplicates of the same literal;
+				// the new clause must not contain the same literal more than once
 				// But since we use HashSet only one copy of a literal will be contained anyway
+				CNFSubClause result = new CNFSubClause();
 
-				newClause.getLiterals().addAll(CNF_SC_1_Lits);
-				newClause.getLiterals().addAll(CNF_SC_2_Lits);
+				result.getLiterals().addAll(C1exceptL);
+				result.getLiterals().addAll(C2exceptM);
 
-				newClauses.add(newClause);
+				newSubClause.add(result);
 			}
-		} // The loop runs for all literals, producing a different new clause for each different pair of literals that negate each other.
 
-		return newClauses;
-	}
+		} // The loop runs for all literals, producing a different new clause
+		// for each different pair of literals that negate each other
 
-	public Set<Literal> getLiterals() {
-		return literals;
-	}
-
-	public Iterator<Literal> getLiteralsList() {
-		return literals.iterator();
-	}
-
-	public boolean isEmpty() {
-		return literals.isEmpty();
-	}
-
-	public void print() {
-		System.out.println("**************************");
-		Iterator<Literal> iter = this.getLiteralsList();
-
-		while (iter.hasNext()) {
-			Literal l = iter.next();
-
-			l.print();
-		}
-		System.out.println("**************************\n");
+		return newSubClause;
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		CNFSubClause l = (CNFSubClause) obj;
+		CNFSubClause c = (CNFSubClause) obj;
 
-		Iterator<Literal> iter = l.getLiteralsList();
-
-		while (iter.hasNext()) {
-			Literal lit = iter.next();
-			if (!this.getLiterals().contains(lit))
-				return false;
+		if (c.getLiterals().size() != this.getLiterals().size()) {
+			return false;
 		}
 
-		return l.getLiterals().size() == this.getLiterals().size();
+		for (Literal lit: c.getLiterals()) {
+			if (!this.getLiterals().contains(lit)) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	@Override
 	public int hashCode() {
-		Iterator<Literal> iter = this.getLiteralsList();
 		int code = 0;
-
-		while (iter.hasNext()) {
-			Literal lit = iter.next();
-			code = code + lit.hashCode();
+		for(Literal l: this.literals) {
+			code += l.hashCode();
 		}
 
 		return code;
 	}
-
 	@Override
 	public int compareTo(CNFSubClause x) {
 		int cmp = 0;
@@ -127,4 +113,5 @@ public class CNFSubClause implements Comparable<CNFSubClause> {
 
 		return cmp;
 	}
+
 }
