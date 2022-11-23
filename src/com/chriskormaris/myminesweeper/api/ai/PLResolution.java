@@ -11,7 +11,7 @@ public class PLResolution {
 
 	// The Propositional Logic (PL) Resolution algorithm.
 	// This resolution checks whether we can infer a literal from our Knowledge Base (KB).
-	public static boolean plResolution(CNFClause KB, Literal X) {
+	public static boolean resolution(CNFClause KB, Literal X) {
 		System.out.println("Running PL Resolution for " + X + "...");
 
 		// We create a CNFClause that contains all the clauses of our Knowledge Base
@@ -79,7 +79,7 @@ public class PLResolution {
 
 	// This resolution checks whether we can infer both a literal and its negation, from our Knowledge Base (KB),
 	// in the same loop, to reduce the complexity by half, in case we are interested in both literals.
-	public static ResolutionResult plResolutionParallel(CNFClause KB, Literal X) {
+	public static ResolutionResult resolutionParallel(CNFClause KB, Literal X) {
 		// First, we create a CNFSubClause with X as the only literal
 		CNFSubClause XClause = new CNFSubClause();
 		XClause.getLiterals().add(X);

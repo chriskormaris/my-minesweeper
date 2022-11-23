@@ -405,12 +405,12 @@ public class MinesweeperBoard {
 						if (!KB.containsLiteral(Xk) && !KB.containsLiteral(notXk)) {
 							// We run the PL resolution algorithm to determine if the literal
 							// "Xk" or "notXk" can be inferred from our Knowledge Base.
-							resolutionResult = PLResolution.plResolutionParallel(KB, Xk);
+							resolutionResult = PLResolution.resolutionParallel(KB, Xk);
 						} else if (KB.containsLiteral(notXk)) {
-							resolutionResult = PLResolution.plResolution(KB, Xk)
+							resolutionResult = PLResolution.resolution(KB, Xk)
 									? ResolutionResult.LITERAL_X : ResolutionResult.NONE;
 						} else if (KB.containsLiteral(Xk)) {
-							resolutionResult = PLResolution.plResolution(KB, notXk)
+							resolutionResult = PLResolution.resolution(KB, notXk)
 									? ResolutionResult.LITERAL_NOT_X : ResolutionResult.NONE;
 						}
 
