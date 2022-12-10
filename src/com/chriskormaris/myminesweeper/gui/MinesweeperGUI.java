@@ -158,7 +158,7 @@ public class MinesweeperGUI {
 		undoItem = new JMenuItem("Undo");
 		redoItem = new JMenuItem("Redo");
 		exportToGifItem = new JMenuItem("Export to .gif");
-		settingsItem = new JMenuItem("Preferences");
+		settingsItem = new JMenuItem("Settings");
 		saveCheckpointItem = new JMenuItem("Save Checkpoint");
 		loadCheckpointItem = new JMenuItem("Load Checkpoint");
 		exitItem = new JMenuItem("Exit");
@@ -185,7 +185,7 @@ public class MinesweeperGUI {
 		exportToGifItem.addActionListener(e -> exportToGif());
 
 		settingsItem.addActionListener(e -> {
-			SettingsWindow settings = new SettingsWindow();
+			SettingsWindow settings = new SettingsWindow(frame);
 			settings.setVisible(true);
 		});
 

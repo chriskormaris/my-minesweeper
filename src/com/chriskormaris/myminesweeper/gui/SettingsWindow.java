@@ -8,6 +8,7 @@ import com.chriskormaris.myminesweeper.gui.util.GameParameters;
 import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -38,13 +39,13 @@ public class SettingsWindow extends JFrame {
 	private final JSpinner gameover_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
 
 
-	public SettingsWindow() {
+	public SettingsWindow(Component parentComponent) {
 		super("Settings");
 
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLayout(null);
 		setSize(width, height);
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(parentComponent);
 		setResizable(false);
 
 		EventHandler handler = new EventHandler();
