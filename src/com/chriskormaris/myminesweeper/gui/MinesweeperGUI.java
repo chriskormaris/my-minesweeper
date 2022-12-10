@@ -423,16 +423,18 @@ public class MinesweeperGUI {
 	public static void exportToGif() {
 		String gifName = JOptionPane.showInputDialog("Please type the exported \".gif\" file name:", "com.chriskormaris.myminesweeper.minesweeper.gif");
 
-		BufferedImage bi = new BufferedImage(gui.getSize().width, gui.getSize().height, BufferedImage.TYPE_INT_ARGB);
-		Graphics g = bi.createGraphics();
-		gui.paint(g);
-		g.dispose();
-		try {
-			ImageIO.write(bi, "gif", new File(gifName));
-			System.out.println("Exported .gif file!");
-		} catch (Exception e) {
-			System.err.println("Error exporting .gif file!");
-			System.err.flush();
+		if (gifName != null) {
+			BufferedImage bi = new BufferedImage(gui.getSize().width, gui.getSize().height, BufferedImage.TYPE_INT_ARGB);
+			Graphics g = bi.createGraphics();
+			gui.paint(g);
+			g.dispose();
+			try {
+				ImageIO.write(bi, "gif", new File(gifName));
+				System.out.println("Exported .gif file!");
+			} catch (Exception e) {
+				System.err.println("Error exporting .gif file!");
+				System.err.flush();
+			}
 		}
 	}
 
