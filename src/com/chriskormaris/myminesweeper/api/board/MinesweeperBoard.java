@@ -383,7 +383,7 @@ public class MinesweeperBoard {
 		}
 
 		if (aiType == AiType.PL_RESOLUTION_AI) {
-			// Return an un-probed cell which is neighbour to a probed cell
+			// Return an unprobed cell which is neighbour to a probed cell
 			Set<Cell> candidateCells = new HashSet<>();
 			for (int i = 0; i < getNumOfRows(); i++) {
 				for (int j = 0; j < getNumOfColumns(); j++) {
@@ -484,7 +484,7 @@ public class MinesweeperBoard {
 				List<Cell> unprobedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.UNPROBED);
 				List<Cell> flaggedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.FLAGGED);
 
-				// Check only the RPOBED cells that contain a number and that have UNRPOBED neighbor cells.
+				// Check only the RPOBED cells that contain a number and that have UNPROBED neighbor cells.
 				if (unprobedNeighborCells.size() != 0
 						&& currentCell.getCellType() == CellType.PROBED
 						&& currentCell.getCellContent() == CellContent.NUMBER) {
@@ -543,7 +543,7 @@ public class MinesweeperBoard {
 		// Set the literals for the mine cells.
 		if (minesExist) {
 			for (Cell unprobedNeighborCell : unprobedNeighborCells) {
-				// It also sets the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 1
+				// It also sets the mine probabilities of the PROBED cell's UNPROBED neighbor cells equal to: 1
 				addCellLiteralToKB(KB, unprobedNeighborCell, false);
 			}
 		}
@@ -551,7 +551,7 @@ public class MinesweeperBoard {
 		// Set the literals for the safe cells.
 		else if (flaggedNeighborCells.size() == cellValue) {
 			for (Cell unprobedNeighborCell : unprobedNeighborCells) {
-				// It also sets the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to: 0
+				// It also sets the mine probabilities of the PROBED cell's UNPROBED neighbor cells equal to: 0
 				addCellLiteralToKB(KB, unprobedNeighborCell, true);
 			}
 		}
@@ -568,7 +568,7 @@ public class MinesweeperBoard {
 				Literal Xk = new Literal(literalName, false);
 				subClause.getLiterals().add(Xk);
 
-				// Then, set the mine probabilities of the PROBED cell's UNRPOBED neighbor cells equal to:
+				// Then, set the mine probabilities of the PROBED cell's UNPROBED neighbor cells equal to:
 				// (cellValue - flaggedNeighborCells.size()) / unprobedNeighborCells.size()
 				getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighborCells.size())
 						/ unprobedNeighborCells.size();
@@ -608,7 +608,7 @@ public class MinesweeperBoard {
 	public void updateMineProbabilities() {
 		List<Cell> unprobedCells = getCellsOfGivenCellType(CellType.UNPROBED);
 
-		// Set the mine probability of all UNRPOBED cells equal to: "numOfRemainingFlags / unprobedCells.size()"
+		// Set the mine probability of all UNPROBED cells equal to: "numOfRemainingFlags / unprobedCells.size()"
 		// and the mine probability  of all FLAGGED cells equal to "1".
 		for (int i = 0; i < getNumOfRows(); i++) {
 			for (int j = 0; j < getNumOfColumns(); j++) {
