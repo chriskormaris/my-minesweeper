@@ -13,19 +13,22 @@ import java.util.Set;
 public class CNFSubClause implements Comparable<CNFSubClause> {
 	private final Set<Literal> literals = new HashSet<>();
 
-	public Set<Literal> getLiterals() { return this.literals; }
+	public Set<Literal> getLiterals() {
+		return this.literals;
+	}
 
 	public Iterator<Literal> getLiteralsList() {
 		return literals.iterator();
 	}
 
-	public boolean isEmpty() { return this.literals.isEmpty(); }
+	public boolean isEmpty() {
+		return this.literals.isEmpty();
+	}
 
 	@Override
 	public String toString() {
 		StringBuilder output = new StringBuilder();
-		for(Literal l: this.literals)
-		{
+		for (Literal l : this.literals) {
 			output.append(l).append(" ");
 		}
 		return output.toString();
@@ -39,7 +42,7 @@ public class CNFSubClause implements Comparable<CNFSubClause> {
 		List<CNFSubClause> newSubClause = new ArrayList<>();
 
 		//The iterator goes through all Literals of the first clause
-		for (Literal l: C1.getLiterals()) {
+		for (Literal l : C1.getLiterals()) {
 			Literal m = new Literal(l.getName(), !l.isNegated()); // negated l
 
 			// If the second clause contains the negation of a Literal in the first clause
@@ -76,7 +79,7 @@ public class CNFSubClause implements Comparable<CNFSubClause> {
 			return false;
 		}
 
-		for (Literal lit: c.getLiterals()) {
+		for (Literal lit : c.getLiterals()) {
 			if (!this.getLiterals().contains(lit)) {
 				return false;
 			}
@@ -88,12 +91,13 @@ public class CNFSubClause implements Comparable<CNFSubClause> {
 	@Override
 	public int hashCode() {
 		int code = 0;
-		for(Literal l: this.literals) {
+		for (Literal l : this.literals) {
 			code += l.hashCode();
 		}
 
 		return code;
 	}
+
 	@Override
 	public int compareTo(CNFSubClause x) {
 		int cmp = 0;

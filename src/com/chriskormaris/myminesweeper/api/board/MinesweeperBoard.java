@@ -395,7 +395,7 @@ public class MinesweeperBoard {
 				}
 			}
 
-			for (Cell candidateCell: candidateCells) {
+			for (Cell candidateCell : candidateCells) {
 				int row = candidateCell.getRow();
 				int column = candidateCell.getColumn();
 				int number = row * getNumOfColumns() + column;

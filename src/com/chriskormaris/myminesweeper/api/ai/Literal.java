@@ -23,20 +23,19 @@ public class Literal implements Comparable<Literal> {
 
 	@Override
 	public String toString() {
-		if(this.isNegated) return "NOT " + this.name;
+		if (this.isNegated) return "NOT " + this.name;
 		else return this.name;
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		Literal l = (Literal)obj;
-		if(l.getName().equals(this.name) && l.isNegated() == this.isNegated) return true;
-		else return false;
+		Literal l = (Literal) obj;
+		return l.getName().equals(this.name) && l.isNegated() == this.isNegated;
 	}
 
 	@Override
 	public int hashCode() {
-		if(this.isNegated) return this.name.hashCode() + 1;
+		if (this.isNegated) return this.name.hashCode() + 1;
 		else return this.name.hashCode();
 	}
 
