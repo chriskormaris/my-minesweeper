@@ -525,7 +525,7 @@ public class MinesweeperGUI {
 						gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), BufferedImage.TYPE_INT_ARGB));
 				button.setIcon(icon);
 
-				button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
+				button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
 				// button.setBorderPainted(false);
 				button.setFocusPainted(false);
@@ -536,8 +536,8 @@ public class MinesweeperGUI {
 				// button.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED));
 				// button.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
 				// button.setBorder(BorderFactory.createEtchedBorder(Color.LIGHT_GRAY, Color.YELLOW));
-				// button.setBorder(BorderFactory.createLineBorder(GuiConstants.CELL_BORDER_COLOR));
-				// button.setBorder(BorderFactory.createLineBorder(GuiConstants.CELL_BORDER_COLOR, 4));
+				// button.setBorder(BorderFactory.createLineBorder(GuiConstants.SQUARE_BORDER_COLOR));
+				// button.setBorder(BorderFactory.createLineBorder(GuiConstants.SQUARE_BORDER_COLOR, 4));
 				// button.setBorder(BorderFactory.createDashedBorder(null));
 
 				int row = i;
@@ -791,7 +791,7 @@ public class MinesweeperGUI {
 
 		JButton button = minesweeperBoardSquares[row][column];
 
-		button.setBackground(GuiConstants.PROBED_CELL_COLOR);
+		button.setBackground(GuiConstants.PROBED_SQUARE_COLOR);
 
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareContent() == SquareContent.OPEN) {
 			minesweeperBoard.probeOpenNeighborSquares(row, column);
@@ -850,7 +850,7 @@ public class MinesweeperGUI {
 
 		JButton button = minesweeperBoardSquares[row][column];
 
-		button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
+		button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
 		drawImageOnButton(button, GuiConstants.FLAG_IMG_PATH);
 
@@ -895,7 +895,7 @@ public class MinesweeperGUI {
 
 		JButton button = minesweeperBoardSquares[row][column];
 
-		button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
+		button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
 
 		drawImageOnButton(button, GuiConstants.QUESTION_MARK_IMG_PATH);
@@ -932,7 +932,7 @@ public class MinesweeperGUI {
 
 		JButton button = minesweeperBoardSquares[row][column];
 
-		button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
+		button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
 		ImageIcon icon = new ImageIcon(new BufferedImage(
 				gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), BufferedImage.TYPE_INT_ARGB));
@@ -992,7 +992,7 @@ public class MinesweeperGUI {
 				JButton button = minesweeperBoardSquares[i][j];
 
 				if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.PROBED) {
-					button.setBackground(GuiConstants.PROBED_CELL_COLOR);
+					button.setBackground(GuiConstants.PROBED_SQUARE_COLOR);
 
 					if (minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.NUMBER) {
 						String imagePath = getNumberImagePath(minesweeperBoard.getGameBoard()[i][j].getValue());
@@ -1010,7 +1010,7 @@ public class MinesweeperGUI {
 				JButton button = minesweeperBoardSquares[i][j];
 
 				if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.PROBED) {
-					button.setBackground(GuiConstants.PROBED_CELL_COLOR);
+					button.setBackground(GuiConstants.PROBED_SQUARE_COLOR);
 
 					if (minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.MINE) {
 						drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
@@ -1020,7 +1020,7 @@ public class MinesweeperGUI {
 					}
 
 				} else {
-					button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
+					button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
 					if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.UNPROBED) {
 						ImageIcon icon = new ImageIcon(new BufferedImage(
@@ -1057,7 +1057,7 @@ public class MinesweeperGUI {
 						|| minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.MINE) {
 
 					minesweeperBoard.getGameBoard()[i][j].setSquareType(SquareType.PROBED);
-					button.setBackground(GuiConstants.PROBED_CELL_COLOR);
+					button.setBackground(GuiConstants.PROBED_SQUARE_COLOR);
 
 					if (minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.NUMBER) {
 						String imagePath = getNumberImagePath(minesweeperBoard.getGameBoard()[i][j].getValue());

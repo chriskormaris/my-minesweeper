@@ -40,8 +40,8 @@ public class GameParameters {
 		this.playerType = PlayerType.HUMAN;
 		// this.playerType = PlayerType.AI;
 
-		// this.squareColor = Constants.UNPROBED_CELL_COLOR;
-		// this.probedSquareColor = Constants.PROBED_CELL_COLOR;
+		// this.squareColor = Constants.UNPROBED_SQUARE_COLOR;
+		// this.probedSquareColor = Constants.PROBED_SQUARE_COLOR;
 
 		this.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
 		this.numOfColumns = Constants.DEFAULT_NUM_OF_COLUMNS;
@@ -53,9 +53,9 @@ public class GameParameters {
 		this.gameOverSeconds = Constants.DEFAULT_GAME_OVER_SECONDS;
 
 		if (GuiConstants.SCREEN_SIZE.getHeight() < 1080) {
-			this.squarePixelSize = GuiConstants.SMALL_SCREEN_CELL_PIXEL_SIZE;
+			this.squarePixelSize = GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
 		} else {
-			this.squarePixelSize = GuiConstants.BIG_SCREEN_CELL_PIXEL_SIZE;
+			this.squarePixelSize = GuiConstants.BIG_SCREEN_SQUARE_PIXEL_SIZE;
 		}
 	}
 

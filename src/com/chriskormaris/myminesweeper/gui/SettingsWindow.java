@@ -238,8 +238,8 @@ public class SettingsWindow extends JFrame {
 					boolean enableTimeLimit = enable_time_limit_check_box.isSelected();
 					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
 					int squarePixelSize = (GuiConstants.SCREEN_SIZE.getHeight() >= 1080)
-							? GuiConstants.BIG_SCREEN_CELL_PIXEL_SIZE : GuiConstants.SMALL_SCREEN_CELL_PIXEL_SIZE;
-					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12) ? squarePixelSize : GuiConstants.SMALL_CELL_PIXEL_SIZE;
+							? GuiConstants.BIG_SCREEN_SQUARE_PIXEL_SIZE : GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
+					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12) ? squarePixelSize : GuiConstants.SMALL_SQUARE_PIXEL_SIZE;
 
 					// Change game parameters based on the settings.
 					MinesweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds,
