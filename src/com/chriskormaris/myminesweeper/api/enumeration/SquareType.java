@@ -1,6 +1,6 @@
 package com.chriskormaris.myminesweeper.api.enumeration;
 
-public enum CellType {
+public enum SquareType {
 	UNPROBED,
 	PROBED,
 	FLAGGED,

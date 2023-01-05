@@ -15,8 +15,8 @@ public class GameParameters {
 
 	private AiType aiType;
 
-	// private Color cellColor;
-	// private Color probedCellColor;
+	// private Color squareColor;
+	// private Color probedSquareColor;
 
 	private int numOfRows;
 	private int numOfColumns;
@@ -27,7 +27,7 @@ public class GameParameters {
 
 	private int gameOverSeconds;
 
-	private int cellPixelSize;
+	private int squarePixelSize;
 
 	// Default constructor
 	public GameParameters() {
@@ -40,8 +40,8 @@ public class GameParameters {
 		this.playerType = PlayerType.HUMAN;
 		// this.playerType = PlayerType.AI;
 
-		// this.cellColor = Constants.UNPROBED_CELL_COLOR;
-		// this.probedCellColor = Constants.PROBED_CELL_COLOR;
+		// this.squareColor = Constants.UNPROBED_CELL_COLOR;
+		// this.probedSquareColor = Constants.PROBED_CELL_COLOR;
 
 		this.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
 		this.numOfColumns = Constants.DEFAULT_NUM_OF_COLUMNS;
@@ -53,9 +53,9 @@ public class GameParameters {
 		this.gameOverSeconds = Constants.DEFAULT_GAME_OVER_SECONDS;
 
 		if (GuiConstants.SCREEN_SIZE.getHeight() < 1080) {
-			this.cellPixelSize = GuiConstants.SMALL_SCREEN_CELL_PIXEL_SIZE;
+			this.squarePixelSize = GuiConstants.SMALL_SCREEN_CELL_PIXEL_SIZE;
 		} else {
-			this.cellPixelSize = GuiConstants.BIG_SCREEN_CELL_PIXEL_SIZE;
+			this.squarePixelSize = GuiConstants.BIG_SCREEN_CELL_PIXEL_SIZE;
 		}
 	}
 
@@ -65,31 +65,31 @@ public class GameParameters {
 		this.enableSounds = otherGameParameters.enableSounds;
 		this.playerType = otherGameParameters.playerType;
 		this.aiType = otherGameParameters.aiType;
-		// this.cellColor = otherGameParameters.cellColor;
-		// this.probedCellColor = otherGameParameters.probedCellColor;
+		// this.squareColor = otherGameParameters.squareColor;
+		// this.probedSquareColor = otherGameParameters.probedSquareColor;
 		this.numOfRows = otherGameParameters.numOfRows;
 		this.numOfColumns = otherGameParameters.numOfColumns;
 		this.numOfMines = otherGameParameters.numOfMines;
 		this.enableTimeLimit = otherGameParameters.enableTimeLimit;
 		this.gameOverSeconds = otherGameParameters.gameOverSeconds;
-		this.cellPixelSize = otherGameParameters.cellPixelSize;
+		this.squarePixelSize = otherGameParameters.squarePixelSize;
 	}
 
 
 	public GameParameters(GuiStyle guiStyle, boolean enableSounds, PlayerType playerType, AiType aiType, int numOfRows,
-						  int numOfColumns, int numOfMines, boolean timeLimit, int gameOverSeconds, int cellPixelSize) {
+						  int numOfColumns, int numOfMines, boolean timeLimit, int gameOverSeconds, int squarePixelSize) {
 		this.guiStyle = guiStyle;
 		this.enableSounds = enableSounds;
 		this.playerType = playerType;
 		this.aiType = aiType;
-		// this.cellColor = cellColor;
-		// this.probedCellColor = probedCellColor;
+		// this.squareColor = squareColor;
+		// this.probedSquareColor = probedSquareColor;
 		this.numOfRows = numOfRows;
 		this.numOfColumns = numOfColumns;
 		this.numOfMines = numOfMines;
 		this.enableTimeLimit = timeLimit;
 		this.gameOverSeconds = gameOverSeconds;
-		this.cellPixelSize = cellPixelSize;
+		this.squarePixelSize = squarePixelSize;
 	}
 
 	public GuiStyle getGuiStyle() {
@@ -164,12 +164,12 @@ public class GameParameters {
 		this.gameOverSeconds = gameOverSeconds;
 	}
 
-	public int getCellPixelSize() {
-		return cellPixelSize;
+	public int getSquarePixelSize() {
+		return squarePixelSize;
 	}
 
-	public void setCellPixelSize(int cellPixelSize) {
-		this.cellPixelSize = cellPixelSize;
+	public void setSquarePixelSize(int squarePixelSize) {
+		this.squarePixelSize = squarePixelSize;
 	}
 
 }

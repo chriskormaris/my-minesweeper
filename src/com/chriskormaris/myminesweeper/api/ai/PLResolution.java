@@ -107,12 +107,12 @@ public class PLResolution {
 		// XNegation.print();
 
 		boolean stopX = false;
-		boolean stopXnegated = false;
+		boolean stopXNegated = false;
 		// int step = 1;
 		// We will try resolution till either we reach a contradiction or cannot produce any new clauses.
-		while (!(stopXnegated && stopX)) {
+		while (!(stopXNegated && stopX)) {
 			List<CNFSubClause> newSubClausesForX = new ArrayList<>();
-			List<CNFSubClause> newSubClausesForXnegated = new ArrayList<>();
+			List<CNFSubClause> newSubClausesForXNegated = new ArrayList<>();
 
 			// System.out.println("Step: " + step);
 			// step++;
@@ -133,7 +133,7 @@ public class PLResolution {
 						if (containsEmptySubClauseAndAddNew(resolventsForCiCj, newSubClausesForX, clausesWithX)) {
 							KB.getSubClauses().add(XNegationClause);
 							return ResolutionResult.LITERAL_NOT_X;
-						} else if (containsEmptySubClauseAndAddNew(resolventsForCiCj, newSubClausesForXnegated, clausesWithXNegated)) {
+						} else if (containsEmptySubClauseAndAddNew(resolventsForCiCj, newSubClausesForXNegated, clausesWithXNegated)) {
 							KB.getSubClauses().add(XClause);
 							return ResolutionResult.LITERAL_X;
 						}
@@ -178,24 +178,24 @@ public class PLResolution {
 
 			// Now, do the same for A negated
 
-			boolean newClausesFoundForXnegated = false;
+			boolean newClausesFoundForXNegated = false;
 			// Check if any new clauses were produced in this loop
 			if (newSubClausesForX.size() > 0) {
 				clausesWithXNegated.getSubClauses().addAll(newSubClausesForX);
-				newClausesFoundForXnegated = true;
+				newClausesFoundForXNegated = true;
 			}
 
 			// If not, then Knowledge Base does not logically infer the literal we wanted to prove
-			if (!newClausesFoundForXnegated) {
+			if (!newClausesFoundForXNegated) {
 				// System.out.println("New clauses for A negated were not found.");
-				stopXnegated = true;
+				stopXNegated = true;
 			}
 		}
 		return ResolutionResult.NONE;
 	}
 
 
-	// It checks if the "new_subclauses_for_ci_cj" argument contains any empty CNFSubClause.
+	// It checks if the "resolvents" argument contains any empty CNFSubClause.
 	// Also, the "newSubClauses" argument may increase in volume with new sub-clauses,
 	// The outside parameter of "newSubClauses" will be exactly the same as the inside one, in the memory,
 	// since it is passed by reference using a List collection.

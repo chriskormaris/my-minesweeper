@@ -1,6 +1,6 @@
 package com.chriskormaris.myminesweeper.api.enumeration;
 
-public enum CellContent {
+public enum SquareContent {
 	MINE,
 	OPEN,
 	NUMBER

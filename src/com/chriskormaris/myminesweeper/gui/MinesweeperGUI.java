@@ -2,13 +2,13 @@ package com.chriskormaris.myminesweeper.gui;
 
 
 import com.chriskormaris.myminesweeper.api.ai.CNFClause;
-import com.chriskormaris.myminesweeper.api.board.Cell;
 import com.chriskormaris.myminesweeper.api.board.MinesweeperBoard;
 import com.chriskormaris.myminesweeper.api.board.Move;
-import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
-import com.chriskormaris.myminesweeper.api.enumeration.CellType;
+import com.chriskormaris.myminesweeper.api.board.Square;
 import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
+import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
+import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 import com.chriskormaris.myminesweeper.api.util.Constants;
 import com.chriskormaris.myminesweeper.gui.util.GameParameters;
 import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
@@ -147,7 +147,7 @@ public class MinesweeperGUI {
 
 		// ALTERNATIVELY, use an empty transparent icon as an image
 		// BufferedImage icon = new BufferedImage(
-		//		gameParameters.cellSize, gameParameters.cellSize, BufferedImage.TYPE_INT_ARGB);
+		//		gameParameters.squareSize, gameParameters.squareSize, BufferedImage.TYPE_INT_ARGB);
 
 		frame.setIconImage(icon);
 
@@ -206,7 +206,7 @@ public class MinesweeperGUI {
 				System.out.println();
 				System.out.println(minesweeperBoard);
 
-				redrawCells();
+				redrawSquares();
 
 				setNumOfRemainingFlagsMessage();
 				setTurnMessage();
@@ -222,23 +222,23 @@ public class MinesweeperGUI {
 
 		howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(null,
 				"Play the traditional Minesweeper game, on a 10x10 or 16x30 dimensions board (or with other dimensions of your choice).\n"
-						+ "Your goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!\n"
+						+ "Your goal is to flag only the mine squares and probe all other squares, without making a mistake or running out of time!\n"
 						+ "The option to play with a time limit is optional.\n"
-						+ "To determine if a cell contains a mine, you need to look at the open neighbor cells,\n"
-						+ "which will either be empty or will contain a number, indicating the cell's number of neighbor cells with a mine.\n"
-						+ "Do a left click to probe a cell. Do a right click to flag, un-flag or place a question mark on a cell.",
+						+ "To determine if a square contains a mine, you need to look at the open neighbor squares,\n"
+						+ "which will either be empty or will contain a number, indicating the square's number of neighbor squares with a mine.\n"
+						+ "Do a left click to probe a square. Do a right click to flag, un-flag or place a question mark on a square.",
 				"How to Play", JOptionPane.INFORMATION_MESSAGE));
 
 		aiItem.addActionListener(e -> JOptionPane.showMessageDialog(null,
 				"I've implemented two AI algorithms that use Propositional Logic with sub-clauses in CNF,\n" +
-						"to store the state of the unprobed neighbor cells, that exist next to probed cells.\n"
+						"to store the state of the unprobed neighbor squares, that exist next to probed squares.\n"
 						+ "    1) The first AI is faster, but has lower probability to win. I've named it \"Fast AI\".\n"
-						+ "The \"Fast AI\" searches the Knowledge Base (KB) for subclauses with a single literal, for all the cells of the board.\n"
+						+ "The \"Fast AI\" searches the Knowledge Base (KB) for sub-clauses with a single literal, for all the squares of the board.\n"
 						+ "    2) The second AI is slower in big boards, but has higher probability to win. I've named it \"PL Resolution AI\".\n"
 						+ "The \"PL Resolution AI\" does the following process:\n"
-						+ "First, just like the \"Fast AI\", it searches the Knowledge Base (KB) for subclauses with a single literal,\n"
-						+ "for all the cells of the board.\n"
-						+ "Then, if no such sub-clause is found, it applies PL resolution on all the cells of the board.",
+						+ "First, just like the \"Fast AI\", it searches the Knowledge Base (KB) for sub-clauses with a single literal,\n"
+						+ "for all the squares of the board.\n"
+						+ "Then, if no such sub-clause is found, it applies PL resolution on all the squares of the board.",
 				"Artificial Intelligence", JOptionPane.INFORMATION_MESSAGE));
 
 		aboutItem.addActionListener(e -> {
@@ -255,10 +255,10 @@ public class MinesweeperGUI {
 
 			// ALTERNATIVELY, use an empty transparent icon as an image
 			// BufferedImage img = new BufferedImage(
-			//		gameParameters.cellSize, gameParameters.cellSize, BufferedImage.TYPE_INT_ARGB);
+			//		gameParameters.squareSize, gameParameters.squareSize, BufferedImage.TYPE_INT_ARGB);
 
 			Image dImg = img.getScaledInstance(
-					gameParameters.getCellPixelSize(), gameParameters.getCellPixelSize(), Image.SCALE_SMOOTH);
+					gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), Image.SCALE_SMOOTH);
 			ImageIcon icon1 = new ImageIcon(dImg);
 
 			JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, icon1);
@@ -346,7 +346,7 @@ public class MinesweeperGUI {
 				buttonsEnabled = true;
 			}
 
-			redrawCells();
+			redrawSquares();
 
 			System.out.println();
 			System.out.println(minesweeperBoard);
@@ -385,7 +385,7 @@ public class MinesweeperGUI {
 				redoItem.setEnabled(false);
 			}
 
-			redrawCells();
+			redrawSquares();
 
 			if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
 				if (minesweeperBoard.hasLandedOnMine()) {
@@ -519,10 +519,10 @@ public class MinesweeperGUI {
 				JButton button = new JButton();
 				button.setMargin(buttonMargin);
 
-				// Our cells will be 64x64 px in size, so we'll
+				// Our squares will be 64x64 px in size, so we'll
 				// "fill this in" using a transparent icon...
 				ImageIcon icon = new ImageIcon(new BufferedImage(
-						gameParameters.getCellPixelSize(), gameParameters.getCellPixelSize(), BufferedImage.TYPE_INT_ARGB));
+						gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), BufferedImage.TYPE_INT_ARGB));
 				button.setIcon(icon);
 
 				button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
@@ -545,7 +545,7 @@ public class MinesweeperGUI {
 
 				button.addActionListener(e -> {
 					if (buttonsEnabled) {
-						probeCell(row, column);
+						probeSquare(row, column);
 					}
 				});
 
@@ -575,12 +575,12 @@ public class MinesweeperGUI {
 
 	protected static void rightClick(int row, int column, MouseEvent e) {
 		if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() == 1) {
-			if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.UNPROBED) {
+			if (minesweeperBoard.getGameBoard()[row][column].getSquareType() == SquareType.UNPROBED) {
 				placeFlag(row, column);
-			} else if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.FLAGGED) {
+			} else if (minesweeperBoard.getGameBoard()[row][column].getSquareType() == SquareType.FLAGGED) {
 				placeQuestionMark(row, column);
-			} else if (minesweeperBoard.getGameBoard()[row][column].getCellType() == CellType.QUESTION_MARK) {
-				clearCell(row, column);
+			} else if (minesweeperBoard.getGameBoard()[row][column].getSquareType() == SquareType.QUESTION_MARK) {
+				clearSquare(row, column);
 			}
 		}
 	}
@@ -641,7 +641,7 @@ public class MinesweeperGUI {
 
 		while (!minesweeperBoard.isTerminalState()) {
 			// This is just a safeguard to avoid an endless loop.
-			//&& minesweeperBoard.getCellsOfGivenCellType(CellType.UNPROBED).size() != 0) {
+			//&& minesweeperBoard.getSquaresOfGivenSquareType(SquareType.UNPROBED).size() != 0) {
 			aiMove(KB);
 
 			frame.paint(frame.getGraphics());
@@ -718,36 +718,36 @@ public class MinesweeperGUI {
 	// Gets called after the human player makes a move.
 	// It makes a random or logical AI move, depending on the Knowledge Base.
 	public static void aiMove(CNFClause KB) {
-		Cell cellToProbeOrFlag = new Cell();
+		Square squareToProbeOrFlag = new Square();
 		// If there are mines left on the board and it's not the first turn, run the CNF AI algorithm.
 		if (minesweeperBoard.getTurn() > 1) {
-			cellToProbeOrFlag = minesweeperBoard.getCellToProbeOrFlag(KB, gameParameters.getAiType());
+			squareToProbeOrFlag = minesweeperBoard.getSquareToProbeOrFlag(KB, gameParameters.getAiType());
 		}
 
 		int row = -1, column = -1;
-		if (cellToProbeOrFlag.getCellType() != CellType.NULL) {
-			row = cellToProbeOrFlag.getRow();
-			column = cellToProbeOrFlag.getColumn();
+		if (squareToProbeOrFlag.getSquareType() != SquareType.NULL) {
+			row = squareToProbeOrFlag.getRow();
+			column = squareToProbeOrFlag.getColumn();
 		}
 
-		if (cellToProbeOrFlag.getCellType() == CellType.NULL) {
-			List<Cell> unprobedCellsWithLowestMineProbs = minesweeperBoard.getUnprobedCellsWithLowestMineProbs();
+		if (squareToProbeOrFlag.getSquareType() == SquareType.NULL) {
+			List<Square> unprobedSquaresWithLowestMineProbs = minesweeperBoard.getUnprobedSquaresWithLowestMineProbs();
 
 			Random r = new Random();
-			int randomNumber = r.nextInt(unprobedCellsWithLowestMineProbs.size());
+			int randomNumber = r.nextInt(unprobedSquaresWithLowestMineProbs.size());
 
-			Cell cellToProbe = unprobedCellsWithLowestMineProbs.get(randomNumber);
-			row = cellToProbe.getRow();
-			column = cellToProbe.getColumn();
+			Square squareToProbe = unprobedSquaresWithLowestMineProbs.get(randomNumber);
+			row = squareToProbe.getRow();
+			column = squareToProbe.getColumn();
 
-			System.out.println("Probing a random cell, row: " + row + ", column: " + column);
+			System.out.println("Probing a random square, row: " + row + ", column: " + column);
 			System.out.println("mine probability: " + minesweeperBoard.getMineProbabilities()[row][column]);
-			probeCell(cellToProbe.getRow(), cellToProbe.getColumn());
-		} else if (cellToProbeOrFlag.getCellType() == CellType.PROBED) {
-			System.out.println("Probing a safe cell, row: " + row + ", column: " + column);
-			probeCell(row, column);
-		} else if (cellToProbeOrFlag.getCellType() == CellType.FLAGGED) {
-			System.out.println("Flagging a cell, row: " + row + ", column: " + column);
+			probeSquare(squareToProbe.getRow(), squareToProbe.getColumn());
+		} else if (squareToProbeOrFlag.getSquareType() == SquareType.PROBED) {
+			System.out.println("Probing a safe square, row: " + row + ", column: " + column);
+			probeSquare(row, column);
+		} else if (squareToProbeOrFlag.getSquareType() == SquareType.FLAGGED) {
+			System.out.println("Flagging a square, row: " + row + ", column: " + column);
 			placeFlag(row, column);
 		}
 
@@ -757,17 +757,17 @@ public class MinesweeperGUI {
 
 		// Print the Knowledge Base (KB).
         /*
-        System.out.println("KB.getSubclauses().size(): " + KB.getSubclauses().size());
-    	for (int i = 0; i < KB.getSubclauses().size(); i++) {
-    		KB.getSubclauses().get(i).print();
+        System.out.println("KB.getSubClauses().size(): " + KB.getSubClauses().size());
+    	for (int i = 0; i < KB.getSubClauses().size(); i++) {
+    		KB.getSubClauses().get(i).print();
         }
         */
 
 	}
 
-	// It probes and displays the cell with the given coordinates, on the Minesweeper board.
-	public static void probeCell(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() != CellType.UNPROBED) {
+	// It probes and displays the square with the given coordinates, on the Minesweeper board.
+	public static void probeSquare(int row, int column) {
+		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.UNPROBED) {
 			return;
 		}
 
@@ -781,7 +781,7 @@ public class MinesweeperGUI {
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
-		Move move = new Move(row, column, CellType.PROBED);
+		Move move = new Move(row, column, SquareType.PROBED);
 		minesweeperBoard.makeMove(move);
 
 		redoMinesweeperBoards.clear();
@@ -793,13 +793,13 @@ public class MinesweeperGUI {
 
 		button.setBackground(GuiConstants.PROBED_CELL_COLOR);
 
-		if (minesweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.OPEN) {
-			minesweeperBoard.probeOpenNeighborCells(row, column);
-			drawProbedCells();
-		} else if (minesweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.NUMBER) {
+		if (minesweeperBoard.getGameBoard()[row][column].getSquareContent() == SquareContent.OPEN) {
+			minesweeperBoard.probeOpenNeighborSquares(row, column);
+			drawProbedSquares();
+		} else if (minesweeperBoard.getGameBoard()[row][column].getSquareContent() == SquareContent.NUMBER) {
 			String imagePath = getNumberImagePath(minesweeperBoard.getGameBoard()[row][column].getValue());
 			drawImageOnButton(button, imagePath);
-		} else if (minesweeperBoard.getGameBoard()[row][column].getCellContent() == CellContent.MINE) {
+		} else if (minesweeperBoard.getGameBoard()[row][column].getSquareContent() == SquareContent.MINE) {
 			minesweeperBoard.setLandedOnMine(true);
 			drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
 
@@ -807,7 +807,7 @@ public class MinesweeperGUI {
 				frame.paint(frame.getGraphics());
 			}
 
-			probeAllCells();
+			probeAllSquares();
 			if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
 				gameOver(HUMAN_LANDED_ON_MINE_MESSAGE, "Game Over");
 			} else {
@@ -832,9 +832,9 @@ public class MinesweeperGUI {
 	}
 
 
-	// Places a flag on the cell.
+	// Places a flag on the square.
 	public static void placeFlag(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() != CellType.UNPROBED) {
+		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.UNPROBED) {
 			return;
 		}
 
@@ -854,7 +854,7 @@ public class MinesweeperGUI {
 
 		drawImageOnButton(button, GuiConstants.FLAG_IMG_PATH);
 
-		Move move = new Move(row, column, CellType.FLAGGED);
+		Move move = new Move(row, column, SquareType.FLAGGED);
 		minesweeperBoard.makeMove(move);
 
 		redoMinesweeperBoards.clear();
@@ -877,9 +877,9 @@ public class MinesweeperGUI {
 	}
 
 
-	// Places a question mark on the cell.
+	// Places a question mark on the square.
 	public static void placeQuestionMark(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() != CellType.FLAGGED) {
+		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.FLAGGED) {
 			return;
 		}
 
@@ -900,7 +900,7 @@ public class MinesweeperGUI {
 
 		drawImageOnButton(button, GuiConstants.QUESTION_MARK_IMG_PATH);
 
-		Move move = new Move(row, column, CellType.QUESTION_MARK);
+		Move move = new Move(row, column, SquareType.QUESTION_MARK);
 		minesweeperBoard.makeMove(move);
 
 		redoMinesweeperBoards.clear();
@@ -914,9 +914,9 @@ public class MinesweeperGUI {
 	}
 
 
-	// Makes the cell UNPROBED.
-	public static void clearCell(int row, int column) {
-		if (minesweeperBoard.getGameBoard()[row][column].getCellType() != CellType.QUESTION_MARK) {
+	// Makes the square UNPROBED.
+	public static void clearSquare(int row, int column) {
+		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.QUESTION_MARK) {
 			return;
 		}
 
@@ -935,10 +935,10 @@ public class MinesweeperGUI {
 		button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
 		ImageIcon icon = new ImageIcon(new BufferedImage(
-				gameParameters.getCellPixelSize(), gameParameters.getCellPixelSize(), BufferedImage.TYPE_INT_ARGB));
+				gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), BufferedImage.TYPE_INT_ARGB));
 		button.setIcon(icon);
 
-		Move move = new Move(row, column, CellType.UNPROBED);
+		Move move = new Move(row, column, SquareType.UNPROBED);
 		minesweeperBoard.makeMove(move);
 
 		redoMinesweeperBoards.clear();
@@ -986,15 +986,15 @@ public class MinesweeperGUI {
 	}
 
 
-	private static void drawProbedCells() {
+	private static void drawProbedSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
 				JButton button = minesweeperBoardSquares[i][j];
 
-				if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED) {
+				if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.PROBED) {
 					button.setBackground(GuiConstants.PROBED_CELL_COLOR);
 
-					if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
+					if (minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.NUMBER) {
 						String imagePath = getNumberImagePath(minesweeperBoard.getGameBoard()[i][j].getValue());
 						drawImageOnButton(button, imagePath);
 					}
@@ -1004,17 +1004,17 @@ public class MinesweeperGUI {
 	}
 
 
-	private static void redrawCells() {
+	private static void redrawSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
 				JButton button = minesweeperBoardSquares[i][j];
 
-				if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.PROBED) {
+				if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.PROBED) {
 					button.setBackground(GuiConstants.PROBED_CELL_COLOR);
 
-					if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
+					if (minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.MINE) {
 						drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
-					} else if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
+					} else if (minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.NUMBER) {
 						String imagePath = getNumberImagePath(minesweeperBoard.getGameBoard()[i][j].getValue());
 						drawImageOnButton(button, imagePath);
 					}
@@ -1022,13 +1022,13 @@ public class MinesweeperGUI {
 				} else {
 					button.setBackground(GuiConstants.UNPROBED_CELL_COLOR);
 
-					if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.UNPROBED) {
+					if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.UNPROBED) {
 						ImageIcon icon = new ImageIcon(new BufferedImage(
-								gameParameters.getCellPixelSize(), gameParameters.getCellPixelSize(), BufferedImage.TYPE_INT_ARGB));
+								gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), BufferedImage.TYPE_INT_ARGB));
 						button.setIcon(icon);
-					} else if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.FLAGGED) {
+					} else if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.FLAGGED) {
 						drawImageOnButton(button, GuiConstants.FLAG_IMG_PATH);
-					} else if (minesweeperBoard.getGameBoard()[i][j].getCellType() == CellType.QUESTION_MARK) {
+					} else if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.QUESTION_MARK) {
 						drawImageOnButton(button, GuiConstants.QUESTION_MARK_IMG_PATH);
 					}
 				}
@@ -1048,26 +1048,26 @@ public class MinesweeperGUI {
 	}
 
 
-	private static void probeAllCells() {
+	private static void probeAllSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
 				JButton button = minesweeperBoardSquares[i][j];
 
-				if (minesweeperBoard.getGameBoard()[i][j].getCellType() != CellType.PROBED
-						|| minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
+				if (minesweeperBoard.getGameBoard()[i][j].getSquareType() != SquareType.PROBED
+						|| minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.MINE) {
 
-					minesweeperBoard.getGameBoard()[i][j].setCellType(CellType.PROBED);
+					minesweeperBoard.getGameBoard()[i][j].setSquareType(SquareType.PROBED);
 					button.setBackground(GuiConstants.PROBED_CELL_COLOR);
 
-					if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.NUMBER) {
+					if (minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.NUMBER) {
 						String imagePath = getNumberImagePath(minesweeperBoard.getGameBoard()[i][j].getValue());
 						drawImageOnButton(button, imagePath);
-					} else if (minesweeperBoard.getGameBoard()[i][j].getCellContent() == CellContent.MINE) {
+					} else if (minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.MINE) {
 						drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
 					}
 
-					// Draw every probed cell, immediately when it's probed,
-					// instead of waiting for all the cells to be probed and then draw the board.
+					// Draw every probed square, immediately when it's probed,
+					// instead of waiting for all the squares to be probed and then draw the board.
 					/*
 					if (gameParameters.getPlayerType() != PlayerType.HUMAN) {
 						frame.paint(frame.getGraphics());
@@ -1086,7 +1086,7 @@ public class MinesweeperGUI {
 		double height = img.getHeight();
 
 		Image dImg = img.getScaledInstance(
-				(int) (width / (height / gameParameters.getCellPixelSize())), gameParameters.getCellPixelSize(), Image.SCALE_SMOOTH);
+				(int) (width / (height / gameParameters.getSquarePixelSize())), gameParameters.getSquarePixelSize(), Image.SCALE_SMOOTH);
 
 		return new ImageIcon(dImg);
 	}

@@ -19,8 +19,8 @@ public class SettingsWindow extends JFrame {
 	public static int height = 460;
 
 	private final JComboBox<String> gui_style_drop_down;
-	// private final JComboBox<String> cell_color_drop_down;
-	// private final JComboBox<String> probed_cell_color_drop_down;
+	// private final JComboBox<String> square_color_drop_down;
+	// private final JComboBox<String> probed_square_color_drop_down;
 	private final JCheckBox enable_sounds_check_box;
 	private final JComboBox<String> player_type_drop_down;
 	private final JComboBox<String> ai_type_drop_down;
@@ -67,8 +67,8 @@ public class SettingsWindow extends JFrame {
 		JLabel enableSoundsLabel = new JLabel("Sounds");
 		JLabel playerTypeLabel = new JLabel("Player type");
 		JLabel aiTypeLabel = new JLabel("AI type");
-		// JLabel cellColorLabel = new JLabel("Cell color");
-		// JLabel probedCellColorLabel = new JLabel("Probed cell color");
+		// JLabel squareColorLabel = new JLabel("Square color");
+		// JLabel probedSquareColorLabel = new JLabel("Probed square color");
 		JLabel numOfRowsLabel = new JLabel("Number of rows");
 		JLabel numOfColumnsLabel = new JLabel("Number of columns");
 		JLabel numOfMinesLabel = new JLabel("Number of mines");
@@ -81,8 +81,8 @@ public class SettingsWindow extends JFrame {
 		add(enableSoundsLabel);
 		add(playerTypeLabel);
 		add(aiTypeLabel);
-		// add(cellColorLabel);
-		// add(probedCellColorLabel);
+		// add(squareColorLabel);
+		// add(probedSquareColorLabel);
 		add(numOfRowsLabel);
 		add(numOfColumnsLabel);
 		add(numOfMinesLabel);
@@ -134,18 +134,18 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 
 		/*----------*/
-		// cell_color_drop_down = new JComboBox<String>();
-		// cell_color_drop_down.addItem("Dark Green");
-		// cell_color_drop_down.addItem("Black");
-		// cell_color_drop_down.addItem("Dark Gray");
-		// cell_color_drop_down.addItem("Gray");
+		// square_color_drop_down = new JComboBox<String>();
+		// square_color_drop_down.addItem("Dark Green");
+		// square_color_drop_down.addItem("Black");
+		// square_color_drop_down.addItem("Dark Gray");
+		// square_color_drop_down.addItem("Gray");
 		/*----------*/
 
 		/*----------*/
-		// probed_cell_color_drop_down = new JComboBox<String>();
-		// probed_cell_color_drop_down.addItem("White");
-		// probed_cell_color_drop_down.addItem("Light Gray");
-		// probed_cell_color_drop_down.addItem("Pink");
+		// probed_square_color_drop_down = new JComboBox<String>();
+		// probed_square_color_drop_down.addItem("White");
+		// probed_square_color_drop_down.addItem("Light Gray");
+		// probed_square_color_drop_down.addItem("Pink");
 		/*----------*/
 
 		/*----------*/
@@ -166,8 +166,8 @@ public class SettingsWindow extends JFrame {
 		add(enable_sounds_check_box);
 		add(player_type_drop_down);
 		add(ai_type_drop_down);
-		// add(cell_color_drop_down);
-		// add(probed_cell_color_drop_down);
+		// add(square_color_drop_down);
+		// add(probed_square_color_drop_down);
 		add(num_of_rows_spinner);
 		add(num_of_columns_spinner);
 		add(num_of_mines_spinner);
@@ -180,8 +180,8 @@ public class SettingsWindow extends JFrame {
 		enableSoundsLabel.setBounds(25, 60, 205, 25);
 		playerTypeLabel.setBounds(25, 95, 205, 25);
 		aiTypeLabel.setBounds(25, 130, 205, 25);
-		// cellColorLabel.setBounds(25, 165, 205, 25);
-		// probedCellColorLabel.setBounds(205, 165, 205, 25);
+		// squareColorLabel.setBounds(25, 165, 205, 25);
+		// probedSquareColorLabel.setBounds(205, 165, 205, 25);
 		numOfRowsLabel.setBounds(25, 165, 235, 25);
 		numOfColumnsLabel.setBounds(25, 205, 205, 25);
 		numOfMinesLabel.setBounds(25, 235, 205, 25);
@@ -194,8 +194,8 @@ public class SettingsWindow extends JFrame {
 		enable_sounds_check_box.setBounds(225, 60, 180, 25);
 		player_type_drop_down.setBounds(225, 95, 180, 25);
 		ai_type_drop_down.setBounds(225, 130, 180, 25);
-		// cell_color_drop_down.setBounds(225, 165, 180, 20);
-		// probed_cell_color_drop_down.setBounds(225, 200, 180, 25);
+		// square_color_drop_down.setBounds(225, 165, 180, 20);
+		// probed_square_color_drop_down.setBounds(225, 200, 180, 25);
 		num_of_rows_spinner.setBounds(225, 165, 180, 25);
 		num_of_columns_spinner.setBounds(225, 200, 180, 25);
 		num_of_mines_spinner.setBounds(225, 235, 180, 25);
@@ -237,13 +237,13 @@ public class SettingsWindow extends JFrame {
 					numOfMines = Math.min(numOfMines, numOfRows * numOfColumns);
 					boolean enableTimeLimit = enable_time_limit_check_box.isSelected();
 					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
-					int cellPixelSize = (GuiConstants.SCREEN_SIZE.getHeight() >= 1080)
+					int squarePixelSize = (GuiConstants.SCREEN_SIZE.getHeight() >= 1080)
 							? GuiConstants.BIG_SCREEN_CELL_PIXEL_SIZE : GuiConstants.SMALL_SCREEN_CELL_PIXEL_SIZE;
-					cellPixelSize = (numOfRows <= 12 || numOfColumns <= 12) ? cellPixelSize : GuiConstants.SMALL_CELL_PIXEL_SIZE;
+					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12) ? squarePixelSize : GuiConstants.SMALL_CELL_PIXEL_SIZE;
 
 					// Change game parameters based on the settings.
 					MinesweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds,
-							playerType, aiType, numOfRows, numOfColumns, numOfMines, enableTimeLimit, gameOverSeconds, cellPixelSize);
+							playerType, aiType, numOfRows, numOfColumns, numOfMines, enableTimeLimit, gameOverSeconds, squarePixelSize);
 
 					JOptionPane.showMessageDialog(MinesweeperGUI.frame,
 							"Game settings have been changed.\nThe changes will be applied in the next new game.",

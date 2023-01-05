@@ -1,6 +1,6 @@
 package com.chriskormaris.myminesweeper.api.board;
 
-import com.chriskormaris.myminesweeper.api.enumeration.CellType;
+import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 
 /* A class describing a move in the board
  * Every produced child corresponds to a move
@@ -10,22 +10,22 @@ public class Move {
 
 	private int row;
 	private int column;
-	private CellType cellType;
+	private SquareType squareType;
 
 	public Move() {
 
 	}
 
-	public Move(int row, int column, CellType cellType) {
+	public Move(int row, int column, SquareType squareType) {
 		this.row = row;
 		this.column = column;
-		this.cellType = cellType;
+		this.squareType = squareType;
 	}
 
 	public Move(Move otherMove) {
 		this.row = otherMove.getRow();
 		this.column = otherMove.getColumn();
-		this.cellType = otherMove.getCellType();
+		this.squareType = otherMove.getSquareType();
 	}
 
 	public int getRow() {
@@ -44,17 +44,17 @@ public class Move {
 		this.column = column;
 	}
 
-	public CellType getCellType() {
-		return cellType;
+	public SquareType getSquareType() {
+		return squareType;
 	}
 
-	public void setCellType(CellType cellType) {
-		this.cellType = cellType;
+	public void setSquareType(SquareType squareType) {
+		this.squareType = squareType;
 	}
 
 	@Override
 	public String toString() {
-		return "row: " + row + ", column: " + column + ", cellType: " + cellType;
+		return "row: " + row + ", column: " + column + ", squareType: " + squareType;
 	}
 
 }

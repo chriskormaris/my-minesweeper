@@ -18,7 +18,7 @@ public class PLResolutionAIBigBoardTest {
 
 		MinesweeperGUI.newGameParameters.setNumOfRows(16);
 		MinesweeperGUI.newGameParameters.setNumOfColumns(30);
-		MinesweeperGUI.newGameParameters.setCellPixelSize(GuiConstants.SMALL_CELL_PIXEL_SIZE);
+		MinesweeperGUI.newGameParameters.setSquarePixelSize(GuiConstants.SMALL_CELL_PIXEL_SIZE);
 		MinesweeperGUI.newGameParameters.setNumOfMines(50);
 		MinesweeperGUI.newGameParameters.setPlayerType(PlayerType.CNF_AI);
 		MinesweeperGUI.newGameParameters.setAiType(AiType.PL_RESOLUTION_AI);

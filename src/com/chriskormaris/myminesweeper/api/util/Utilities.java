@@ -1,6 +1,6 @@
 package com.chriskormaris.myminesweeper.api.util;
 
-import com.chriskormaris.myminesweeper.api.board.Cell;
+import com.chriskormaris.myminesweeper.api.board.Square;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -36,20 +36,20 @@ public class Utilities {
 	}
 	*/
 
-	public static Cell[][] copyGameBoard(Cell[][] otherGameBoard) {
+	public static Square[][] copyGameBoard(Square[][] otherGameBoard) {
 		int n1 = otherGameBoard.length;
 		int n2 = otherGameBoard[0].length;
 
-		Cell[][] newGameBoard = new Cell[n1][n2];
+		Square[][] newGameBoard = new Square[n1][n2];
 		for (int i = 0; i < n1; i++) {
 			for (int j = 0; j < n2; j++) {
-				newGameBoard[i][j] = new Cell(otherGameBoard[i][j]);
+				newGameBoard[i][j] = new Square(otherGameBoard[i][j]);
 			}
 		}
 		return newGameBoard;
 	}
 
-	public static boolean checkEqualGameBoards(Cell[][] gameBoard, Cell[][] otherGameBoard) {
+	public static boolean checkEqualGameBoards(Square[][] gameBoard, Square[][] otherGameBoard) {
 		int n1 = gameBoard.length;
 		int n2 = gameBoard[0].length;
 

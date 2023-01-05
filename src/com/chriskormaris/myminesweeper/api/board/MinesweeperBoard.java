@@ -5,9 +5,9 @@ import com.chriskormaris.myminesweeper.api.ai.CNFSubClause;
 import com.chriskormaris.myminesweeper.api.ai.Literal;
 import com.chriskormaris.myminesweeper.api.ai.PLResolution;
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
-import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
-import com.chriskormaris.myminesweeper.api.enumeration.CellType;
 import com.chriskormaris.myminesweeper.api.enumeration.ResolutionResult;
+import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
+import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 import com.chriskormaris.myminesweeper.api.util.Constants;
 import com.chriskormaris.myminesweeper.api.util.Utilities;
 
@@ -44,7 +44,7 @@ public class MinesweeperBoard {
 	 * 9 |(9,0)|(9,1)|(9,2)|(9,3)|(9,4)|(9,5)|(9,6)|(9,7)|(9,8)|(9,9)| 9
 	 *   -------------------------------------------------------------
 	 *      0     1     2     3     4     5     6     7     8     9 */
-	/* The Minesweeper's cell numbers for a 10x10 gameBoard:
+	/* The Minesweeper's square numbers for a 10x10 gameBoard:
 	 *     0   1   2   3   4   5   6   7   8     9
 	 *   _________________________________________
 	 * 0 | 0| 1| 2| 3| 4| 5| 6| 7| 8| 9| 0
@@ -59,7 +59,7 @@ public class MinesweeperBoard {
 	 * 9 |90|91|92|93|94|95|96|97|98|99| 9
 	 *   -----------------------------------------
 	 *     0   1   2   3   4   5   6   7   8   9 */
-	private Cell[][] gameBoard;
+	private Square[][] gameBoard;
 
 	private int numOfRemainingFlags;
 
@@ -88,12 +88,12 @@ public class MinesweeperBoard {
 
 		lastMove = new Move();
 
-		gameBoard = new Cell[numOfRows][numOfColumns];
+		gameBoard = new Square[numOfRows][numOfColumns];
 		mineProbabilities = new double[numOfRows][numOfColumns];
 
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				gameBoard[i][j] = new Cell(i, j, CellContent.OPEN, 0, CellType.UNPROBED);
+				gameBoard[i][j] = new Square(i, j, SquareContent.OPEN, 0, SquareType.UNPROBED);
 				mineProbabilities[i][j] = (double) numOfMines / (numOfRows * numOfColumns);
 			}
 		}
@@ -109,25 +109,25 @@ public class MinesweeperBoard {
 				int mineIndex = indices.get(i);
 				int row = mineIndex / numOfColumns;
 				int column = mineIndex % numOfColumns;
-				gameBoard[row][column] = new Cell(row, column, CellContent.MINE, -1, CellType.UNPROBED);
+				gameBoard[row][column] = new Square(row, column, SquareContent.MINE, -1, SquareType.UNPROBED);
 			} catch (ArrayIndexOutOfBoundsException e) {
 				e.printStackTrace();
 			}
 		}
 
-		// Make the Cell (1,1) have 8 neighbor mines.
+		// Make the Square (1,1) have 8 neighbor mines.
         /*
-    	gameBoard[0][0] = new Cell(0, 0, CellContent.MINE, -1, CellType.UNPROBED);
-    	gameBoard[0][1] = new Cell(0, 1, CellContent.MINE, -1, CellType.UNPROBED);
-    	gameBoard[0][2] = new Cell(0, 2, CellContent.MINE, -1, CellType.UNPROBED);
-    	gameBoard[1][0] = new Cell(1, 0, CellContent.MINE, -1, CellType.UNPROBED);
-    	gameBoard[1][2] = new Cell(1, 2, CellContent.MINE, -1, CellType.UNPROBED);
-    	gameBoard[2][0] = new Cell(2, 0, CellContent.MINE, -1, CellType.UNPROBED);
-    	gameBoard[2][1] = new Cell(2, 1, CellContent.MINE, -1, CellType.UNPROBED);
-    	gameBoard[2][2] = new Cell(2, 2, CellContent.MINE, -1, CellType.UNPROBED);
+    	gameBoard[0][0] = new Square(0, 0, SquareContent.MINE, -1, SquareType.UNPROBED);
+    	gameBoard[0][1] = new Square(0, 1, SquareContent.MINE, -1, SquareType.UNPROBED);
+    	gameBoard[0][2] = new Square(0, 2, SquareContent.MINE, -1, SquareType.UNPROBED);
+    	gameBoard[1][0] = new Square(1, 0, SquareContent.MINE, -1, SquareType.UNPROBED);
+    	gameBoard[1][2] = new Square(1, 2, SquareContent.MINE, -1, SquareType.UNPROBED);
+    	gameBoard[2][0] = new Square(2, 0, SquareContent.MINE, -1, SquareType.UNPROBED);
+    	gameBoard[2][1] = new Square(2, 1, SquareContent.MINE, -1, SquareType.UNPROBED);
+    	gameBoard[2][2] = new Square(2, 2, SquareContent.MINE, -1, SquareType.UNPROBED);
 		*/
 
-		// Add numbers to the cells that have neighbor mines.
+		// Add numbers to the squares that have neighbor mines.
 		addNumbers();
 
 		numOfRemainingFlags = numOfMines;
@@ -150,12 +150,12 @@ public class MinesweeperBoard {
 		int n1 = otherBoard.getGameBoard().length;
 		int n2 = otherBoard.getGameBoard()[0].length;
 
-		gameBoard = new Cell[n1][n2];
+		gameBoard = new Square[n1][n2];
 		mineProbabilities = new double[n1][n2];
 
 		for (int i = 0; i < n1; i++) {
 			for (int j = 0; j < n2; j++) {
-				this.gameBoard[i][j] = new Cell(otherBoard.getGameBoard()[i][j]);
+				this.gameBoard[i][j] = new Square(otherBoard.getGameBoard()[i][j]);
 				this.mineProbabilities[i][j] = otherBoard.getMineProbabilities()[i][j];
 			}
 		}
@@ -168,11 +168,11 @@ public class MinesweeperBoard {
 	}
 
 	// It prints the Minesweeper board on the console.
-	public static void printMinesweeperBoard(Cell[][] gameBoard) {
+	public static void printMinesweeperBoard(Square[][] gameBoard) {
 		System.out.println(getMinesweeperBoardString(gameBoard));
 	}
 
-	public static String getMinesweeperBoardString(Cell[][] gameBoard) {
+	public static String getMinesweeperBoardString(Square[][] gameBoard) {
 		int n1 = gameBoard.length;
 		int n2 = gameBoard[0].length;
 
@@ -206,10 +206,10 @@ public class MinesweeperBoard {
 	public void addNumbers() {
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				List<Cell> neighborMineCell = getNeighborsOfGivenCellContent(gameBoard[i][j], CellContent.MINE);
-				int numOfNeighborMines = neighborMineCell.size();
-				if (numOfNeighborMines > 0 && gameBoard[i][j].getCellContent() != CellContent.MINE) {
-					gameBoard[i][j].setCellContent(CellContent.NUMBER);
+				List<Square> neighborMineSquare = getNeighborsOfGivenSquareContent(gameBoard[i][j], SquareContent.MINE);
+				int numOfNeighborMines = neighborMineSquare.size();
+				if (numOfNeighborMines > 0 && gameBoard[i][j].getSquareContent() != SquareContent.MINE) {
+					gameBoard[i][j].setSquareContent(SquareContent.NUMBER);
 					gameBoard[i][j].setValue(numOfNeighborMines);
 				}
 			}
@@ -220,19 +220,19 @@ public class MinesweeperBoard {
 	public void makeMove(Move move) {
 		lastMove = new Move(move);
 
-		gameBoard[move.getRow()][move.getColumn()].setCellType(move.getCellType());
+		gameBoard[move.getRow()][move.getColumn()].setSquareType(move.getSquareType());
 
-		if (move.getCellType() == CellType.FLAGGED || move.getCellType() == CellType.QUESTION_MARK) {
-			numOfRemainingFlags = numOfMines - countNumberOfCellsOfGivenType(CellType.FLAGGED);
+		if (move.getSquareType() == SquareType.FLAGGED || move.getSquareType() == SquareType.QUESTION_MARK) {
+			numOfRemainingFlags = numOfMines - countNumberOfSquaresOfGivenType(SquareType.FLAGGED);
 		}
 
 		turn++;
 	}
 
-	// It gets called after the "probeCell" method, of the class "MinesweeperGUI".
-	public void probeOpenNeighborCells(int row, int column) {
-		if (gameBoard[row][column].getCellContent() != CellContent.OPEN
-				&& gameBoard[row][column].getCellType() == CellType.PROBED) {
+	// It gets called after the "probeSquare" method, of the class "MinesweeperGUI".
+	public void probeOpenNeighborSquares(int row, int column) {
+		if (gameBoard[row][column].getSquareContent() != SquareContent.OPEN
+				&& gameBoard[row][column].getSquareType() == SquareType.PROBED) {
 			return;
 		}
 
@@ -241,11 +241,11 @@ public class MinesweeperBoard {
 
 		int i = row;
 		int j = column;
-		while (j > 0 && gameBoard[i][j].getCellContent() == CellContent.OPEN) {
+		while (j > 0 && gameBoard[i][j].getSquareContent() == SquareContent.OPEN) {
 			j--;
-			if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
-				gameBoard[i][j].setCellType(CellType.PROBED);
-				probeOpenNeighborCells(i, j);
+			if (gameBoard[i][j].getSquareType() == SquareType.UNPROBED) {
+				gameBoard[i][j].setSquareType(SquareType.PROBED);
+				probeOpenNeighborSquares(i, j);
 			} else {
 				break;
 			}
@@ -253,11 +253,11 @@ public class MinesweeperBoard {
 
 		i = row;
 		j = column;
-		while (j < n2 - 1 && gameBoard[i][j].getCellContent() == CellContent.OPEN) {
+		while (j < n2 - 1 && gameBoard[i][j].getSquareContent() == SquareContent.OPEN) {
 			j++;
-			if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
-				gameBoard[i][j].setCellType(CellType.PROBED);
-				probeOpenNeighborCells(i, j);
+			if (gameBoard[i][j].getSquareType() == SquareType.UNPROBED) {
+				gameBoard[i][j].setSquareType(SquareType.PROBED);
+				probeOpenNeighborSquares(i, j);
 			} else {
 				break;
 			}
@@ -265,11 +265,11 @@ public class MinesweeperBoard {
 
 		i = row;
 		j = column;
-		while (i > 0 && gameBoard[i][j].getCellContent() == CellContent.OPEN) {
+		while (i > 0 && gameBoard[i][j].getSquareContent() == SquareContent.OPEN) {
 			i--;
-			if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
-				gameBoard[i][j].setCellType(CellType.PROBED);
-				probeOpenNeighborCells(i, j);
+			if (gameBoard[i][j].getSquareType() == SquareType.UNPROBED) {
+				gameBoard[i][j].setSquareType(SquareType.PROBED);
+				probeOpenNeighborSquares(i, j);
 			} else {
 				break;
 			}
@@ -277,11 +277,11 @@ public class MinesweeperBoard {
 
 		i = row;
 		j = column;
-		while (i < n1 - 1 && gameBoard[i][j].getCellContent() == CellContent.OPEN) {
+		while (i < n1 - 1 && gameBoard[i][j].getSquareContent() == SquareContent.OPEN) {
 			i++;
-			if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
-				gameBoard[i][j].setCellType(CellType.PROBED);
-				probeOpenNeighborCells(i, j);
+			if (gameBoard[i][j].getSquareType() == SquareType.UNPROBED) {
+				gameBoard[i][j].setSquareType(SquareType.PROBED);
+				probeOpenNeighborSquares(i, j);
 			} else {
 				break;
 			}
@@ -289,12 +289,12 @@ public class MinesweeperBoard {
 
 		i = row;
 		j = column;
-		while (i > 0 && j > 0 && gameBoard[i][j].getCellContent() == CellContent.OPEN) {
+		while (i > 0 && j > 0 && gameBoard[i][j].getSquareContent() == SquareContent.OPEN) {
 			i--;
 			j--;
-			if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
-				gameBoard[i][j].setCellType(CellType.PROBED);
-				probeOpenNeighborCells(i, j);
+			if (gameBoard[i][j].getSquareType() == SquareType.UNPROBED) {
+				gameBoard[i][j].setSquareType(SquareType.PROBED);
+				probeOpenNeighborSquares(i, j);
 			} else {
 				break;
 			}
@@ -302,12 +302,12 @@ public class MinesweeperBoard {
 
 		i = row;
 		j = column;
-		while (i < n1 - 1 && j > 0 && gameBoard[i][j].getCellContent() == CellContent.OPEN) {
+		while (i < n1 - 1 && j > 0 && gameBoard[i][j].getSquareContent() == SquareContent.OPEN) {
 			i++;
 			j--;
-			if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
-				gameBoard[i][j].setCellType(CellType.PROBED);
-				probeOpenNeighborCells(i, j);
+			if (gameBoard[i][j].getSquareType() == SquareType.UNPROBED) {
+				gameBoard[i][j].setSquareType(SquareType.PROBED);
+				probeOpenNeighborSquares(i, j);
 			} else {
 				break;
 			}
@@ -315,12 +315,12 @@ public class MinesweeperBoard {
 
 		i = row;
 		j = column;
-		while (i > 0 && j < n2 - 1 && gameBoard[i][j].getCellContent() == CellContent.OPEN) {
+		while (i > 0 && j < n2 - 1 && gameBoard[i][j].getSquareContent() == SquareContent.OPEN) {
 			i--;
 			j++;
-			if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
-				gameBoard[i][j].setCellType(CellType.PROBED);
-				probeOpenNeighborCells(i, j);
+			if (gameBoard[i][j].getSquareType() == SquareType.UNPROBED) {
+				gameBoard[i][j].setSquareType(SquareType.PROBED);
+				probeOpenNeighborSquares(i, j);
 			} else {
 				break;
 			}
@@ -328,12 +328,12 @@ public class MinesweeperBoard {
 
 		i = row;
 		j = column;
-		while (i < n1 - 1 && j < n2 - 1 && gameBoard[i][j].getCellContent() == CellContent.OPEN) {
+		while (i < n1 - 1 && j < n2 - 1 && gameBoard[i][j].getSquareContent() == SquareContent.OPEN) {
 			i++;
 			j++;
-			if (gameBoard[i][j].getCellType() == CellType.UNPROBED) {
-				gameBoard[i][j].setCellType(CellType.PROBED);
-				probeOpenNeighborCells(i, j);
+			if (gameBoard[i][j].getSquareType() == SquareType.UNPROBED) {
+				gameBoard[i][j].setSquareType(SquareType.PROBED);
+				probeOpenNeighborSquares(i, j);
 			} else {
 				break;
 			}
@@ -341,8 +341,8 @@ public class MinesweeperBoard {
 
 	}
 
-	// Check for mine cells or safe cells.
-	public Cell getCellToProbeOrFlag(CNFClause KB, AiType aiType) {
+	// Check for mine squares or safe squares.
+	public Square getSquareToProbeOrFlag(CNFClause KB, AiType aiType) {
 		// First, randomize the array indices.
 		List<Integer> is = new ArrayList<>();
 		for (int i = 0; i < getNumOfRows(); i++) {
@@ -363,41 +363,41 @@ public class MinesweeperBoard {
 				int number = Integer.parseInt(Xk.getName().replace("X", ""));
 				int i = number / numOfColumns;
 				int j = number % numOfColumns;
-				Cell currentCell = getGameBoard()[i][j];
-				if (currentCell.getCellType() == CellType.UNPROBED) {
+				Square currentSquare = getGameBoard()[i][j];
+				if (currentSquare.getSquareType() == SquareType.UNPROBED) {
 					// A mine certainly does not exist on (i, j).
 					if (Xk.isNegated()) {
 						// System.out.println("Extracted literal: notX" + number);
-						Cell cell = new Cell(currentCell);
-						cell.setCellType(CellType.PROBED);
-						return cell;
+						Square square = new Square(currentSquare);
+						square.setSquareType(SquareType.PROBED);
+						return square;
 						// A mine certainly exists on (i, j).
 					} else {
 						// System.out.println("Extracted literal: X" + number);
-						Cell cell = new Cell(currentCell);
-						cell.setCellType(CellType.FLAGGED);
-						return cell;
+						Square square = new Square(currentSquare);
+						square.setSquareType(SquareType.FLAGGED);
+						return square;
 					}
 				}
 			}
 		}
 
 		if (aiType == AiType.PL_RESOLUTION_AI) {
-			// Return an unprobed cell which is neighbour to a probed cell
-			Set<Cell> candidateCells = new HashSet<>();
+			// Return an unprobed square which is neighbour to a probed square
+			Set<Square> candidateSquares = new HashSet<>();
 			for (int i = 0; i < getNumOfRows(); i++) {
 				for (int j = 0; j < getNumOfColumns(); j++) {
-					Cell currentCell = getGameBoard()[i][j];
-					if (currentCell.getCellType() == CellType.PROBED) {
-						List<Cell> unprobedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.UNPROBED);
-						candidateCells.addAll(unprobedNeighborCells);
+					Square currentSquare = getGameBoard()[i][j];
+					if (currentSquare.getSquareType() == SquareType.PROBED) {
+						List<Square> unprobedNeighborSquares = getNeighborsOfGivenSquareType(currentSquare, SquareType.UNPROBED);
+						candidateSquares.addAll(unprobedNeighborSquares);
 					}
 				}
 			}
 
-			for (Cell candidateCell : candidateCells) {
-				int row = candidateCell.getRow();
-				int column = candidateCell.getColumn();
+			for (Square candidateSquare : candidateSquares) {
+				int row = candidateSquare.getRow();
+				int column = candidateSquare.getColumn();
 				int number = row * getNumOfColumns() + column;
 
 				// A mine certainly exists on (i, j).
@@ -423,14 +423,14 @@ public class MinesweeperBoard {
 
 					if (resolutionResult == ResolutionResult.LITERAL_X) {
 						System.out.println("Extracted literal with PL resolution: X" + number);
-						Cell cell = new Cell(getGameBoard()[row][column]);
-						cell.setCellType(CellType.FLAGGED);
-						return cell;
+						Square square = new Square(getGameBoard()[row][column]);
+						square.setSquareType(SquareType.FLAGGED);
+						return square;
 					} else if (resolutionResult == ResolutionResult.LITERAL_NOT_X) {
 						System.out.println("Extracted literal with PL resolution: notX" + number);
-						Cell cell = new Cell(getGameBoard()[row][column]);
-						cell.setCellType(CellType.PROBED);
-						return cell;
+						Square square = new Square(getGameBoard()[row][column]);
+						square.setSquareType(SquareType.PROBED);
+						return square;
 					}
 
 				}
@@ -438,79 +438,79 @@ public class MinesweeperBoard {
 
 		}
 
-		return new Cell();
+		return new Square();
 	}
 
 
-	// It constructs the CNF sub clauses that are produced from the new PROBED cells
+	// It constructs the CNF sub clauses that are produced from the new PROBED squares
 	// and add them to the Knowledge Base (KB) CNFClause.
-	// "Xk" is a literal that means that a mine certainly exists in the k-th cell.
-	// "notXk" is a literal that means that the k-th cell is certainly safe.
+	// "Xk" is a literal that means that a mine certainly exists in the k-th square.
+	// "notXk" is a literal that means that the k-th square is certainly safe.
 	public void constructKnowledgeBase(CNFClause KB, AiType aiType) {
 
 		/* Special cases. */
 
-		// If the remaining number of flags is 0, then all the rest UNPROBED cells are safe to probe.
+		// If the remaining number of flags is 0, then all the rest UNPROBED squares are safe to probe.
 		if (getNumOfRemainingFlags() == 0) {
-			List<Cell> unprobedCells = getAllCellsOfGivenType(CellType.UNPROBED);
-			for (Cell unprobedSafeCell : unprobedCells) {
+			List<Square> unprobedSquares = getAllSquaresOfGivenType(SquareType.UNPROBED);
+			for (Square unprobedSafeSquare : unprobedSquares) {
 				// System.out.println("Special Case (0 flags remaining)");
-				addCellLiteralToKB(KB, unprobedSafeCell, true);
+				addSquareLiteralToKB(KB, unprobedSafeSquare, true);
 			}
 			return;
 		}
-		// If the remaining number of flags is equal to the unprobed cells, then all the rest UNPROBED cells certainly contain a mine.
-		else if (getNumOfRemainingFlags() == countNumberOfCellsOfGivenType(CellType.UNPROBED)) {
-			List<Cell> unprobedCells = getAllCellsOfGivenType(CellType.UNPROBED);
-			for (Cell unprobedMineCell : unprobedCells) {
-				// System.out.println("Special Case (remaining flags are equal to the unprobed cells)");
-				addCellLiteralToKB(KB, unprobedMineCell, false);
+		// If the remaining number of flags is equal to the unprobed squares, then all the rest UNPROBED squares certainly contain a mine.
+		else if (getNumOfRemainingFlags() == countNumberOfSquaresOfGivenType(SquareType.UNPROBED)) {
+			List<Square> unprobedSquares = getAllSquaresOfGivenType(SquareType.UNPROBED);
+			for (Square unprobedMineSquare : unprobedSquares) {
+				// System.out.println("Special Case (remaining flags are equal to the unprobed squares)");
+				addSquareLiteralToKB(KB, unprobedMineSquare, false);
 			}
 			return;
 		}
 
 		// These variables are used when we have only 1 flag left, and we are not sure
-		// which cell to flag.
-		Cell commonNeighbor = null;
-		List<Cell> allUnprobedNeighborCells = new ArrayList<>();
-		List<Cell> previousUnprobedNeighborCells = new ArrayList<>();
+		// which square to flag.
+		Square commonNeighbor = null;
+		List<Square> allUnprobedNeighborSquares = new ArrayList<>();
+		List<Square> previousUnprobedNeighborSquares = new ArrayList<>();
 
 		for (int i = 0; i < getNumOfRows(); i++) {
 			for (int j = 0; j < getNumOfColumns(); j++) {
 				// System.out.println("Setting literals for i: " + i + ", j: " + j);
 
-				Cell currentCell = getGameBoard()[i][j];
+				Square currentSquare = getGameBoard()[i][j];
 
-				List<Cell> unprobedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.UNPROBED);
-				List<Cell> flaggedNeighborCells = getNeighborsOfGivenCellType(currentCell, CellType.FLAGGED);
+				List<Square> unprobedNeighborSquares = getNeighborsOfGivenSquareType(currentSquare, SquareType.UNPROBED);
+				List<Square> flaggedNeighborSquares = getNeighborsOfGivenSquareType(currentSquare, SquareType.FLAGGED);
 
-				// Check only the RPOBED cells that contain a number and that have UNPROBED neighbor cells.
-				if (unprobedNeighborCells.size() != 0
-						&& currentCell.getCellType() == CellType.PROBED
-						&& currentCell.getCellContent() == CellContent.NUMBER) {
+				// Check only the RPOBED squares that contain a number and that have UNPROBED neighbor squares.
+				if (unprobedNeighborSquares.size() != 0
+						&& currentSquare.getSquareType() == SquareType.PROBED
+						&& currentSquare.getSquareContent() == SquareContent.NUMBER) {
 
-					// If the remaining number of flags is 1 and we can't find for sure the cell to flag,
-					// we search for a common UNPROBED neighbor between the cells that have un-flagged mine neighbor cells.
-					if (currentCell.getCellContent() == CellContent.NUMBER && getNumOfRemainingFlags() == 1) {
+					// If the remaining number of flags is 1 and we can't find for sure the square to flag,
+					// we search for a common UNPROBED neighbor between the squares that have un-flagged mine neighbor squares.
+					if (currentSquare.getSquareContent() == SquareContent.NUMBER && getNumOfRemainingFlags() == 1) {
 						/* Special case. */
-						if (currentCell.getValue() != flaggedNeighborCells.size()) {
-							allUnprobedNeighborCells = Utilities.union(allUnprobedNeighborCells, unprobedNeighborCells);
+						if (currentSquare.getValue() != flaggedNeighborSquares.size()) {
+							allUnprobedNeighborSquares = Utilities.union(allUnprobedNeighborSquares, unprobedNeighborSquares);
 							// Find the common elements.
-							previousUnprobedNeighborCells.retainAll(unprobedNeighborCells);
-							if (previousUnprobedNeighborCells.size() == 1) {
+							previousUnprobedNeighborSquares.retainAll(unprobedNeighborSquares);
+							if (previousUnprobedNeighborSquares.size() == 1) {
 								// Return the common neighbor.
-								commonNeighbor = unprobedNeighborCells.get(0);
+								commonNeighbor = unprobedNeighborSquares.get(0);
 								// System.out.println("Special Case (1 remaining flag and this is the common neighbor)");
 								// Add the common mine neighbor to KB.
-								addCellLiteralToKB(KB, commonNeighbor, false);
+								addSquareLiteralToKB(KB, commonNeighbor, false);
 								i = 1000;
 								j = 1000;
 							}
-							previousUnprobedNeighborCells = unprobedNeighborCells;
+							previousUnprobedNeighborSquares = unprobedNeighborSquares;
 						}
 					} else {
-						constructCNFSubClausesForNeighborCells(KB, currentCell, unprobedNeighborCells,
-								flaggedNeighborCells, aiType);
+						constructCNFSubClausesForNeighborSquares(KB, currentSquare, unprobedNeighborSquares,
+								flaggedNeighborSquares, aiType);
 					}
 				}
 
@@ -518,13 +518,13 @@ public class MinesweeperBoard {
 		}
 
 		if (getNumOfRemainingFlags() == 1 && commonNeighbor != null) {
-			for (Cell unprobedNeighborCell : allUnprobedNeighborCells) {
-				if (unprobedNeighborCell.getCellType() == CellType.UNPROBED
-						&& commonNeighbor.getRow() != unprobedNeighborCell.getRow()
-						&& commonNeighbor.getColumn() != unprobedNeighborCell.getColumn()) {
+			for (Square unprobedNeighborSquare : allUnprobedNeighborSquares) {
+				if (unprobedNeighborSquare.getSquareType() == SquareType.UNPROBED
+						&& commonNeighbor.getRow() != unprobedNeighborSquare.getRow()
+						&& commonNeighbor.getColumn() != unprobedNeighborSquare.getColumn()) {
 					// System.out.println("Special Case (1 remaining flag and this is NOT the common neighbor)");
-					// Add the UNPROBED cell to the KB as a safe cell.
-					addCellLiteralToKB(KB, unprobedNeighborCell, true);
+					// Add the UNPROBED square to the KB as a safe square.
+					addSquareLiteralToKB(KB, unprobedNeighborSquare, true);
 				}
 			}
 		}
@@ -532,54 +532,54 @@ public class MinesweeperBoard {
 	}
 
 
-	// Here are the cases that determine if the neighbors of a cell have a mine or not.
-	public void constructCNFSubClausesForNeighborCells(CNFClause KB, Cell currentCell, List<Cell> unprobedNeighborCells,
-													   List<Cell> flaggedNeighborCells, AiType aiType) {
-		int cellValue = currentCell.getValue();
+	// Here are the cases that determine if the neighbors of a square have a mine or not.
+	public void constructCNFSubClausesForNeighborSquares(CNFClause KB, Square currentSquare, List<Square> unprobedNeighborSquares,
+														 List<Square> flaggedNeighborSquares, AiType aiType) {
+		int squareValue = currentSquare.getValue();
 
-		boolean minesExist = (unprobedNeighborCells.size() + flaggedNeighborCells.size() == cellValue)
-				&& flaggedNeighborCells.size() != cellValue;
+		boolean minesExist = (unprobedNeighborSquares.size() + flaggedNeighborSquares.size() == squareValue)
+				&& flaggedNeighborSquares.size() != squareValue;
 
-		// Set the literals for the mine cells.
+		// Set the literals for the mine squares.
 		if (minesExist) {
-			for (Cell unprobedNeighborCell : unprobedNeighborCells) {
-				// It also sets the mine probabilities of the PROBED cell's UNPROBED neighbor cells equal to: 1
-				addCellLiteralToKB(KB, unprobedNeighborCell, false);
+			for (Square unprobedNeighborSquare : unprobedNeighborSquares) {
+				// It also sets the mine probabilities of the PROBED square's UNPROBED neighbor squares equal to: 1
+				addSquareLiteralToKB(KB, unprobedNeighborSquare, false);
 			}
 		}
 
-		// Set the literals for the safe cells.
-		else if (flaggedNeighborCells.size() == cellValue) {
-			for (Cell unprobedNeighborCell : unprobedNeighborCells) {
-				// It also sets the mine probabilities of the PROBED cell's UNPROBED neighbor cells equal to: 0
-				addCellLiteralToKB(KB, unprobedNeighborCell, true);
+		// Set the literals for the safe squares.
+		else if (flaggedNeighborSquares.size() == squareValue) {
+			for (Square unprobedNeighborSquare : unprobedNeighborSquares) {
+				// It also sets the mine probabilities of the PROBED square's UNPROBED neighbor squares equal to: 0
+				addSquareLiteralToKB(KB, unprobedNeighborSquare, true);
 			}
 		}
 
-		// If we are unsure about which unprobed neighbor cells contain a mine or not,
-		// we add in the KB a CNF sub-clause with all the UNPROBED neighbor cells.
+		// If we are unsure about which unprobed neighbor squares contain a mine or not,
+		// we add in the KB a CNF sub-clause with all the UNPROBED neighbor squares.
 		else if (aiType == AiType.PL_RESOLUTION_AI) {
 			CNFSubClause subClause = new CNFSubClause();
-			for (Cell unprobedNeighborCell : unprobedNeighborCells) {
-				int row = unprobedNeighborCell.getRow();
-				int column = unprobedNeighborCell.getColumn();
+			for (Square unprobedNeighborSquare : unprobedNeighborSquares) {
+				int row = unprobedNeighborSquare.getRow();
+				int column = unprobedNeighborSquare.getColumn();
 				int number = row * getNumOfColumns() + column;
 				String literalName = "X" + number;
 				Literal Xk = new Literal(literalName, false);
 				subClause.getLiterals().add(Xk);
 
-				// Then, set the mine probabilities of the PROBED cell's UNPROBED neighbor cells equal to:
-				// (cellValue - flaggedNeighborCells.size()) / unprobedNeighborCells.size()
-				getMineProbabilities()[row][column] = (double) (cellValue - flaggedNeighborCells.size())
-						/ unprobedNeighborCells.size();
+				// Then, set the mine probabilities of the PROBED square's UNPROBED neighbor squares equal to:
+				// (squareValue - flaggedNeighborSquares.size()) / unprobedNeighborSquares.size()
+				getMineProbabilities()[row][column] = (double) (squareValue - flaggedNeighborSquares.size())
+						/ unprobedNeighborSquares.size();
 			}
 			KB.getSubClauses().add(subClause);
 		}
 	}
 
-	public void addCellLiteralToKB(CNFClause KB, Cell cell, boolean negation) {
-		int row = cell.getRow();
-		int column = cell.getColumn();
+	public void addSquareLiteralToKB(CNFClause KB, Square square, boolean negation) {
+		int row = square.getRow();
+		int column = square.getColumn();
 		int number = row * getNumOfColumns() + column;
 		String literalName = "X" + number;
 		Literal Xk = new Literal(literalName, negation);
@@ -587,9 +587,9 @@ public class MinesweeperBoard {
 		if (!KB.containsLiteral(Xk)) {
 			/*
 			if (negation) {
-				System.out.println("Adding cell to KB as a safe cell to probe...");
+				System.out.println("Adding square to KB as a safe square to probe...");
 			} else {
-				System.out.println("Adding cell to KB as a mine cell...");
+				System.out.println("Adding square to KB as a mine square...");
 			}
 			*/
 
@@ -606,16 +606,16 @@ public class MinesweeperBoard {
 	}
 
 	public void updateMineProbabilities() {
-		List<Cell> unprobedCells = getCellsOfGivenCellType(CellType.UNPROBED);
+		List<Square> unprobedSquares = getSquaresOfGivenSquareType(SquareType.UNPROBED);
 
-		// Set the mine probability of all UNPROBED cells equal to: "numOfRemainingFlags / unprobedCells.size()"
-		// and the mine probability  of all FLAGGED cells equal to "1".
+		// Set the mine probability of all UNPROBED squares equal to: "numOfRemainingFlags / unprobedSquares.size()"
+		// and the mine probability  of all FLAGGED squares equal to "1".
 		for (int i = 0; i < getNumOfRows(); i++) {
 			for (int j = 0; j < getNumOfColumns(); j++) {
-				Cell currentCell = getGameBoard()[i][j];
-				if (currentCell.getCellType() == CellType.UNPROBED) {
-					getMineProbabilities()[i][j] = (double) getNumOfRemainingFlags() / unprobedCells.size();
-				} else if (currentCell.getCellType() == CellType.FLAGGED) {
+				Square currentSquare = getGameBoard()[i][j];
+				if (currentSquare.getSquareType() == SquareType.UNPROBED) {
+					getMineProbabilities()[i][j] = (double) getNumOfRemainingFlags() / unprobedSquares.size();
+				} else if (currentSquare.getSquareType() == SquareType.FLAGGED) {
 					getMineProbabilities()[i][j] = 1;
 				}
 			}
@@ -631,8 +631,8 @@ public class MinesweeperBoard {
 
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				if (gameBoard[i][j].getCellType() != CellType.PROBED
-						&& gameBoard[i][j].getCellType() != CellType.FLAGGED) {
+				if (gameBoard[i][j].getSquareType() != SquareType.PROBED
+						&& gameBoard[i][j].getSquareType() != SquareType.FLAGGED) {
 					return false;
 				}
 			}
@@ -649,57 +649,57 @@ public class MinesweeperBoard {
 		return landedOnMine || timeUp || win;
 	}
 
-	public List<Cell> getCellsOfGivenCellType(CellType cellType) {
-		List<Cell> unprobedCells = new ArrayList<>();
+	public List<Square> getSquaresOfGivenSquareType(SquareType squareType) {
+		List<Square> unprobedSquares = new ArrayList<>();
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				if (gameBoard[i][j].getCellType() == cellType) {
-					unprobedCells.add(gameBoard[i][j]);
+				if (gameBoard[i][j].getSquareType() == squareType) {
+					unprobedSquares.add(gameBoard[i][j]);
 				}
 			}
 		}
-		return unprobedCells;
+		return unprobedSquares;
 	}
 
-	public List<Cell> getUnprobedCellsWithLowestMineProbs() {
-		List<Cell> unprobedCellsWithLowestMineProbs = new ArrayList<>();
+	public List<Square> getUnprobedSquaresWithLowestMineProbs() {
+		List<Square> unprobedSquaresWithLowestMineProbs = new ArrayList<>();
 		double lowestMineProbability = 1;
 
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				Cell currentCell = gameBoard[i][j];
-				if (currentCell.getCellType() == CellType.UNPROBED) {
-					double cellMineProb = mineProbabilities[i][j];
-					if (cellMineProb <= lowestMineProbability) {
-						unprobedCellsWithLowestMineProbs.add(currentCell);
-						lowestMineProbability = cellMineProb;
+				Square currentSquare = gameBoard[i][j];
+				if (currentSquare.getSquareType() == SquareType.UNPROBED) {
+					double squareMineProb = mineProbabilities[i][j];
+					if (squareMineProb <= lowestMineProbability) {
+						unprobedSquaresWithLowestMineProbs.add(currentSquare);
+						lowestMineProbability = squareMineProb;
 					}
 				}
 			}
 		}
-		return unprobedCellsWithLowestMineProbs;
+		return unprobedSquaresWithLowestMineProbs;
 	}
 
-	public List<Cell> getAllCellsOfGivenType(CellType cellType) {
-		List<Cell> cellsOfGivenType = new ArrayList<>();
+	public List<Square> getAllSquaresOfGivenType(SquareType squareType) {
+		List<Square> squaresOfGivenType = new ArrayList<>();
 
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				Cell currentCell = gameBoard[i][j];
-				if (currentCell.getCellType() == cellType) {
-					cellsOfGivenType.add(currentCell);
+				Square currentSquare = gameBoard[i][j];
+				if (currentSquare.getSquareType() == squareType) {
+					squaresOfGivenType.add(currentSquare);
 				}
 			}
 		}
-		return cellsOfGivenType;
+		return squaresOfGivenType;
 	}
 
-	public int countNumberOfCellsOfGivenType(CellType cellType) {
+	public int countNumberOfSquaresOfGivenType(SquareType squareType) {
 		int numOfFlags = 0;
 
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				if (gameBoard[i][j].getCellType() == cellType) {
+				if (gameBoard[i][j].getSquareType() == squareType) {
 					numOfFlags++;
 				}
 			}
@@ -707,134 +707,134 @@ public class MinesweeperBoard {
 		return numOfFlags;
 	}
 
-	public List<Cell> getNeighborsOfGivenCellType(Cell cell, CellType cellType) {
-		List<Cell> neighborCells = new ArrayList<>();
+	public List<Square> getNeighborsOfGivenSquareType(Square square, SquareType squareType) {
+		List<Square> neighborSquares = new ArrayList<>();
 
-		int row = cell.getRow();
-		int column = cell.getColumn();
+		int row = square.getRow();
+		int column = square.getColumn();
 
 		/* |-|-|-|
 		 * |*|x|-|
 		 * |-|-|-| */
-		if (column > 0 && gameBoard[row][column - 1].getCellType() == cellType) {
-			neighborCells.add(gameBoard[row][column - 1]);
+		if (column > 0 && gameBoard[row][column - 1].getSquareType() == squareType) {
+			neighborSquares.add(gameBoard[row][column - 1]);
 		}
 
 		/* |-|-|-|
 		 * |-|x|*|
 		 * |-|-|-| */
-		if (column < numOfColumns - 1 && gameBoard[row][column + 1].getCellType() == cellType) {
-			neighborCells.add(gameBoard[row][column + 1]);
+		if (column < numOfColumns - 1 && gameBoard[row][column + 1].getSquareType() == squareType) {
+			neighborSquares.add(gameBoard[row][column + 1]);
 		}
 
 		/* |-|-|-|
 		 * |-|x|-|
 		 * |-|*|-| */
-		if (row < numOfRows - 1 && gameBoard[row + 1][column].getCellType() == cellType) {
-			neighborCells.add(gameBoard[row + 1][column]);
+		if (row < numOfRows - 1 && gameBoard[row + 1][column].getSquareType() == squareType) {
+			neighborSquares.add(gameBoard[row + 1][column]);
 		}
 
 		/* |-|*|-|
 		 * |-|x|-|
 		 * |-|-|-| */
-		if (row > 0 && gameBoard[row - 1][column].getCellType() == cellType) {
-			neighborCells.add(gameBoard[row - 1][column]);
+		if (row > 0 && gameBoard[row - 1][column].getSquareType() == squareType) {
+			neighborSquares.add(gameBoard[row - 1][column]);
 		}
 
 		/* |-|-|-|
 		 * |-|x|-|
 		 * |*|-|-| */
-		if (row > 0 && column > 0 && gameBoard[row - 1][column - 1].getCellType() == cellType) {
-			neighborCells.add(gameBoard[row - 1][column - 1]);
+		if (row > 0 && column > 0 && gameBoard[row - 1][column - 1].getSquareType() == squareType) {
+			neighborSquares.add(gameBoard[row - 1][column - 1]);
 		}
 
 		/* |*|-|-|
 		 * |-|x|-|
 		 * |-|-|-| */
-		if (row < numOfRows - 1 && column > 0 && gameBoard[row + 1][column - 1].getCellType() == cellType) {
-			neighborCells.add(gameBoard[row + 1][column - 1]);
+		if (row < numOfRows - 1 && column > 0 && gameBoard[row + 1][column - 1].getSquareType() == squareType) {
+			neighborSquares.add(gameBoard[row + 1][column - 1]);
 		}
 
 		/* |-|-|-|
 		 * |-|x|-|
 		 * |-|-|*| */
-		if (row > 0 && column < numOfColumns - 1 && gameBoard[row - 1][column + 1].getCellType() == cellType) {
-			neighborCells.add(gameBoard[row - 1][column + 1]);
+		if (row > 0 && column < numOfColumns - 1 && gameBoard[row - 1][column + 1].getSquareType() == squareType) {
+			neighborSquares.add(gameBoard[row - 1][column + 1]);
 		}
 
 		/* |-|-|*|
 		 * |-|x|-|
 		 * |-|-|-| */
-		if (row < numOfRows - 1 && column < numOfColumns - 1 && gameBoard[row + 1][column + 1].getCellType() == cellType) {
-			neighborCells.add(gameBoard[row + 1][column + 1]);
+		if (row < numOfRows - 1 && column < numOfColumns - 1 && gameBoard[row + 1][column + 1].getSquareType() == squareType) {
+			neighborSquares.add(gameBoard[row + 1][column + 1]);
 		}
 
-		return neighborCells;
+		return neighborSquares;
 	}
 
-	public List<Cell> getNeighborsOfGivenCellContent(Cell cell, CellContent cellContent) {
-		List<Cell> neighborCells = new ArrayList<>();
+	public List<Square> getNeighborsOfGivenSquareContent(Square square, SquareContent squareContent) {
+		List<Square> neighborSquares = new ArrayList<>();
 
-		int row = cell.getRow();
-		int column = cell.getColumn();
+		int row = square.getRow();
+		int column = square.getColumn();
 
 		/* |-|-|-|
 		 * |*|x|-|
 		 * |-|-|-| */
-		if (column > 0 && gameBoard[row][column - 1].getCellContent() == cellContent) {
-			neighborCells.add(gameBoard[row][column - 1]);
+		if (column > 0 && gameBoard[row][column - 1].getSquareContent() == squareContent) {
+			neighborSquares.add(gameBoard[row][column - 1]);
 		}
 
 		/* |-|-|-|
 		 * |-|x|*|
 		 * |-|-|-| */
-		if (column < numOfColumns - 1 && gameBoard[row][column + 1].getCellContent() == cellContent) {
-			neighborCells.add(gameBoard[row][column + 1]);
+		if (column < numOfColumns - 1 && gameBoard[row][column + 1].getSquareContent() == squareContent) {
+			neighborSquares.add(gameBoard[row][column + 1]);
 		}
 
 		/* |-|-|-|
 		 * |-|x|-|
 		 * |-|*|-| */
-		if (row < numOfRows - 1 && gameBoard[row + 1][column].getCellContent() == cellContent) {
-			neighborCells.add(gameBoard[row + 1][column]);
+		if (row < numOfRows - 1 && gameBoard[row + 1][column].getSquareContent() == squareContent) {
+			neighborSquares.add(gameBoard[row + 1][column]);
 		}
 
 		/* |-|*|-|
 		 * |-|x|-|
 		 * |-|-|-| */
-		if (row > 0 && gameBoard[row - 1][column].getCellContent() == cellContent) {
-			neighborCells.add(gameBoard[row - 1][column]);
+		if (row > 0 && gameBoard[row - 1][column].getSquareContent() == squareContent) {
+			neighborSquares.add(gameBoard[row - 1][column]);
 		}
 
 		/* |-|-|-|
 		 * |-|x|-|
 		 * |*|-|-| */
-		if (row > 0 && column > 0 && gameBoard[row - 1][column - 1].getCellContent() == cellContent) {
-			neighborCells.add(gameBoard[row - 1][column - 1]);
+		if (row > 0 && column > 0 && gameBoard[row - 1][column - 1].getSquareContent() == squareContent) {
+			neighborSquares.add(gameBoard[row - 1][column - 1]);
 		}
 
 		/* |*|-|-|
 		 * |-|x|-|
 		 * |-|-|-| */
-		if (row < numOfRows - 1 && column > 0 && gameBoard[row + 1][column - 1].getCellContent() == cellContent) {
-			neighborCells.add(gameBoard[row + 1][column - 1]);
+		if (row < numOfRows - 1 && column > 0 && gameBoard[row + 1][column - 1].getSquareContent() == squareContent) {
+			neighborSquares.add(gameBoard[row + 1][column - 1]);
 		}
 
 		/* |-|-|-|
 		 * |-|x|-|
 		 * |-|-|*| */
-		if (row > 0 && column < numOfColumns - 1 && gameBoard[row - 1][column + 1].getCellContent() == cellContent) {
-			neighborCells.add(gameBoard[row - 1][column + 1]);
+		if (row > 0 && column < numOfColumns - 1 && gameBoard[row - 1][column + 1].getSquareContent() == squareContent) {
+			neighborSquares.add(gameBoard[row - 1][column + 1]);
 		}
 
 		/* |-|-|*|
 		 * |-|x|-|
 		 * |-|-|-| */
-		if (row < numOfRows - 1 && column < numOfColumns - 1 && gameBoard[row + 1][column + 1].getCellContent() == cellContent) {
-			neighborCells.add(gameBoard[row + 1][column + 1]);
+		if (row < numOfRows - 1 && column < numOfColumns - 1 && gameBoard[row + 1][column + 1].getSquareContent() == squareContent) {
+			neighborSquares.add(gameBoard[row + 1][column + 1]);
 		}
 
-		return neighborCells;
+		return neighborSquares;
 	}
 
 	public Move getLastMove() {
@@ -846,17 +846,17 @@ public class MinesweeperBoard {
 		this.lastMove.setColumn(move.getColumn());
 	}
 
-	public Cell[][] getGameBoard() {
+	public Square[][] getGameBoard() {
 		return gameBoard;
 	}
 
-	public void setGameBoard(Cell[][] otherGameBoard) {
+	public void setGameBoard(Square[][] otherGameBoard) {
 		int n1 = otherGameBoard.length;
 		int n2 = otherGameBoard[0].length;
-		this.gameBoard = new Cell[n1][n2];
+		this.gameBoard = new Square[n1][n2];
 		for (int i = 0; i < n1; i++) {
 			for (int j = 0; j < n2; j++) {
-				this.gameBoard[i][j] = new Cell(otherGameBoard[i][j]);
+				this.gameBoard[i][j] = new Square(otherGameBoard[i][j]);
 			}
 		}
 	}

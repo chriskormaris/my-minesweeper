@@ -1,17 +1,16 @@
 # My MineSweeper #
 
 Play the traditional Minesweeper game, on a 10x10, or 16x30 dimension board (or with other dimensions of your choice).
-You goal is to flag only the mine cells and probe all other cells, without making a mistake or running out of time!
+You goal is to flag only the mine squares and probe all other squares, without making a mistake or running out of time!
 
 The AI does the following process:
 
-First, it searches the Knowledge Base (KB) for subclauses with a single literal, for all the cells of the board.
-Then, if no such subclause is found, it applies PL resolution on all the cells of the board.
-The PL resolution algorithm is slow, thus sometimes the AI may take longer to make a move, but it has high probability to win!
-
+First, it searches the Knowledge Base (KB) for subclauses with a single literal, for all the squares of the board.
+Then, if no such sub-clause is found, it applies PL resolution on all the squares of the board.
+The PL resolution algorithm is slow, thus sometimes the AI may take longer to make a move, but it has high probability
+to win!
 
 © Created by: Christos Kormaris, Athens 2021
-
 
 ### Screenshot
 

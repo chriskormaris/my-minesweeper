@@ -1,42 +1,42 @@
 package com.chriskormaris.myminesweeper.api.board;
 
-import com.chriskormaris.myminesweeper.api.enumeration.CellContent;
-import com.chriskormaris.myminesweeper.api.enumeration.CellType;
+import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
+import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 
-public class Cell {
+public class Square {
 
 	private int row;
 
 	private int column;
 
 	// MINE, OPEN, NUMBER
-	private CellContent cellContent;
+	private SquareContent squareContent;
 
 	// Values
 	// -1: mine, 0: empty, 1-8: has neighbor mines
 	private int value;
 
 	// UNPROBED, PROBED, FLAGGED, QUESTION_MARK
-	private CellType cellType;
+	private SquareType squareType;
 
-	public Cell() {
-		this(-1, -1, CellContent.OPEN, 0, CellType.NULL);
+	public Square() {
+		this(-1, -1, SquareContent.OPEN, 0, SquareType.NULL);
 	}
 
-	public Cell(int row, int column, CellContent cellContent, int value, CellType cellType) {
+	public Square(int row, int column, SquareContent squareContent, int value, SquareType squareType) {
 		this.row = row;
 		this.column = column;
-		this.cellContent = cellContent;
+		this.squareContent = squareContent;
 		this.value = value;
-		this.cellType = cellType;
+		this.squareType = squareType;
 	}
 
-	public Cell(Cell otherCell) {
-		this.row = otherCell.getRow();
-		this.column = otherCell.getColumn();
-		this.cellContent = otherCell.getCellContent();
-		this.value = otherCell.getValue();
-		this.cellType = otherCell.getCellType();
+	public Square(Square otherSquare) {
+		this.row = otherSquare.getRow();
+		this.column = otherSquare.getColumn();
+		this.squareContent = otherSquare.getSquareContent();
+		this.value = otherSquare.getValue();
+		this.squareType = otherSquare.getSquareType();
 	}
 
 	public int getRow() {
@@ -55,12 +55,12 @@ public class Cell {
 		this.column = column;
 	}
 
-	public CellContent getCellContent() {
-		return cellContent;
+	public SquareContent getSquareContent() {
+		return squareContent;
 	}
 
-	public void setCellContent(CellContent cellType) {
-		this.cellContent = cellType;
+	public void setSquareContent(SquareContent squareType) {
+		this.squareContent = squareType;
 	}
 
 	public int getValue() {
@@ -71,15 +71,15 @@ public class Cell {
 		this.value = value;
 	}
 
-	public CellType getCellType() {
-		return cellType;
+	public SquareType getSquareType() {
+		return squareType;
 	}
 
-	public void setCellType(CellType cellType) {
-		this.cellType = cellType;
+	public void setSquareType(SquareType squareType) {
+		this.squareType = squareType;
 	}
 
-	public String printCellContent() {
+	public String printSquareContent() {
 		switch (value) {
 			case -1:
 				return "*";
@@ -106,13 +106,13 @@ public class Cell {
 		}
 	}
 
-	public String printCellType() {
-		switch (cellType) {
+	public String printSquareType() {
+		switch (squareType) {
 			case UNPROBED:
 				return " ";
 			case PROBED:
 				// return "P";
-				return printCellContent();
+				return printSquareContent();
 			case FLAGGED:
 				return "F";
 			case QUESTION_MARK:
@@ -124,15 +124,15 @@ public class Cell {
 
 	@Override
 	public String toString() {
-		return printCellType();
+		return printSquareType();
 	}
 
 	@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((cellContent == null) ? 0 : cellContent.hashCode());
-		result = prime * result + ((cellType == null) ? 0 : cellType.hashCode());
+		result = prime * result + ((squareContent == null) ? 0 : squareContent.hashCode());
+		result = prime * result + ((squareType == null) ? 0 : squareType.hashCode());
 		result = prime * result + column;
 		result = prime * result + row;
 		result = prime * result + value;
@@ -147,10 +147,10 @@ public class Cell {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		Cell other = (Cell) obj;
-		if (cellContent != other.cellContent)
+		Square other = (Square) obj;
+		if (squareContent != other.squareContent)
 			return false;
-		if (cellType != other.cellType)
+		if (squareType != other.squareType)
 			return false;
 		if (column != other.column)
 			return false;
