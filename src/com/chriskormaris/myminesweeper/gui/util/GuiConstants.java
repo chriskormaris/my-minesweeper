@@ -34,14 +34,14 @@ public class GuiConstants {
 	public static final String ICON_PATH = FLAG_IMG_PATH;
 	public static final String QUESTION_MARK_IMG_PATH = "images/gui/question-mark.png";
 
-	public static final String ONE_IMG_PATH = "images/gui/grunge-number-2-1-122x300.png";
-	public static final String TWO_IMG_PATH = "images/gui/grunge-number-2-2-177x300.png";
-	public static final String THREE_IMG_PATH = "images/gui/grunge-number-2-3-145x300.png";
-	public static final String FOUR_IMG_PATH = "images/gui/grunge-number-2-4-167x300.png";
-	public static final String FIVE_IMG_PATH = "images/gui/grunge-number-2-5-181x300.png";
-	public static final String SIX_IMG_PATH = "images/gui/grunge-number-2-6-149x300.png";
-	public static final String SEVEN_IMG_PATH = "images/gui/grunge-number-2-7-173x300.png";
-	public static final String EIGHT_IMG_PATH = "images/gui/grunge-number-2-8-148x300.png";
+	public static final String ONE_IMG_PATH = "images/gui/number_1.png";
+	public static final String TWO_IMG_PATH = "images/gui/number_2.png";
+	public static final String THREE_IMG_PATH = "images/gui/number_3.png";
+	public static final String FOUR_IMG_PATH = "images/gui/number_4.png";
+	public static final String FIVE_IMG_PATH = "images/gui/number_5.png";
+	public static final String SIX_IMG_PATH = "images/gui/number_6.png";
+	public static final String SEVEN_IMG_PATH = "images/gui/number_7.png";
+	public static final String EIGHT_IMG_PATH = "images/gui/number_8.png";
 
 	private GuiConstants() {
 	}  // Prevents instantiation.
