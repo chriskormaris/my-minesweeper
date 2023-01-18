@@ -14,4 +14,5 @@ to win!
 
 ### Screenshot
 
-![screenshot](/screenshots/minesweeper.png)
+![10 x 10 Minesweeper](/screenshots/1.png)
+![16 x 30 Minesweeper](/screenshots/2.png)
