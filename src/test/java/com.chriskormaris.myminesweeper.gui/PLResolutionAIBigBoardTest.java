@@ -1,10 +1,9 @@
-package my_minesweeper_tests;
+package com.chriskormaris.myminesweeper.gui;
 
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
-import com.chriskormaris.myminesweeper.gui.MinesweeperGUI;
 import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 public class PLResolutionAIBigBoardTest {
