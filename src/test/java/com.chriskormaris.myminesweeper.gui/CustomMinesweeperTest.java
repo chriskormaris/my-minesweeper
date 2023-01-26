@@ -13,7 +13,7 @@ public class CustomMinesweeperTest {
 		String title = "Custom MineSweeper";
 
 		@SuppressWarnings("unused")
-		GUI msg = new GUI(title);
+		GUI gui = new GUI(title);
 
 		int n1 = GUI.gameParameters.getNumOfRows();
 		int n2 = GUI.gameParameters.getNumOfColumns();

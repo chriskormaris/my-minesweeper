@@ -176,31 +176,31 @@ public class MinesweeperBoard {
 		int n1 = gameBoard.length;
 		int n2 = gameBoard[0].length;
 
-		String output = "";
+		StringBuilder output = new StringBuilder();
 
-		String header = "  ";
+		StringBuilder header = new StringBuilder("  ");
 		for (int j = 0; j < n2; j++) {
 			String column = String.format("%2d", j);
 			if (j < n2 - 1) {
-				header += " " + column;
+				header.append(" ").append(column);
 			} else {
-				header += " " + column + "\n";
+				header.append(" ").append(column).append("\n");
 			}
 		}
-		output += header;
+		output.append(header);
 
 		for (int i = 0; i < n1; i++) {
 			String row = String.format("%2d", i);
-			output += row + "|";
+			output.append(row).append("|");
 			for (int j = 0; j < n2; j++) {
-				output += " " + gameBoard[i][j] + "|";
+				output.append(" ").append(gameBoard[i][j]).append("|");
 			}
-			output += row + "\n";
+			output.append(row).append("\n");
 		}
 
-		output += header;
+		output.append(header);
 
-		return output;
+		return output.toString();
 	}
 
 	public void addNumbers() {
