@@ -37,7 +37,7 @@ import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.OUT_OF_TIME_
 import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.TITLE;
 
 
-public class MinesweeperGUI {
+public class GUI {
 
 	private static final int HEIGHT = GuiConstants.DEFAULT_HEIGHT;
 	private static int WIDTH = GuiConstants.DEFAULT_WIDTH;
@@ -96,7 +96,7 @@ public class MinesweeperGUI {
 	private static JMenuItem aboutItem;
 
 
-	public MinesweeperGUI(String title) {
+	public GUI(String title) {
 
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
@@ -1093,7 +1093,7 @@ public class MinesweeperGUI {
 
 	public static void main(String[] args) {
 		@SuppressWarnings("unused")
-		MinesweeperGUI cbg = new MinesweeperGUI(TITLE);
+		GUI cbg = new GUI(TITLE);
 
 		System.out.println("Minesweeper game board\n");
 		System.out.println(minesweeperBoard);

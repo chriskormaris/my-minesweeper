@@ -51,15 +51,15 @@ public class SettingsWindow extends JFrame {
 		EventHandler handler = new EventHandler();
 
 		/* Get selected values. */
-		GuiStyle selectedGuiStyle = MinesweeperGUI.gameParameters.getGuiStyle();
-		boolean enableSounds = MinesweeperGUI.gameParameters.isEnableSounds();
-		PlayerType selectedPlayerType = MinesweeperGUI.gameParameters.getPlayerType();
-		AiType selectedAiType = MinesweeperGUI.gameParameters.getAiType();
-		int numOfRows = MinesweeperGUI.gameParameters.getNumOfRows();
-		int numOfColumns = MinesweeperGUI.gameParameters.getNumOfColumns();
-		int numOfMines = MinesweeperGUI.gameParameters.getNumOfMines();
-		boolean enableTimeLimit = MinesweeperGUI.gameParameters.isEnableTimeLimit();
-		int gameOverSeconds = MinesweeperGUI.gameParameters.getGameOverSeconds();
+		GuiStyle selectedGuiStyle = GUI.gameParameters.getGuiStyle();
+		boolean enableSounds = GUI.gameParameters.isEnableSounds();
+		PlayerType selectedPlayerType = GUI.gameParameters.getPlayerType();
+		AiType selectedAiType = GUI.gameParameters.getAiType();
+		int numOfRows = GUI.gameParameters.getNumOfRows();
+		int numOfColumns = GUI.gameParameters.getNumOfColumns();
+		int numOfMines = GUI.gameParameters.getNumOfMines();
+		boolean enableTimeLimit = GUI.gameParameters.isEnableTimeLimit();
+		int gameOverSeconds = GUI.gameParameters.getGameOverSeconds();
 		/*----------*/
 
 		/* Initialize labels. */
@@ -242,10 +242,10 @@ public class SettingsWindow extends JFrame {
 					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12) ? squarePixelSize : GuiConstants.SMALL_SQUARE_PIXEL_SIZE;
 
 					// Change game parameters based on the settings.
-					MinesweeperGUI.newGameParameters = new GameParameters(guiStyle, enableSounds,
+					GUI.newGameParameters = new GameParameters(guiStyle, enableSounds,
 							playerType, aiType, numOfRows, numOfColumns, numOfMines, enableTimeLimit, gameOverSeconds, squarePixelSize);
 
-					JOptionPane.showMessageDialog(MinesweeperGUI.frame,
+					JOptionPane.showMessageDialog(GUI.frame,
 							"Game settings have been changed.\nThe changes will be applied in the next new game.",
 							"", JOptionPane.INFORMATION_MESSAGE);
 					dispose();
