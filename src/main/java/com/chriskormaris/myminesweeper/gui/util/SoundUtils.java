@@ -11,7 +11,6 @@ import java.net.URL;
 public class SoundUtils {
 
 	public static synchronized void playSound(final String path) {
-
 		try {
 			URL defaultSound = SoundUtils.class.getResource("/sounds/" + path);
 
@@ -26,7 +25,6 @@ public class SoundUtils {
 			// ex.printStackTrace();
 			System.err.println(ex.getMessage());
 		}
-
 	}
 
 }
