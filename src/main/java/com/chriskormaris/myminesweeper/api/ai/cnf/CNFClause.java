@@ -1,4 +1,4 @@
-package com.chriskormaris.myminesweeper.api.ai;
+package com.chriskormaris.myminesweeper.api.ai.cnf;
 
 import java.util.ArrayList;
 import java.util.Iterator;

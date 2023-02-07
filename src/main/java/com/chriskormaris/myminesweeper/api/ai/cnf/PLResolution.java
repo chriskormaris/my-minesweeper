@@ -1,4 +1,4 @@
-package com.chriskormaris.myminesweeper.api.ai;
+package com.chriskormaris.myminesweeper.api.ai.cnf;
 
 import com.chriskormaris.myminesweeper.api.enumeration.ResolutionResult;
 

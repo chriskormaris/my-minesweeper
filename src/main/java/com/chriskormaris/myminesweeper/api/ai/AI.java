@@ -1,8 +1,10 @@
 package com.chriskormaris.myminesweeper.api.ai;
 
+import com.chriskormaris.myminesweeper.api.ai.cnf.CNFClause;
+import com.chriskormaris.myminesweeper.api.ai.cnf.CNFSubClause;
+import com.chriskormaris.myminesweeper.api.ai.cnf.Literal;
 import com.chriskormaris.myminesweeper.api.board.MinesweeperBoard;
 import com.chriskormaris.myminesweeper.api.board.Square;
-import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 import com.chriskormaris.myminesweeper.api.util.Utilities;

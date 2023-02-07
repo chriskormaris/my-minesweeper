@@ -2,7 +2,7 @@ package com.chriskormaris.myminesweeper.gui;
 
 
 import com.chriskormaris.myminesweeper.api.ai.AI;
-import com.chriskormaris.myminesweeper.api.ai.CNFClause;
+import com.chriskormaris.myminesweeper.api.ai.cnf.CNFClause;
 import com.chriskormaris.myminesweeper.api.ai.FastAI;
 import com.chriskormaris.myminesweeper.api.ai.PLResolutionAI;
 import com.chriskormaris.myminesweeper.api.board.MinesweeperBoard;

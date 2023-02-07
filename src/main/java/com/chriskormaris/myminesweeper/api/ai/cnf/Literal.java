@@ -1,4 +1,4 @@
-package com.chriskormaris.myminesweeper.api.ai;
+package com.chriskormaris.myminesweeper.api.ai.cnf;
 
 /*
  * Represents a literal; a variable
