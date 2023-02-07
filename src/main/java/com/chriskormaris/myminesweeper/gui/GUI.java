@@ -2,9 +2,9 @@ package com.chriskormaris.myminesweeper.gui;
 
 
 import com.chriskormaris.myminesweeper.api.ai.AI;
-import com.chriskormaris.myminesweeper.api.ai.cnf.CNFClause;
 import com.chriskormaris.myminesweeper.api.ai.FastAI;
 import com.chriskormaris.myminesweeper.api.ai.PLResolutionAI;
+import com.chriskormaris.myminesweeper.api.ai.cnf.CNFClause;
 import com.chriskormaris.myminesweeper.api.board.MinesweeperBoard;
 import com.chriskormaris.myminesweeper.api.board.Move;
 import com.chriskormaris.myminesweeper.api.board.Square;
@@ -103,11 +103,7 @@ public class GUI {
 
 
 	public GUI(String title) {
-		if (gameParameters.getAiType() == AiType.PL_RESOLUTION_AI) {
-			ai = new PLResolutionAI();
-		} else {
-			ai = new FastAI();
-		}
+		initializeAi();
 
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
@@ -302,6 +298,13 @@ public class GUI {
 		frame.setVisible(true);
 	}
 
+	private static void initializeAi() {
+		if (gameParameters.getAiType() == AiType.PL_RESOLUTION_AI) {
+			ai = new PLResolutionAI();
+		} else {
+			ai = new FastAI();
+		}
+	}
 
 	public static void configureGuiStyle() {
 		try {
@@ -677,8 +680,11 @@ public class GUI {
 	public static void restoreDefaultValues() {
 		isGameOver = false;
 
-		minesweeperBoard = new MinesweeperBoard(gameParameters.getNumOfRows(), gameParameters.getNumOfColumns(),
-				gameParameters.getNumOfMines());
+		minesweeperBoard = new MinesweeperBoard(
+				gameParameters.getNumOfRows(),
+				gameParameters.getNumOfColumns(),
+				gameParameters.getNumOfMines()
+		);
 
 		previousMinesweeperBoards.clear();
 		redoMinesweeperBoards.clear();
@@ -692,6 +698,8 @@ public class GUI {
 		if (saveCheckpointItem != null) {
 			saveCheckpointItem.setEnabled(true);
 		}
+
+		initializeAi();
 
 		setNumOfRemainingFlagsMessage();
 		setTurnMessage();
