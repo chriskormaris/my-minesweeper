@@ -1,10 +1,14 @@
 package com.chriskormaris.myminesweeper.gui;
 
 
+import com.chriskormaris.myminesweeper.api.ai.AI;
 import com.chriskormaris.myminesweeper.api.ai.CNFClause;
+import com.chriskormaris.myminesweeper.api.ai.FastAI;
+import com.chriskormaris.myminesweeper.api.ai.PLResolutionAI;
 import com.chriskormaris.myminesweeper.api.board.MinesweeperBoard;
 import com.chriskormaris.myminesweeper.api.board.Move;
 import com.chriskormaris.myminesweeper.api.board.Square;
+import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
@@ -80,6 +84,8 @@ public class GUI {
 	// when winning the game.
 	public static boolean isGameOver = false;
 
+	public static AI ai;
+
 	private static JMenuBar menuBar;
 	private static JMenu fileMenu;
 	private static JMenuItem newGameItem;
@@ -97,6 +103,11 @@ public class GUI {
 
 
 	public GUI(String title) {
+		if (gameParameters.getAiType() == AiType.PL_RESOLUTION_AI) {
+			ai = new PLResolutionAI();
+		} else {
+			ai = new FastAI();
+		}
 
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
@@ -141,13 +152,16 @@ public class GUI {
 		try {
 			icon = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
 			frame.setIconImage(icon);
-		} catch (IOException e1) {
-			e1.printStackTrace();
+		} catch (IOException ex) {
+			ex.printStackTrace();
 		}
 
 		// ALTERNATIVELY, use an empty transparent icon as an image
-		// BufferedImage icon = new BufferedImage(
-		//		gameParameters.squareSize, gameParameters.squareSize, BufferedImage.TYPE_INT_ARGB);
+		/* BufferedImage icon = new BufferedImage(
+				gameParameters.squareSize,
+				gameParameters.squareSize,
+				BufferedImage.TYPE_INT_ARGB
+		);*/
 
 		frame.setIconImage(icon);
 
@@ -242,15 +256,15 @@ public class GUI {
 				"Artificial Intelligence", JOptionPane.INFORMATION_MESSAGE));
 
 		aboutItem.addActionListener(e -> {
-			String message = "A traditional com.chriskormaris.myminesweeper.minesweeper game.\n"
+			String message = "A traditional minesweeper game.\n"
 					+ "© Created by: Christos Kormaris, Athens 2021\n"
 					+ "Version " + GuiConstants.VERSION;
 
 			BufferedImage img = null;
 			try {
 				img = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
-			} catch (IOException e1) {
-				e1.printStackTrace();
+			} catch (IOException ex) {
+				ex.printStackTrace();
 			}
 
 			// ALTERNATIVELY, use an empty transparent icon as an image
@@ -258,7 +272,10 @@ public class GUI {
 			//		gameParameters.squareSize, gameParameters.squareSize, BufferedImage.TYPE_INT_ARGB);
 
 			Image dImg = img.getScaledInstance(
-					gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), Image.SCALE_SMOOTH);
+					gameParameters.getSquarePixelSize(),
+					gameParameters.getSquarePixelSize(),
+					Image.SCALE_SMOOTH
+			);
 			ImageIcon icon1 = new ImageIcon(dImg);
 
 			JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, icon1);
@@ -301,11 +318,11 @@ public class GUI {
 					}
 				}
 			}
-		} catch (Exception e1) {
+		} catch (Exception ex1) {
 			try {
 				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-			} catch (Exception e2) {
-				e2.printStackTrace();
+			} catch (Exception ex2) {
+				ex2.printStackTrace();
 			}
 		}
 	}
@@ -431,7 +448,7 @@ public class GUI {
 			try {
 				ImageIO.write(bi, "gif", new File(gifName));
 				System.out.println("Exported .gif file!");
-			} catch (Exception e) {
+			} catch (Exception ex) {
 				System.err.println("Error exporting .gif file!");
 				System.err.flush();
 			}
@@ -649,8 +666,8 @@ public class GUI {
 
 			try {
 				Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
-			} catch (InterruptedException e) {
-				e.printStackTrace();
+			} catch (InterruptedException ex) {
+				ex.printStackTrace();
 			}
 		}
 	}
@@ -721,7 +738,7 @@ public class GUI {
 		Square squareToProbeOrFlag = new Square();
 		// If there are mines left on the board and it's not the first turn, run the CNF AI algorithm.
 		if (minesweeperBoard.getTurn() > 1) {
-			squareToProbeOrFlag = minesweeperBoard.getSquareToProbeOrFlag(KB, gameParameters.getAiType());
+			squareToProbeOrFlag = ai.getSquareToProbeOrFlag(minesweeperBoard, KB);
 		}
 
 		int row = -1, column = -1;
@@ -753,7 +770,7 @@ public class GUI {
 
 		minesweeperBoard.updateMineProbabilities();
 
-		minesweeperBoard.constructKnowledgeBase(KB, gameParameters.getAiType());
+		ai.constructKnowledgeBase(minesweeperBoard, KB);
 
 		// Print the Knowledge Base (KB).
         /*
@@ -1042,8 +1059,8 @@ public class GUI {
 			BufferedImage img = ImageIO.read(ResourceLoader.load(imagePath));
 			ImageIcon icon = getScaledImage(img);
 			button.setIcon(icon);
-		} catch (IOException e1) {
-			e1.printStackTrace();
+		} catch (IOException ex) {
+			ex.printStackTrace();
 		}
 	}
 
