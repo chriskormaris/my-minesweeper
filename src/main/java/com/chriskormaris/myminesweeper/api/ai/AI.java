@@ -145,8 +145,7 @@ public abstract class AI {
 								KB,
 								currentSquare,
 								unprobedNeighborSquares,
-								flaggedNeighborSquares,
-								this instanceof PLResolutionAI ? AiType.PL_RESOLUTION_AI : AiType.FAST_AI
+								flaggedNeighborSquares
 						);
 					}
 				}
@@ -174,8 +173,7 @@ public abstract class AI {
 			CNFClause KB,
 			Square currentSquare,
 			List<Square> unprobedNeighborSquares,
-			List<Square> flaggedNeighborSquares,
-			AiType aiType
+			List<Square> flaggedNeighborSquares
 	) {
 		int squareValue = currentSquare.getValue();
 
@@ -200,7 +198,7 @@ public abstract class AI {
 
 		// If we are unsure about which unprobed neighbor squares contain a mine or not,
 		// we add in the KB a CNF sub-clause with all the UNPROBED neighbor squares.
-		else if (aiType == AiType.PL_RESOLUTION_AI) {
+		else if (this instanceof PLResolutionAI) {
 			CNFSubClause subClause = new CNFSubClause();
 			for (Square unprobedNeighborSquare : unprobedNeighborSquares) {
 				int row = unprobedNeighborSquare.getRow();
