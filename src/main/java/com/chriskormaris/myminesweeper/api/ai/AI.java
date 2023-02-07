@@ -170,7 +170,7 @@ public abstract class AI {
 
 
 	// Here are the cases that determine if the neighbors of a square have a mine or not.
-	public void constructCNFSubClausesForNeighborSquares(
+	private void constructCNFSubClausesForNeighborSquares(
 			MinesweeperBoard board,
 			CNFClause KB,
 			Square currentSquare,
@@ -219,10 +219,11 @@ public abstract class AI {
 		}
 	}
 
-	public void addSquareLiteralToKB(MinesweeperBoard board, CNFClause KB, Square square, boolean negation) {
+	private void addSquareLiteralToKB(MinesweeperBoard board, CNFClause KB, Square square, boolean negation) {
 		int row = square.getRow();
 		int column = square.getColumn();
-		int number = board.getSquareIndex(row, column);;
+		int number = board.getSquareIndex(row, column);
+
 		String literalName = "X" + number;
 		Literal Xk = new Literal(literalName, negation);
 
