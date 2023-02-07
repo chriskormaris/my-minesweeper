@@ -43,8 +43,8 @@ import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.TITLE;
 
 public class GUI {
 
-	private static final int HEIGHT = GuiConstants.DEFAULT_HEIGHT;
 	private static int WIDTH = GuiConstants.DEFAULT_WIDTH;
+	private static final int HEIGHT = GuiConstants.DEFAULT_HEIGHT;
 
 	public static GameParameters gameParameters = new GameParameters();
 	public static GameParameters newGameParameters = new GameParameters(gameParameters);
