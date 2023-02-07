@@ -72,7 +72,7 @@ public class SettingsWindow extends JFrame {
 		JLabel numOfRowsLabel = new JLabel("Number of rows");
 		JLabel numOfColumnsLabel = new JLabel("Number of columns");
 		JLabel numOfMinesLabel = new JLabel("Number of mines");
-		JLabel enableTimeLimitLabel = new JLabel("Time limit");
+		JLabel enableTimeLimitLabel = new JLabel("Countdown Timer");
 		JLabel gameOverSecondsLabel = new JLabel("Game Over seconds");
 		/*----------*/
 
