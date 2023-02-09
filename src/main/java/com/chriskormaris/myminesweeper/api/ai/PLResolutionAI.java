@@ -12,7 +12,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class PLResolutionAI extends AI {
+public class PLResolutionAI extends FastAI {
 
 	@Override
 	public Square getSquareToProbeOrFlag(MinesweeperBoard board, CNFClause KB) {
