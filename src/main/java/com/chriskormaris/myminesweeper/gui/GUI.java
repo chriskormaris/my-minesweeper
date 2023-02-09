@@ -103,18 +103,17 @@ public class GUI {
 
 
 	public GUI(String title) {
-		initializeAi();
-
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
 
 		configureGuiStyle();
+		initializeGUI();
+		initializeAI();
 
 		// Set up the main GUI.
-		// com.chriskormaris.my_minesweeper.gui.setBorder(new EmptyBorder(0, 0, 0, 0));
+		// gui.setBorder(new EmptyBorder(0, 0, 0, 0));
 		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
 
-		initializeGui();
 
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
 			initializeTimer();
@@ -298,7 +297,7 @@ public class GUI {
 		frame.setVisible(true);
 	}
 
-	private static void initializeAi() {
+	private static void initializeAI() {
 		if (gameParameters.getAiType() == AiType.PL_RESOLUTION_AI) {
 			ai = new PLResolutionAI();
 		} else {
@@ -306,7 +305,7 @@ public class GUI {
 		}
 	}
 
-	public static void configureGuiStyle() {
+	private static void configureGuiStyle() {
 		try {
 			// UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM_STYLE) {
@@ -459,7 +458,7 @@ public class GUI {
 	}
 
 
-	public static void initializeGui() {
+	private static void initializeGUI() {
 		initializeNorthToolbar();
 		initializeMinesweeperBoardPanel();
 		initializeMinesweeperBoardSquareButtons();
@@ -631,14 +630,14 @@ public class GUI {
 		/* This is not necessarily needed! */
 		minesweeperBoardPanel.removeAll();
 
-		initializeGui();
+		initializeGUI();
 
 		//* IMPORTANT: MUST USE THIS! */
 		frame.revalidate();
 
 		restoreDefaultValues();
 
-		initializeAi();
+		initializeAI();
 
 		System.out.println();
 		System.out.println("Initial Minesweeper game board!\n");
