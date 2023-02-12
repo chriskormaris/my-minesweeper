@@ -259,16 +259,19 @@ public class GUI {
 
 			// ALTERNATIVELY, use an empty transparent icon as an image
 			// BufferedImage img = new BufferedImage(
-			//		gameParameters.squareSize, gameParameters.squareSize, BufferedImage.TYPE_INT_ARGB);
+			//		gameParameters.squareSize,
+			//		gameParameters.squareSize,
+			//		BufferedImage.TYPE_INT_ARGB
+			// );
 
 			Image dImg = img.getScaledInstance(
 					gameParameters.getSquarePixelSize(),
 					gameParameters.getSquarePixelSize(),
 					Image.SCALE_SMOOTH
 			);
-			ImageIcon icon1 = new ImageIcon(dImg);
+			ImageIcon imageIcon = new ImageIcon(dImg);
 
-			JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, icon1);
+			JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, imageIcon);
 		});
 
 		fileMenu.add(newGameItem);
