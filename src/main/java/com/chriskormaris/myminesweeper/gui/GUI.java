@@ -24,6 +24,8 @@ import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
 import javax.swing.border.LineBorder;
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
@@ -63,7 +65,7 @@ public class GUI {
 
 	// The position (0, 0) of the gameBoardSquares,
 	// corresponds to the position (0, 0) of the Minesweeper's gameBoard.
-	public static JButton[][] minesweeperBoardSquares;
+	public static JButton[][] minesweeperBoardButtons;
 
 	// The position (0, 0) of the "minesweeperBoard.getGameBoard()" is the upper left button
 	// of the JButton array "minesweeperBoardSquares".
@@ -164,8 +166,8 @@ public class GUI {
 
 		fileMenu = new JMenu("File");
 		newGameItem = new JMenuItem("New Game");
-		undoItem = new JMenuItem("Undo");
-		redoItem = new JMenuItem("Redo");
+		undoItem = new JMenuItem("Undo    Ctrl+Z");
+		redoItem = new JMenuItem("Redo    Ctrl+Y");
 		exportToGifItem = new JMenuItem("Export to .gif");
 		settingsItem = new JMenuItem("Settings");
 		saveCheckpointItem = new JMenuItem("Save Checkpoint");
@@ -295,7 +297,32 @@ public class GUI {
 		frame.setJMenuBar(menuBar);
 
 		frame.setVisible(true);
+		frame.addKeyListener(undoRedoKeyListener);
 	}
+
+	private static final KeyListener undoRedoKeyListener = new KeyListener() {
+		@Override
+		public void keyTyped(KeyEvent e) {
+			// System.out.println("keyTyped = " + KeyEvent.getKeyText(e.getKeyCode()));
+		}
+
+		@Override
+		public void keyPressed(KeyEvent e) {
+			// System.out.println("keyPressed = " + KeyEvent.getKeyText(e.getKeyCode()));
+			if (((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0) &&
+					(e.getKeyCode() == KeyEvent.VK_Z)) {
+				undoLastMove();
+			} else if (((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0) &&
+					(e.getKeyCode() == KeyEvent.VK_Y)) {
+				redoNextMove();
+			}
+		}
+
+		@Override
+		public void keyReleased(KeyEvent e) {
+			// System.out.println("keyReleased = " + KeyEvent.getKeyText(e.getKeyCode()));
+		}
+	};
 
 	private static void initializeAI() {
 		if (gameParameters.getAiType() == AiType.PL_RESOLUTION_AI) {
@@ -461,7 +488,7 @@ public class GUI {
 	private static void initializeGUI() {
 		initializeNorthToolbar();
 		initializeMinesweeperBoardPanel();
-		initializeMinesweeperBoardSquareButtons();
+		initializeMinesweeperBoardButtons();
 		initializeSouthToolbar();
 	}
 
@@ -527,9 +554,8 @@ public class GUI {
 	}
 
 
-	public static void initializeMinesweeperBoardSquareButtons() {
-
-		minesweeperBoardSquares = new JButton[gameParameters.getNumOfRows()][gameParameters.getNumOfColumns()];
+	public static void initializeMinesweeperBoardButtons() {
+		minesweeperBoardButtons = new JButton[gameParameters.getNumOfRows()][gameParameters.getNumOfColumns()];
 
 		// Create the Minesweeper board square buttons.
 		Insets buttonMargin = new Insets(0, 0, 0, 0);
@@ -548,6 +574,7 @@ public class GUI {
 
 				// button.setBorderPainted(false);
 				button.setFocusPainted(false);
+				button.setFocusable(false);
 				// button.setRolloverEnabled(true);
 				// button.setOpaque(false);
 
@@ -577,7 +604,7 @@ public class GUI {
 					}
 				});
 
-				minesweeperBoardSquares[i][j] = button;
+				minesweeperBoardButtons[i][j] = button;
 			}
 		}
 
@@ -585,7 +612,7 @@ public class GUI {
 
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
-				minesweeperBoardPanel.add(minesweeperBoardSquares[i][j]);
+				minesweeperBoardPanel.add(minesweeperBoardButtons[i][j]);
 			}
 		}
 
@@ -813,7 +840,7 @@ public class GUI {
 
 		setTurnMessage();
 
-		JButton button = minesweeperBoardSquares[row][column];
+		JButton button = minesweeperBoardButtons[row][column];
 
 		button.setBackground(GuiConstants.PROBED_SQUARE_COLOR);
 
@@ -872,7 +899,7 @@ public class GUI {
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
-		JButton button = minesweeperBoardSquares[row][column];
+		JButton button = minesweeperBoardButtons[row][column];
 
 		button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
@@ -917,7 +944,7 @@ public class GUI {
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
-		JButton button = minesweeperBoardSquares[row][column];
+		JButton button = minesweeperBoardButtons[row][column];
 
 		button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
@@ -954,7 +981,7 @@ public class GUI {
 		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
-		JButton button = minesweeperBoardSquares[row][column];
+		JButton button = minesweeperBoardButtons[row][column];
 
 		button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
@@ -1013,7 +1040,7 @@ public class GUI {
 	private static void drawProbedSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
-				JButton button = minesweeperBoardSquares[i][j];
+				JButton button = minesweeperBoardButtons[i][j];
 
 				if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.PROBED) {
 					button.setBackground(GuiConstants.PROBED_SQUARE_COLOR);
@@ -1031,7 +1058,7 @@ public class GUI {
 	private static void redrawSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
-				JButton button = minesweeperBoardSquares[i][j];
+				JButton button = minesweeperBoardButtons[i][j];
 
 				if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.PROBED) {
 					button.setBackground(GuiConstants.PROBED_SQUARE_COLOR);
@@ -1075,7 +1102,7 @@ public class GUI {
 	private static void probeAllSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
-				JButton button = minesweeperBoardSquares[i][j];
+				JButton button = minesweeperBoardButtons[i][j];
 
 				if (minesweeperBoard.getGameBoard()[i][j].getSquareType() != SquareType.PROBED
 						|| minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.MINE) {
