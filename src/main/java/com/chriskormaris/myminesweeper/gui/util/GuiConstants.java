@@ -46,6 +46,23 @@ public class GuiConstants {
 	public static final String SEVEN_IMG_PATH = IMG_PATH + "number_7.png";
 	public static final String EIGHT_IMG_PATH = IMG_PATH + "number_8.png";
 
+	public static final String RULES = "Play the traditional Minesweeper game, on a 10x10 or 16x30 dimensions board (or with other dimensions of your choice).\n"
+			+ "Your goal is to flag only the mine squares and probe all other squares, without making a mistake or running out of time!\n"
+			+ "The option to play with a countdown timer is optional.\n"
+			+ "To determine if a square contains a mine, you need to look at the open neighbor squares,\n"
+			+ "which will either be empty or will contain a number, indicating the square's number of neighbor squares with a mine.\n"
+			+ "Do a left click to probe a square. Do a right click to flag, un-flag or place a question mark on a square.";
+
+	public static final String AI_DESCRIPTION = "I've implemented two AI algorithms that use Propositional Logic with sub-clauses in CNF,\n" +
+			"to store the state of the unprobed neighbor squares, that exist next to probed squares.\n"
+			+ "    1) The first AI is faster, but has lower probability to win. I've named it \"Fast AI\".\n"
+			+ "The \"Fast AI\" searches the Knowledge Base (KB) for sub-clauses with a single literal, for all the squares of the board.\n"
+			+ "    2) The second AI is slower in big boards, but has higher probability to win. I've named it \"PL Resolution AI\".\n"
+			+ "The \"PL Resolution AI\" does the following process:\n"
+			+ "First, just like the \"Fast AI\", it searches the Knowledge Base (KB) for sub-clauses with a single literal,\n"
+			+ "for all the squares of the board.\n"
+			+ "Then, if no such sub-clause is found, it applies PL resolution on all the squares of the board.";
+
 	private GuiConstants() {
 	}  // Prevents instantiation.
 
