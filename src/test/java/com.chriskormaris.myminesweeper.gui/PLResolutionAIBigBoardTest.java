@@ -12,8 +12,7 @@ public class PLResolutionAIBigBoardTest {
 	public void testCustomMineSweeper() {
 		String title = "PL Resolution AI Test (16x30 MineSweeper)";
 
-		@SuppressWarnings("unused")
-		GUI gui = new GUI(title);
+		GUI.create(title);
 
 		GUI.newGameParameters.setNumOfRows(16);
 		GUI.newGameParameters.setNumOfColumns(30);

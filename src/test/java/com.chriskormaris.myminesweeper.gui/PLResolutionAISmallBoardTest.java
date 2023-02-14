@@ -14,8 +14,7 @@ public class PLResolutionAISmallBoardTest {
 	public void testCustomMineSweeper() {
 		String title = "PL Resolution AI Test (10x10 MineSweeper)";
 
-		@SuppressWarnings("unused")
-		GUI gui = new GUI(title);
+		GUI.create(title);
 
 		int n1 = GUI.minesweeperBoard.getNumOfRows();
 		int n2 = GUI.minesweeperBoard.getNumOfColumns();
