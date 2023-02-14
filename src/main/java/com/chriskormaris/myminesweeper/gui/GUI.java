@@ -53,19 +53,19 @@ public class GUI {
 
 	public static JFrame frame;
 
-	public static JPanel gui;
-	public static JPanel minesweeperBoardPanel;
+	private static JPanel gui;
+	private static JPanel minesweeperBoardPanel;
 
-	public static JToolBar northTools;
-	public static JToolBar southTools;
+	private static JToolBar northTools;
+	private static JToolBar southTools;
 
-	public static JLabel turnLabel;
-	public static JLabel remainingFlagsLabel;
-	public static JLabel remainingSecondsLabel;
+	private static JLabel turnLabel;
+	private static JLabel remainingFlagsLabel;
+	private static JLabel remainingSecondsLabel;
 
 	// The position (0, 0) of the gameBoardSquares,
 	// corresponds to the position (0, 0) of the Minesweeper's gameBoard.
-	public static JButton[][] minesweeperBoardButtons;
+	private static JButton[][] minesweeperBoardButtons;
 
 	// The position (0, 0) of the "minesweeperBoard.getGameBoard()" is the upper left button
 	// of the JButton array "minesweeperBoardSquares".
@@ -74,19 +74,19 @@ public class GUI {
 	public static MinesweeperBoard minesweeperBoard;
 
 	// These stacks of "MinesweeperBoard" objects are used to handle the "undo" and "redo" functionality.
-	public static Stack<MinesweeperBoard> previousMinesweeperBoards;
-	public static Stack<MinesweeperBoard> redoMinesweeperBoards;
+	private static Stack<MinesweeperBoard> previousMinesweeperBoards;
+	private static Stack<MinesweeperBoard> redoMinesweeperBoards;
 
-	public static boolean buttonsEnabled;
-	public static MinesweeperBoard savedGameBoard;
-	public static Timer timer;
-	public static int elapsedSeconds;
+	private static boolean buttonsEnabled;
+	private static MinesweeperBoard savedGameBoard;
+	private static Timer timer;
+	private static int elapsedSeconds;
 
 	// This variable is used to fix a bug about popping up the gameOver window twice,
 	// when winning the game.
-	public static boolean isGameOver;
+	private static boolean isGameOver;
 
-	public static AI ai;
+	private static AI ai;
 
 	private static JMenuItem undoItem;
 	private static JMenuItem redoItem;
