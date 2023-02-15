@@ -12,7 +12,7 @@ public class PLResolutionAISmallBoardTest {
 
 	@Test
 	public void testCustomMineSweeper() {
-		String title = "PL Resolution AI Test (10x10 MineSweeper)";
+		String title = "PL Resolution AI Test (10x10 Minesweeper)";
 
 		GUI.create(title);
 
@@ -20,7 +20,13 @@ public class PLResolutionAISmallBoardTest {
 		int n2 = GUI.minesweeperBoard.getNumOfColumns();
 		for (int i = 0; i < n1; i++) {
 			for (int j = 0; j < n2; j++) {
-				GUI.minesweeperBoard.getGameBoard()[i][j] = new Square(i, j, SquareContent.OPEN, 0, SquareType.UNPROBED);
+				GUI.minesweeperBoard.getGameBoard()[i][j] = new Square(
+						i,
+						j,
+						SquareContent.OPEN,
+						0,
+						SquareType.UNPROBED
+				);
 			}
 		}
 

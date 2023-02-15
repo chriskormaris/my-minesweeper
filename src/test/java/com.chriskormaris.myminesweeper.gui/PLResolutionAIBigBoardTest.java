@@ -10,7 +10,7 @@ public class PLResolutionAIBigBoardTest {
 
 	@Test
 	public void testCustomMineSweeper() {
-		String title = "PL Resolution AI Test (16x30 MineSweeper)";
+		String title = "PL Resolution AI Test (16x30 Minesweeper)";
 
 		GUI.create(title);
 

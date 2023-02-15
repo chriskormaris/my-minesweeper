@@ -10,7 +10,7 @@ public class CustomMinesweeperTest {
 
 	@Test
 	public void testCustomMineSweeper() {
-		String title = "Custom MineSweeper";
+		String title = "Custom Minesweeper";
 
 		GUI.create(title);
 
@@ -18,7 +18,13 @@ public class CustomMinesweeperTest {
 		int n2 = GUI.gameParameters.getNumOfColumns();
 		for (int i = 0; i < n1; i++) {
 			for (int j = 0; j < n2; j++) {
-				GUI.minesweeperBoard.getGameBoard()[i][j] = new Square(i, j, SquareContent.OPEN, 0, SquareType.UNPROBED);
+				GUI.minesweeperBoard.getGameBoard()[i][j] = new Square(
+						i,
+						j,
+						SquareContent.OPEN,
+						0,
+						SquareType.UNPROBED
+				);
 			}
 		}
 
