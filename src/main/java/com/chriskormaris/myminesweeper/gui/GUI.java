@@ -433,13 +433,13 @@ public class GUI {
 			redrawSquares();
 
 			if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
-				if (minesweeperBoard.hasLandedOnMine()) {
+				if (minesweeperBoard.isLandedOnMine()) {
 					gameOver(HUMAN_LANDED_ON_MINE_MESSAGE, "You Lose");
 				} else if (minesweeperBoard.isWin()) {
 					gameOver(HUMAN_WINS_MESSAGE, "You Win");
 				}
 			} else {
-				if (minesweeperBoard.hasLandedOnMine()) {
+				if (minesweeperBoard.isLandedOnMine()) {
 					gameOver(AI_LANDED_ON_MINE_MESSAGE, "AI Loses");
 				} else if (minesweeperBoard.isWin()) {
 					gameOver(HUMAN_WINS_MESSAGE, "AI Wins");

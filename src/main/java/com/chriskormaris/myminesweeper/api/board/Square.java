@@ -2,7 +2,9 @@ package com.chriskormaris.myminesweeper.api.board;
 
 import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
+import lombok.Data;
 
+@Data
 public class Square {
 
 	private int row;
@@ -39,51 +41,12 @@ public class Square {
 		this.squareType = otherSquare.getSquareType();
 	}
 
-	public int getRow() {
-		return row;
-	}
-
-	public void setRow(int row) {
-		this.row = row;
-	}
-
-	public int getColumn() {
-		return column;
-	}
-
-	public void setColumn(int column) {
-		this.column = column;
-	}
-
-	public SquareContent getSquareContent() {
-		return squareContent;
-	}
-
-	public void setSquareContent(SquareContent squareType) {
-		this.squareContent = squareType;
-	}
-
-	public int getValue() {
-		return value;
-	}
-
-	public void setValue(int value) {
-		this.value = value;
-	}
-
-	public SquareType getSquareType() {
-		return squareType;
-	}
-
-	public void setSquareType(SquareType squareType) {
-		this.squareType = squareType;
-	}
-
 	public String printSquareContent() {
 		switch (value) {
 			case -1:
 				return "*";
 			case 0:
+			default:
 				return "0";
 			case 1:
 				return "1";
@@ -101,14 +64,13 @@ public class Square {
 				return "7";
 			case 8:
 				return "8";
-			default:
-				return "0";
 		}
 	}
 
 	public String printSquareType() {
 		switch (squareType) {
 			case UNPROBED:
+			default:
 				return " ";
 			case PROBED:
 				// return "P";
@@ -117,46 +79,12 @@ public class Square {
 				return "F";
 			case QUESTION_MARK:
 				return "?";
-			default:
-				return " ";
 		}
 	}
 
 	@Override
 	public String toString() {
 		return printSquareType();
-	}
-
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + ((squareContent == null) ? 0 : squareContent.hashCode());
-		result = prime * result + ((squareType == null) ? 0 : squareType.hashCode());
-		result = prime * result + column;
-		result = prime * result + row;
-		result = prime * result + value;
-		return result;
-	}
-
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		Square other = (Square) obj;
-		if (squareContent != other.squareContent)
-			return false;
-		if (squareType != other.squareType)
-			return false;
-		if (column != other.column)
-			return false;
-		if (row != other.row)
-			return false;
-		return value == other.value;
 	}
 
 }

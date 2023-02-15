@@ -7,11 +7,12 @@ import com.chriskormaris.myminesweeper.api.board.MinesweeperBoard;
 import com.chriskormaris.myminesweeper.api.board.Square;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
-import com.chriskormaris.myminesweeper.api.util.Utilities;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class FastAI extends AI {
 
@@ -97,8 +98,8 @@ public class FastAI extends AI {
 		// These variables are used when we have only 1 flag left, and we are not sure
 		// which square to flag.
 		Square commonNeighbor = null;
-		List<Square> allUnprobedNeighborSquares = new ArrayList<>();
-		List<Square> previousUnprobedNeighborSquares = new ArrayList<>();
+		Set<Square> allUnprobedNeighborSquares = new HashSet<>();
+		Set<Square> previousUnprobedNeighborSquares = new HashSet<>();
 
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
@@ -106,11 +107,11 @@ public class FastAI extends AI {
 
 				Square currentSquare = board.getGameBoard()[i][j];
 
-				List<Square> unprobedNeighborSquares = board.getNeighborsOfGivenSquareType(
+				Set<Square> unprobedNeighborSquares = board.getNeighborsOfGivenSquareType(
 						currentSquare,
 						SquareType.UNPROBED
 				);
-				List<Square> flaggedNeighborSquares = board.getNeighborsOfGivenSquareType(
+				Set<Square> flaggedNeighborSquares = board.getNeighborsOfGivenSquareType(
 						currentSquare,
 						SquareType.FLAGGED
 				);
@@ -123,16 +124,15 @@ public class FastAI extends AI {
 					// If the remaining number of flags is 1 and we can't find for sure the square to flag,
 					// we search for a common UNPROBED neighbor between the squares
 					// that have un-flagged mine neighbor squares.
-					if (currentSquare.getSquareContent() == SquareContent.NUMBER
-							&& board.getNumOfRemainingFlags() == 1) {
+					if (board.getNumOfRemainingFlags() == 1) {
 						/* Special case. */
 						if (currentSquare.getValue() != flaggedNeighborSquares.size()) {
-							allUnprobedNeighborSquares = Utilities.union(allUnprobedNeighborSquares, unprobedNeighborSquares);
+							allUnprobedNeighborSquares.addAll(unprobedNeighborSquares);
 							// Find the common elements.
 							previousUnprobedNeighborSquares.retainAll(unprobedNeighborSquares);
 							if (previousUnprobedNeighborSquares.size() == 1) {
 								// Return the common neighbor.
-								commonNeighbor = unprobedNeighborSquares.get(0);
+								commonNeighbor = unprobedNeighborSquares.iterator().next();
 								// System.out.println("Special Case (1 remaining flag and this is the common neighbor)");
 								// Add the common mine neighbor to KB.
 								addSquareLiteralToKB(board, KB, commonNeighbor, false);
@@ -173,8 +173,8 @@ public class FastAI extends AI {
 			MinesweeperBoard board,
 			CNFClause KB,
 			Square currentSquare,
-			List<Square> unprobedNeighborSquares,
-			List<Square> flaggedNeighborSquares
+			Set<Square> unprobedNeighborSquares,
+			Set<Square> flaggedNeighborSquares
 	) {
 		int squareValue = currentSquare.getValue();
 

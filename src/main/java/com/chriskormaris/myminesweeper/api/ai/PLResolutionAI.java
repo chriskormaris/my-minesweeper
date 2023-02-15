@@ -30,7 +30,7 @@ public class PLResolutionAI extends FastAI {
 			for (int j = 0; j < numOfColumns; j++) {
 				Square currentSquare = board.getGameBoard()[i][j];
 				if (currentSquare.getSquareType() == SquareType.PROBED) {
-					List<Square> unprobedNeighborSquares = board.getNeighborsOfGivenSquareType(
+					Set<Square> unprobedNeighborSquares = board.getNeighborsOfGivenSquareType(
 							currentSquare,
 							SquareType.UNPROBED
 					);

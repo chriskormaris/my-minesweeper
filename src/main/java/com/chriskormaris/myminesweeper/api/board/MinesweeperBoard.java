@@ -3,12 +3,18 @@ package com.chriskormaris.myminesweeper.api.board;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 import com.chriskormaris.myminesweeper.api.util.Constants;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 
+@Getter
+@Setter
 public class MinesweeperBoard {
 
 	private final int numOfRows;
@@ -153,7 +159,7 @@ public class MinesweeperBoard {
 
 		this.numOfRemainingFlags = otherBoard.getNumOfRemainingFlags();
 		this.turn = otherBoard.getTurn();
-		this.landedOnMine = otherBoard.hasLandedOnMine();
+		this.landedOnMine = otherBoard.isLandedOnMine();
 		this.timeUp = otherBoard.isTimeUp();
 		this.win = otherBoard.isWin();
 	}
@@ -197,7 +203,7 @@ public class MinesweeperBoard {
 	public void addNumbers() {
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				List<Square> neighborMineSquare = getNeighborsOfGivenSquareContent(gameBoard[i][j], SquareContent.MINE);
+				Set<Square> neighborMineSquare = getNeighborsOfGivenSquareContent(gameBoard[i][j], SquareContent.MINE);
 				int numOfNeighborMines = neighborMineSquare.size();
 				if (numOfNeighborMines > 0 && gameBoard[i][j].getSquareContent() != SquareContent.MINE) {
 					gameBoard[i][j].setSquareContent(SquareContent.NUMBER);
@@ -434,8 +440,8 @@ public class MinesweeperBoard {
 		return numOfFlags;
 	}
 
-	public List<Square> getNeighborsOfGivenSquareType(Square square, SquareType squareType) {
-		List<Square> neighborSquares = new ArrayList<>();
+	public Set<Square> getNeighborsOfGivenSquareType(Square square, SquareType squareType) {
+		Set<Square> neighborSquares = new HashSet<>();
 
 		int row = square.getRow();
 		int column = square.getColumn();
@@ -499,8 +505,8 @@ public class MinesweeperBoard {
 		return neighborSquares;
 	}
 
-	public List<Square> getNeighborsOfGivenSquareContent(Square square, SquareContent squareContent) {
-		List<Square> neighborSquares = new ArrayList<>();
+	public Set<Square> getNeighborsOfGivenSquareContent(Square square, SquareContent squareContent) {
+		Set<Square> neighborSquares = new HashSet<>();
 
 		int row = square.getRow();
 		int column = square.getColumn();
@@ -562,90 +568,6 @@ public class MinesweeperBoard {
 		}
 
 		return neighborSquares;
-	}
-
-	public Move getLastMove() {
-		return lastMove;
-	}
-
-	public void setLastMove(Move move) {
-		this.lastMove.setRow(move.getRow());
-		this.lastMove.setColumn(move.getColumn());
-	}
-
-	public Square[][] getGameBoard() {
-		return gameBoard;
-	}
-
-	public void setGameBoard(Square[][] otherGameBoard) {
-		int n1 = otherGameBoard.length;
-		int n2 = otherGameBoard[0].length;
-		this.gameBoard = new Square[n1][n2];
-		for (int i = 0; i < n1; i++) {
-			for (int j = 0; j < n2; j++) {
-				this.gameBoard[i][j] = new Square(otherGameBoard[i][j]);
-			}
-		}
-	}
-
-	public int getNumOfRows() {
-		return numOfRows;
-	}
-
-	public int getNumOfColumns() {
-		return numOfColumns;
-	}
-
-	public int getNumOfMines() {
-		return numOfMines;
-	}
-
-	public int getNumOfRemainingFlags() {
-		return numOfRemainingFlags;
-	}
-
-	public void setNumOfRemainingFlags(int numOfRemainingFlags) {
-		this.numOfRemainingFlags = numOfRemainingFlags;
-	}
-
-	public int getTurn() {
-		return turn;
-	}
-
-	public void setTurn(int turn) {
-		this.turn = turn;
-	}
-
-	public boolean hasLandedOnMine() {
-		return landedOnMine;
-	}
-
-	public void setLandedOnMine(boolean landedOnMine) {
-		this.landedOnMine = landedOnMine;
-	}
-
-	public boolean isTimeUp() {
-		return timeUp;
-	}
-
-	public void setTimeUp(boolean timeUp) {
-		this.timeUp = timeUp;
-	}
-
-	public boolean isWin() {
-		return win;
-	}
-
-	public void setWin(boolean win) {
-		this.win = win;
-	}
-
-	public double[][] getMineProbabilities() {
-		return mineProbabilities;
-	}
-
-	public void setMineProbabilities(double[][] mineProbabilities) {
-		this.mineProbabilities = mineProbabilities;
 	}
 
 	@Override
