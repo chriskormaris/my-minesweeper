@@ -74,7 +74,7 @@ public class GUI {
 	public static MinesweeperBoard minesweeperBoard;
 
 	// These stacks of "MinesweeperBoard" objects are used to handle the "undo" and "redo" functionality.
-	private static Stack<MinesweeperBoard> previousMinesweeperBoards;
+	private static Stack<MinesweeperBoard> undoMinesweeperBoards;
 	private static Stack<MinesweeperBoard> redoMinesweeperBoards;
 
 	private static boolean buttonsEnabled;
@@ -108,7 +108,7 @@ public class GUI {
 
 		minesweeperBoard = new MinesweeperBoard();
 
-		previousMinesweeperBoards = new Stack<>();
+		undoMinesweeperBoards = new Stack<>();
 		redoMinesweeperBoards = new Stack<>();
 
 		// Change JDialog style.
@@ -376,12 +376,12 @@ public class GUI {
 
 
 	private static void undo() {
-		if (!previousMinesweeperBoards.isEmpty()) {
+		if (!undoMinesweeperBoards.isEmpty()) {
 			System.out.println("Undo is pressed!");
 
 			redoMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 
-			minesweeperBoard = previousMinesweeperBoards.pop();
+			minesweeperBoard = undoMinesweeperBoards.pop();
 
 			isGameOver = false;
 
@@ -406,7 +406,7 @@ public class GUI {
 				}
 			}
 
-			if (previousMinesweeperBoards.isEmpty()) {
+			if (undoMinesweeperBoards.isEmpty()) {
 				undoItem.setEnabled(false);
 			}
 
@@ -422,7 +422,7 @@ public class GUI {
 		if (!redoMinesweeperBoards.isEmpty()) {
 			System.out.println("Redo is pressed!");
 
-			previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
+			undoMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 
 			minesweeperBoard = redoMinesweeperBoards.pop();
 
@@ -713,7 +713,7 @@ public class GUI {
 				gameParameters.getNumOfMines()
 		);
 
-		previousMinesweeperBoards.clear();
+		undoMinesweeperBoards.clear();
 		redoMinesweeperBoards.clear();
 
 		if (undoItem != null) {
@@ -828,7 +828,7 @@ public class GUI {
 			SoundUtils.playSound("click.wav");
 		}
 
-		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
+		undoMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
 		Move move = new Move(row, column, SquareType.PROBED);
@@ -895,7 +895,7 @@ public class GUI {
 			SoundUtils.playSound("click.wav");
 		}
 
-		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
+		undoMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
 		JButton button = minesweeperBoardButtons[row][column];
@@ -940,7 +940,7 @@ public class GUI {
 			SoundUtils.playSound("click.wav");
 		}
 
-		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
+		undoMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
 		JButton button = minesweeperBoardButtons[row][column];
@@ -977,7 +977,7 @@ public class GUI {
 			SoundUtils.playSound("click.wav");
 		}
 
-		previousMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
+		undoMinesweeperBoards.push(new MinesweeperBoard(minesweeperBoard));
 		undoItem.setEnabled(true);
 
 		JButton button = minesweeperBoardButtons[row][column];
