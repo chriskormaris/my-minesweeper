@@ -192,11 +192,11 @@ public class GUI {
 		newGameItem.addActionListener(e -> startNewGame());
 
 		undoItem.addActionListener(e -> {
-			undoLastMove();
+			undo();
 			saveCheckpointItem.setEnabled(true);
 		});
 
-		redoItem.addActionListener(e -> redoNextMove());
+		redoItem.addActionListener(e -> redo());
 
 		exportToGifItem.addActionListener(e -> exportToGif());
 
@@ -311,9 +311,9 @@ public class GUI {
 		public void keyPressed(KeyEvent e) {
 			// System.out.println("keyPressed = " + KeyEvent.getKeyText(e.getKeyCode()));
 			if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Z) {
-				undoLastMove();
+				undo();
 			} else if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Y) {
-				redoNextMove();
+				redo();
 			}
 		}
 
@@ -375,7 +375,7 @@ public class GUI {
 	}
 
 
-	private static void undoLastMove() {
+	private static void undo() {
 		if (!previousMinesweeperBoards.isEmpty()) {
 			System.out.println("Undo is pressed!");
 
@@ -418,7 +418,7 @@ public class GUI {
 
 	// NOTE: We are not able to perform a redo,
 	// if we are in a terminal state, because the game has ended.
-	private static void redoNextMove() {
+	private static void redo() {
 		if (!redoMinesweeperBoards.isEmpty()) {
 			System.out.println("Redo is pressed!");
 
