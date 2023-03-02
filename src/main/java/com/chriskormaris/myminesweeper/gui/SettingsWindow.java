@@ -36,7 +36,7 @@ public class SettingsWindow extends JFrame {
 	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 0, 100, 1);
 	private final JSpinner num_of_mines_spinner = new JSpinner(numOfMinesSpinnerModel);
 	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 1, 1200, 1);
-	private final JSpinner gameover_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
+	private final JSpinner game_over_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
 
 	private final Component parentComponent;
 	private final GameParameters newGameParameters;
@@ -178,7 +178,7 @@ public class SettingsWindow extends JFrame {
 		add(num_of_columns_spinner);
 		add(num_of_mines_spinner);
 		add(enable_time_limit_check_box);
-		add(gameover_seconds_spinner);
+		add(game_over_seconds_spinner);
 		/*----------*/
 
 		/* Set bounds for labels. */
@@ -206,7 +206,7 @@ public class SettingsWindow extends JFrame {
 		num_of_columns_spinner.setBounds(225, 200, 180, 25);
 		num_of_mines_spinner.setBounds(225, 235, 180, 25);
 		enable_time_limit_check_box.setBounds(225, 270, 180, 25);
-		gameover_seconds_spinner.setBounds(225, 305, 180, 25);
+		game_over_seconds_spinner.setBounds(225, 305, 180, 25);
 		/*----------*/
 
 		apply = new JButton("Apply");
@@ -244,7 +244,7 @@ public class SettingsWindow extends JFrame {
 					int numOfMines = (int) num_of_mines_spinner.getValue();
 					numOfMines = Math.min(numOfMines, numOfRows * numOfColumns);
 					boolean enableTimeLimit = enable_time_limit_check_box.isSelected();
-					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
+					int gameOverSeconds = (int) game_over_seconds_spinner.getValue();
 					int squarePixelSize = (Toolkit.getDefaultToolkit().getScreenSize().getHeight() >= 1080)
 							? GuiConstants.BIG_SCREEN_SQUARE_PIXEL_SIZE : GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
 					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12)
