@@ -18,25 +18,25 @@ public class SettingsWindow extends JFrame {
 	public static int width = 480;
 	public static int height = 460;
 
-	private final JComboBox<String> gui_style_drop_down;
-	// private final JComboBox<String> square_color_drop_down;
-	// private final JComboBox<String> probed_square_color_drop_down;
-	private final JCheckBox enable_sounds_check_box;
-	private final JComboBox<String> player_type_drop_down;
-	private final JComboBox<String> ai_type_drop_down;
-	private final JCheckBox enable_time_limit_check_box;
+	private final JComboBox<String> guiStyleDropDown;
+	// private final JComboBox<String> squareColorDropDown;
+	// private final JComboBox<String> probedSquareColorDropDown;
+	private final JCheckBox enableSoundsCheckBox;
+	private final JComboBox<String> playerTypeDropDown;
+	private final JComboBox<String> aiTypeDropDown;
+	private final JCheckBox enableTimeLimitCheckBox;
 
 	private final JButton apply;
 	private final JButton cancel;
 
-	SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 5, 16, 1);
-	private final JSpinner num_of_rows_spinner = new JSpinner(numOfRowsSpinnerModel);
-	SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 5, 30, 1);
-	private final JSpinner num_of_columns_spinner = new JSpinner(numOfColumnsSpinnerModel);
-	SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 0, 100, 1);
-	private final JSpinner num_of_mines_spinner = new JSpinner(numOfMinesSpinnerModel);
-	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 1, 1200, 1);
-	private final JSpinner game_over_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
+	private final SpinnerModel numOfRowsSpinnerModel = new SpinnerNumberModel(10, 5, 16, 1);
+	private final JSpinner numOfRowsSpinner = new JSpinner(numOfRowsSpinnerModel);
+	private final SpinnerModel numOfColumnsSpinnerModel = new SpinnerNumberModel(10, 5, 30, 1);
+	private final JSpinner numOfColumnsSpinner = new JSpinner(numOfColumnsSpinnerModel);
+	private final SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 0, 100, 1);
+	private final JSpinner numOfMinesSpinner = new JSpinner(numOfMinesSpinnerModel);
+	private final SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 1, 1200, 1);
+	private final JSpinner gameOverSecondsSpinner = new JSpinner(gameOverSecondsSpinnerModel);
 
 	private final Component parentComponent;
 	private final GameParameters newGameParameters;
@@ -99,59 +99,59 @@ public class SettingsWindow extends JFrame {
 		/* Initialize input items. */
 
 		/*----------*/
-		gui_style_drop_down = new JComboBox<>();
-		gui_style_drop_down.addItem("Cross-platform style");
-		gui_style_drop_down.addItem("Nimbus style");
+		guiStyleDropDown = new JComboBox<>();
+		guiStyleDropDown.addItem("Cross-platform style");
+		guiStyleDropDown.addItem("Nimbus style");
 
 		if (selectedGuiStyle == GuiStyle.CROSS_PLATFORM_STYLE) {
-			gui_style_drop_down.setSelectedIndex(0);
+			guiStyleDropDown.setSelectedIndex(0);
 		} else if (selectedGuiStyle == GuiStyle.NIMBUS_STYLE) {
-			gui_style_drop_down.setSelectedIndex(1);
+			guiStyleDropDown.setSelectedIndex(1);
 		}
 		/*----------*/
 
 		/*----------*/
-		enable_sounds_check_box = new JCheckBox();
-		enable_sounds_check_box.setSelected(enableSounds);
+		enableSoundsCheckBox = new JCheckBox();
+		enableSoundsCheckBox.setSelected(enableSounds);
 		/*----------*/
 
 		/*----------*/
-		player_type_drop_down = new JComboBox<>();
-		player_type_drop_down.addItem("Human");
-		player_type_drop_down.addItem("CNF AI");
+		playerTypeDropDown = new JComboBox<>();
+		playerTypeDropDown.addItem("Human");
+		playerTypeDropDown.addItem("CNF AI");
 
 		if (selectedPlayerType == PlayerType.HUMAN) {
-			player_type_drop_down.setSelectedIndex(0);
+			playerTypeDropDown.setSelectedIndex(0);
 		} else if (selectedPlayerType == PlayerType.CNF_AI) {
-			player_type_drop_down.setSelectedIndex(1);
+			playerTypeDropDown.setSelectedIndex(1);
 		}
 		/*----------*/
 
 		/*----------*/
-		ai_type_drop_down = new JComboBox<>();
-		ai_type_drop_down.addItem("Fast AI");
-		ai_type_drop_down.addItem("PL Resolution AI");
+		aiTypeDropDown = new JComboBox<>();
+		aiTypeDropDown.addItem("Fast AI");
+		aiTypeDropDown.addItem("PL Resolution AI");
 
 		if (selectedAiType == AiType.FAST_AI) {
-			ai_type_drop_down.setSelectedIndex(0);
+			aiTypeDropDown.setSelectedIndex(0);
 		} else if (selectedAiType == AiType.PL_RESOLUTION_AI) {
-			ai_type_drop_down.setSelectedIndex(1);
+			aiTypeDropDown.setSelectedIndex(1);
 		}
 		/*----------*/
 
 		/*----------*/
-		// square_color_drop_down = new JComboBox<String>();
-		// square_color_drop_down.addItem("Dark Green");
-		// square_color_drop_down.addItem("Black");
-		// square_color_drop_down.addItem("Dark Gray");
-		// square_color_drop_down.addItem("Gray");
+		// squareColorDropDown = new JComboBox<String>();
+		// squareColorDropDown.addItem("Dark Green");
+		// squareColorDropDown.addItem("Black");
+		// squareColorDropDown.addItem("Dark Gray");
+		// squareColorDropDown.addItem("Gray");
 		/*----------*/
 
 		/*----------*/
-		// probed_square_color_drop_down = new JComboBox<String>();
-		// probed_square_color_drop_down.addItem("White");
-		// probed_square_color_drop_down.addItem("Light Gray");
-		// probed_square_color_drop_down.addItem("Pink");
+		// probed_squareColorDropDown = new JComboBox<String>();
+		// probed_squareColorDropDown.addItem("White");
+		// probed_squareColorDropDown.addItem("Light Gray");
+		// probed_squareColorDropDown.addItem("Pink");
 		/*----------*/
 
 		/*----------*/
@@ -161,24 +161,24 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 
 		/*----------*/
-		enable_time_limit_check_box = new JCheckBox();
-		enable_time_limit_check_box.setSelected(enableTimeLimit);
+		enableTimeLimitCheckBox = new JCheckBox();
+		enableTimeLimitCheckBox.setSelected(enableTimeLimit);
 		/*----------*/
 
 		gameOverSecondsSpinnerModel.setValue(gameOverSeconds);
 
 		/* Add input items. */
-		add(gui_style_drop_down);
-		add(enable_sounds_check_box);
-		add(player_type_drop_down);
-		add(ai_type_drop_down);
-		// add(square_color_drop_down);
-		// add(probed_square_color_drop_down);
-		add(num_of_rows_spinner);
-		add(num_of_columns_spinner);
-		add(num_of_mines_spinner);
-		add(enable_time_limit_check_box);
-		add(game_over_seconds_spinner);
+		add(guiStyleDropDown);
+		add(enableSoundsCheckBox);
+		add(playerTypeDropDown);
+		add(aiTypeDropDown);
+		// add(squareColorDropDown);
+		// add(probed_squareColorDropDown);
+		add(numOfRowsSpinner);
+		add(numOfColumnsSpinner);
+		add(numOfMinesSpinner);
+		add(enableTimeLimitCheckBox);
+		add(gameOverSecondsSpinner);
 		/*----------*/
 
 		/* Set bounds for labels. */
@@ -196,17 +196,17 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 
 		/* Set bounds for input items. */
-		gui_style_drop_down.setBounds(225, 25, 180, 25);
-		enable_sounds_check_box.setBounds(225, 60, 180, 25);
-		player_type_drop_down.setBounds(225, 95, 180, 25);
-		ai_type_drop_down.setBounds(225, 130, 180, 25);
-		// square_color_drop_down.setBounds(225, 165, 180, 20);
-		// probed_square_color_drop_down.setBounds(225, 200, 180, 25);
-		num_of_rows_spinner.setBounds(225, 165, 180, 25);
-		num_of_columns_spinner.setBounds(225, 200, 180, 25);
-		num_of_mines_spinner.setBounds(225, 235, 180, 25);
-		enable_time_limit_check_box.setBounds(225, 270, 180, 25);
-		game_over_seconds_spinner.setBounds(225, 305, 180, 25);
+		guiStyleDropDown.setBounds(225, 25, 180, 25);
+		enableSoundsCheckBox.setBounds(225, 60, 180, 25);
+		playerTypeDropDown.setBounds(225, 95, 180, 25);
+		aiTypeDropDown.setBounds(225, 130, 180, 25);
+		// squareColorDropDown.setBounds(225, 165, 180, 20);
+		// probed_squareColorDropDown.setBounds(225, 200, 180, 25);
+		numOfRowsSpinner.setBounds(225, 165, 180, 25);
+		numOfColumnsSpinner.setBounds(225, 200, 180, 25);
+		numOfMinesSpinner.setBounds(225, 235, 180, 25);
+		enableTimeLimitCheckBox.setBounds(225, 270, 180, 25);
+		gameOverSecondsSpinner.setBounds(225, 305, 180, 25);
 		/*----------*/
 
 		apply = new JButton("Apply");
@@ -232,19 +232,19 @@ public class SettingsWindow extends JFrame {
 			} else if (ev.getSource() == apply) {
 				try {
 
-					GuiStyle guiStyle = GuiStyle.valueOf(gui_style_drop_down.getSelectedItem().toString()
+					GuiStyle guiStyle = GuiStyle.valueOf(guiStyleDropDown.getSelectedItem().toString()
 							.toUpperCase().replace("-", "_").replace(" ", "_"));
-					boolean enableSounds = enable_sounds_check_box.isSelected();
-					PlayerType playerType = PlayerType.valueOf(player_type_drop_down.getSelectedItem().toString()
+					boolean enableSounds = enableSoundsCheckBox.isSelected();
+					PlayerType playerType = PlayerType.valueOf(playerTypeDropDown.getSelectedItem().toString()
 							.toUpperCase().replace(" ", "_"));
-					AiType aiType = AiType.valueOf(ai_type_drop_down.getSelectedItem().toString().toUpperCase()
+					AiType aiType = AiType.valueOf(aiTypeDropDown.getSelectedItem().toString().toUpperCase()
 							.replace(" ", "_"));
-					int numOfRows = (int) num_of_rows_spinner.getValue();
-					int numOfColumns = (int) num_of_columns_spinner.getValue();
-					int numOfMines = (int) num_of_mines_spinner.getValue();
+					int numOfRows = (int) numOfRowsSpinner.getValue();
+					int numOfColumns = (int) numOfColumnsSpinner.getValue();
+					int numOfMines = (int) numOfMinesSpinner.getValue();
 					numOfMines = Math.min(numOfMines, numOfRows * numOfColumns);
-					boolean enableTimeLimit = enable_time_limit_check_box.isSelected();
-					int gameOverSeconds = (int) game_over_seconds_spinner.getValue();
+					boolean enableTimeLimit = enableTimeLimitCheckBox.isSelected();
+					int gameOverSeconds = (int) gameOverSecondsSpinner.getValue();
 					int squarePixelSize = (Toolkit.getDefaultToolkit().getScreenSize().getHeight() >= 1080)
 							? GuiConstants.BIG_SCREEN_SQUARE_PIXEL_SIZE : GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
 					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12)
