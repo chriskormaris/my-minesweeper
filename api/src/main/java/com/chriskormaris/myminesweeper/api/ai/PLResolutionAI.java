@@ -9,7 +9,6 @@ import com.chriskormaris.myminesweeper.api.enumeration.ResolutionResult;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class PLResolutionAI extends FastAI {

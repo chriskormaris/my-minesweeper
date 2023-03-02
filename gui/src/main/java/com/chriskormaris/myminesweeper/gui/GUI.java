@@ -35,13 +35,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.Stack;
 
-import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.AI_LANDED_ON_MINE_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.AI_WINS_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.HUMAN_LANDED_ON_MINE_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.HUMAN_WINS_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.OUT_OF_TIME_MESSAGE;
-import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.TITLE;
-
 
 public class GUI {
 
@@ -440,15 +433,15 @@ public class GUI {
 
 			if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
 				if (minesweeperBoard.isLandedOnMine()) {
-					gameOver(HUMAN_LANDED_ON_MINE_MESSAGE, "You Lose");
+					gameOver(GuiConstants.HUMAN_LANDED_ON_MINE_MESSAGE, "You Lose");
 				} else if (minesweeperBoard.isWin()) {
-					gameOver(HUMAN_WINS_MESSAGE, "You Win");
+					gameOver(GuiConstants.HUMAN_WINS_MESSAGE, "You Win");
 				}
 			} else {
 				if (minesweeperBoard.isLandedOnMine()) {
-					gameOver(AI_LANDED_ON_MINE_MESSAGE, "AI Loses");
+					gameOver(GuiConstants.AI_LANDED_ON_MINE_MESSAGE, "AI Loses");
 				} else if (minesweeperBoard.isWin()) {
-					gameOver(HUMAN_WINS_MESSAGE, "AI Wins");
+					gameOver(GuiConstants.HUMAN_WINS_MESSAGE, "AI Wins");
 				}
 			}
 
@@ -503,7 +496,7 @@ public class GUI {
 			if (!minesweeperBoard.isTerminalState()) {
 				if (gameParameters.getGameOverSeconds() - elapsedSeconds == 0 && gameParameters.isEnableTimeLimit()) {
 					minesweeperBoard.setTimeUp(true);
-					gameOver(OUT_OF_TIME_MESSAGE, "Out of Time");
+					gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
 				}
 				setRemainingSecondsMessage();
 				elapsedSeconds++;
@@ -864,9 +857,9 @@ public class GUI {
 
 			probeAllSquares();
 			if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
-				gameOver(HUMAN_LANDED_ON_MINE_MESSAGE, "Game Over");
+				gameOver(GuiConstants.HUMAN_LANDED_ON_MINE_MESSAGE, "Game Over");
 			} else {
-				gameOver(AI_LANDED_ON_MINE_MESSAGE, "Game Over");
+				gameOver(GuiConstants.AI_LANDED_ON_MINE_MESSAGE, "Game Over");
 			}
 		}
 
@@ -877,9 +870,9 @@ public class GUI {
 			minesweeperBoard.checkForWin();
 			if (minesweeperBoard.isWin()) {
 				if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
-					gameOver(HUMAN_WINS_MESSAGE, "You Win");
+					gameOver(GuiConstants.HUMAN_WINS_MESSAGE, "You Win");
 				} else {
-					gameOver(AI_WINS_MESSAGE, "AI Wins");
+					gameOver(GuiConstants.AI_WINS_MESSAGE, "AI Wins");
 				}
 			}
 		}
@@ -921,9 +914,9 @@ public class GUI {
 		minesweeperBoard.checkForWin();
 		if (minesweeperBoard.isWin()) {
 			if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
-				gameOver(HUMAN_WINS_MESSAGE, "You Win");
+				gameOver(GuiConstants.HUMAN_WINS_MESSAGE, "You Win");
 			} else {
-				gameOver(AI_WINS_MESSAGE, "AI Wins");
+				gameOver(GuiConstants.AI_WINS_MESSAGE, "AI Wins");
 			}
 		}
 
@@ -1150,7 +1143,7 @@ public class GUI {
 	}
 
 	public static void main(String[] args) {
-		create(TITLE);
+		create(GuiConstants.TITLE);
 
 		System.out.println("Minesweeper game board\n");
 		System.out.println(minesweeperBoard);
