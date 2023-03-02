@@ -38,9 +38,15 @@ public class SettingsWindow extends JFrame {
 	SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 1, 1200, 1);
 	private final JSpinner gameover_seconds_spinner = new JSpinner(gameOverSecondsSpinnerModel);
 
+	private final Component parentComponent;
+	private final GameParameters newGameParameters;
 
-	public SettingsWindow(Component parentComponent) {
+
+	public SettingsWindow(Component parentComponent, GameParameters gameParameters, GameParameters newGameParameters) {
 		super("Settings");
+
+		this.parentComponent = parentComponent;
+		this.newGameParameters = newGameParameters;
 
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLayout(null);
@@ -51,15 +57,15 @@ public class SettingsWindow extends JFrame {
 		EventHandler handler = new EventHandler();
 
 		/* Get selected values. */
-		GuiStyle selectedGuiStyle = GUI.gameParameters.getGuiStyle();
-		boolean enableSounds = GUI.gameParameters.isEnableSounds();
-		PlayerType selectedPlayerType = GUI.gameParameters.getPlayerType();
-		AiType selectedAiType = GUI.gameParameters.getAiType();
-		int numOfRows = GUI.gameParameters.getNumOfRows();
-		int numOfColumns = GUI.gameParameters.getNumOfColumns();
-		int numOfMines = GUI.gameParameters.getNumOfMines();
-		boolean enableTimeLimit = GUI.gameParameters.isEnableTimeLimit();
-		int gameOverSeconds = GUI.gameParameters.getGameOverSeconds();
+		GuiStyle selectedGuiStyle = gameParameters.getGuiStyle();
+		boolean enableSounds = gameParameters.isEnableSounds();
+		PlayerType selectedPlayerType = gameParameters.getPlayerType();
+		AiType selectedAiType = gameParameters.getAiType();
+		int numOfRows = gameParameters.getNumOfRows();
+		int numOfColumns = gameParameters.getNumOfColumns();
+		int numOfMines = gameParameters.getNumOfMines();
+		boolean enableTimeLimit = gameParameters.isEnableTimeLimit();
+		int gameOverSeconds = gameParameters.getGameOverSeconds();
 		/*----------*/
 
 		/* Initialize labels. */
@@ -226,11 +232,13 @@ public class SettingsWindow extends JFrame {
 			} else if (ev.getSource() == apply) {
 				try {
 
-					GuiStyle guiStyle =
-							GuiStyle.valueOf(gui_style_drop_down.getSelectedItem().toString().toUpperCase().replace("-", "_").replace(" ", "_"));
+					GuiStyle guiStyle = GuiStyle.valueOf(gui_style_drop_down.getSelectedItem().toString()
+							.toUpperCase().replace("-", "_").replace(" ", "_"));
 					boolean enableSounds = enable_sounds_check_box.isSelected();
-					PlayerType playerType = PlayerType.valueOf(player_type_drop_down.getSelectedItem().toString().toUpperCase().replace(" ", "_"));
-					AiType aiType = AiType.valueOf(ai_type_drop_down.getSelectedItem().toString().toUpperCase().replace(" ", "_"));
+					PlayerType playerType = PlayerType.valueOf(player_type_drop_down.getSelectedItem().toString()
+							.toUpperCase().replace(" ", "_"));
+					AiType aiType = AiType.valueOf(ai_type_drop_down.getSelectedItem().toString().toUpperCase()
+							.replace(" ", "_"));
 					int numOfRows = (int) num_of_rows_spinner.getValue();
 					int numOfColumns = (int) num_of_columns_spinner.getValue();
 					int numOfMines = (int) num_of_mines_spinner.getValue();
@@ -239,15 +247,28 @@ public class SettingsWindow extends JFrame {
 					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
 					int squarePixelSize = (GuiConstants.SCREEN_SIZE.getHeight() >= 1080)
 							? GuiConstants.BIG_SCREEN_SQUARE_PIXEL_SIZE : GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
-					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12) ? squarePixelSize : GuiConstants.SMALL_SQUARE_PIXEL_SIZE;
+					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12)
+							? squarePixelSize
+							: GuiConstants.SMALL_SQUARE_PIXEL_SIZE;
 
 					// Change game parameters based on the settings.
-					GUI.newGameParameters = new GameParameters(guiStyle, enableSounds,
-							playerType, aiType, numOfRows, numOfColumns, numOfMines, enableTimeLimit, gameOverSeconds, squarePixelSize);
+					newGameParameters.setGuiStyle(guiStyle);
+					newGameParameters.setEnableSounds(enableSounds);
+					newGameParameters.setPlayerType(playerType);
+					newGameParameters.setAiType(aiType);
+					newGameParameters.setNumOfRows(numOfRows);
+					newGameParameters.setNumOfColumns(numOfColumns);
+					newGameParameters.setNumOfMines(numOfMines);
+					newGameParameters.setEnableTimeLimit(enableTimeLimit);
+					newGameParameters.setGameOverSeconds(gameOverSeconds);
+					newGameParameters.setSquarePixelSize(squarePixelSize);
 
-					JOptionPane.showMessageDialog(GUI.frame,
+					JOptionPane.showMessageDialog(
+							parentComponent,
 							"Game settings have been changed.\nThe changes will be applied in the next new game.",
-							"", JOptionPane.INFORMATION_MESSAGE);
+							"",
+							JOptionPane.INFORMATION_MESSAGE
+					);
 					dispose();
 				} catch (Exception ex) {
 					System.err.println("ERROR : " + ex.getMessage());

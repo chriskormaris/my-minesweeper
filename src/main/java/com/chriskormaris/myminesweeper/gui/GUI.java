@@ -201,7 +201,7 @@ public class GUI {
 		exportToGifItem.addActionListener(e -> exportToGif());
 
 		settingsItem.addActionListener(e -> {
-			SettingsWindow settings = new SettingsWindow(frame);
+			SettingsWindow settings = new SettingsWindow(frame, gameParameters, newGameParameters);
 			settings.setVisible(true);
 		});
 
