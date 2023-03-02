@@ -15,12 +15,6 @@ public class GuiConstants {
 			"Start a new game?";
 	public static final String AI_WINS_MESSAGE = "AI wins! All the correct mines have been flagged! Start a new game?";
 
-	public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-
-	public static final int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 40;
-	public static final int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
-	public static final int WIDE_WIDTH = (int) SCREEN_SIZE.getWidth() - (int) SCREEN_SIZE.getWidth() / 4;
-
 	public static final int BIG_SCREEN_SQUARE_PIXEL_SIZE = 64;
 	public static final int SMALL_SCREEN_SQUARE_PIXEL_SIZE = 48;
 	public static final int SMALL_SQUARE_PIXEL_SIZE = 24;

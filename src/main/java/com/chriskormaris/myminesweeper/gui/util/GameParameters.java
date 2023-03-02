@@ -5,6 +5,8 @@ import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.util.Constants;
 
+import java.awt.*;
+
 public class GameParameters {
 
 	private GuiStyle guiStyle;
@@ -52,7 +54,7 @@ public class GameParameters {
 
 		this.gameOverSeconds = Constants.DEFAULT_GAME_OVER_SECONDS;
 
-		if (GuiConstants.SCREEN_SIZE.getHeight() < 1080) {
+		if (Toolkit.getDefaultToolkit().getScreenSize().getHeight() < 1080) {
 			this.squarePixelSize = GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
 		} else {
 			this.squarePixelSize = GuiConstants.BIG_SCREEN_SQUARE_PIXEL_SIZE;
@@ -76,8 +78,18 @@ public class GameParameters {
 	}
 
 
-	public GameParameters(GuiStyle guiStyle, boolean enableSounds, PlayerType playerType, AiType aiType, int numOfRows,
-						  int numOfColumns, int numOfMines, boolean timeLimit, int gameOverSeconds, int squarePixelSize) {
+	public GameParameters(
+			GuiStyle guiStyle,
+			boolean enableSounds,
+			PlayerType playerType,
+			AiType aiType,
+			int numOfRows,
+			int numOfColumns,
+			int numOfMines,
+			boolean timeLimit,
+			int gameOverSeconds,
+			int squarePixelSize
+	) {
 		this.guiStyle = guiStyle;
 		this.enableSounds = enableSounds;
 		this.playerType = playerType;

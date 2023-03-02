@@ -45,8 +45,12 @@ import static com.chriskormaris.myminesweeper.gui.util.GuiConstants.TITLE;
 
 public class GUI {
 
+	private static Dimension screenSize;
+
 	private static int width;
 	private static int height;
+
+	private static int wideWidth;
 
 	public static GameParameters gameParameters;
 	public static GameParameters newGameParameters;
@@ -95,8 +99,10 @@ public class GUI {
 
 
 	public static void create(String title) {
-		width = GuiConstants.DEFAULT_WIDTH;
-		height = GuiConstants.DEFAULT_HEIGHT;
+		screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		height = (int) screenSize.getHeight() - 40;
+		width = height + 40;
+		wideWidth = (int) screenSize.getWidth() - (int) screenSize.getWidth() / 4;
 
 		gameParameters = new GameParameters();
 		newGameParameters = new GameParameters(gameParameters);
@@ -145,7 +151,7 @@ public class GUI {
 		// ensures the minimum size is enforced.
 		frame.setMinimumSize(frame.getSize());
 
-		frame.setLocation((int) (GuiConstants.SCREEN_SIZE.getWidth() - frame.getWidth()) / 2, 5);
+		frame.setLocation((int) (screenSize.getWidth() - frame.getWidth()) / 2, 5);
 
 		frame.setResizable(false);
 		// frame.setFocusable(true);
@@ -637,12 +643,11 @@ public class GUI {
 		gameParameters = new GameParameters(newGameParameters);
 
 		if (gameParameters.getNumOfColumns() > gameParameters.getNumOfRows()) {
-			width = GuiConstants.WIDE_WIDTH;
+			frame.setSize(new Dimension(wideWidth, height));
 		} else {
-			width = GuiConstants.DEFAULT_WIDTH;
+			frame.setSize(new Dimension(width, height));
 		}
-		frame.setSize(new Dimension(width, height));
-		frame.setLocation((int) (GuiConstants.SCREEN_SIZE.getWidth() - frame.getWidth()) / 2, 5);
+		frame.setLocation((int) (screenSize.getWidth() - frame.getWidth()) / 2, 5);
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);

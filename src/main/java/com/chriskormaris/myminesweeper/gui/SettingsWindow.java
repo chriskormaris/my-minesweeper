@@ -245,7 +245,7 @@ public class SettingsWindow extends JFrame {
 					numOfMines = Math.min(numOfMines, numOfRows * numOfColumns);
 					boolean enableTimeLimit = enable_time_limit_check_box.isSelected();
 					int gameOverSeconds = (int) gameover_seconds_spinner.getValue();
-					int squarePixelSize = (GuiConstants.SCREEN_SIZE.getHeight() >= 1080)
+					int squarePixelSize = (Toolkit.getDefaultToolkit().getScreenSize().getHeight() >= 1080)
 							? GuiConstants.BIG_SCREEN_SQUARE_PIXEL_SIZE : GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
 					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12)
 							? squarePixelSize
