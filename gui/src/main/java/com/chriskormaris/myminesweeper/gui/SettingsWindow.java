@@ -148,10 +148,10 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 
 		/*----------*/
-		// probed_squareColorDropDown = new JComboBox<String>();
-		// probed_squareColorDropDown.addItem("White");
-		// probed_squareColorDropDown.addItem("Light Gray");
-		// probed_squareColorDropDown.addItem("Pink");
+		// probedSquareColorDropDown = new JComboBox<String>();
+		// probedSquareColorDropDown.addItem("White");
+		// probedSquareColorDropDown.addItem("Light Gray");
+		// probedSquareColorDropDown.addItem("Pink");
 		/*----------*/
 
 		/*----------*/
@@ -173,7 +173,7 @@ public class SettingsWindow extends JFrame {
 		add(playerTypeDropDown);
 		add(aiTypeDropDown);
 		// add(squareColorDropDown);
-		// add(probed_squareColorDropDown);
+		// add(probedSquareColorDropDown);
 		add(numOfRowsSpinner);
 		add(numOfColumnsSpinner);
 		add(numOfMinesSpinner);
@@ -201,7 +201,7 @@ public class SettingsWindow extends JFrame {
 		playerTypeDropDown.setBounds(225, 95, 180, 25);
 		aiTypeDropDown.setBounds(225, 130, 180, 25);
 		// squareColorDropDown.setBounds(225, 165, 180, 20);
-		// probed_squareColorDropDown.setBounds(225, 200, 180, 25);
+		// probedSquareColorDropDown.setBounds(225, 200, 180, 25);
 		numOfRowsSpinner.setBounds(225, 165, 180, 25);
 		numOfColumnsSpinner.setBounds(225, 200, 180, 25);
 		numOfMinesSpinner.setBounds(225, 235, 180, 25);
