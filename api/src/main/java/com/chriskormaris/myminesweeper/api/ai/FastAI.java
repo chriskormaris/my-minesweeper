@@ -46,13 +46,12 @@ public class FastAI extends AI {
 				if (currentSquare.getSquareType() == SquareType.UNPROBED) {
 					// A mine certainly does not exist on (i, j).
 					if (Xk.isNegated()) {
-						// System.out.println("Extracted literal: notX" + number);
 						Square square = new Square(currentSquare);
 						square.setSquareType(SquareType.PROBED);
 						return square;
-						// A mine certainly exists on (i, j).
-					} else {
-						// System.out.println("Extracted literal: X" + number);
+					}
+					// A mine certainly exists on (i, j).
+					else {
 						Square square = new Square(currentSquare);
 						square.setSquareType(SquareType.FLAGGED);
 						return square;
@@ -79,7 +78,6 @@ public class FastAI extends AI {
 		if (board.getNumOfRemainingFlags() == 0) {
 			List<Square> unprobedSquares = board.getAllSquaresOfGivenType(SquareType.UNPROBED);
 			for (Square unprobedSafeSquare : unprobedSquares) {
-				// System.out.println("Special Case (0 flags remaining)");
 				addSquareLiteralToKB(board, KB, unprobedSafeSquare, true);
 			}
 			return;
@@ -89,7 +87,6 @@ public class FastAI extends AI {
 		else if (board.getNumOfRemainingFlags() == board.countNumberOfSquaresOfGivenType(SquareType.UNPROBED)) {
 			List<Square> unprobedSquares = board.getAllSquaresOfGivenType(SquareType.UNPROBED);
 			for (Square unprobedMineSquare : unprobedSquares) {
-				// System.out.println("Special Case (remaining flags are equal to the unprobed squares)");
 				addSquareLiteralToKB(board, KB, unprobedMineSquare, false);
 			}
 			return;
@@ -103,8 +100,6 @@ public class FastAI extends AI {
 
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				// System.out.println("Setting literals for i: " + i + ", j: " + j);
-
 				Square currentSquare = board.getGameBoard()[i][j];
 
 				Set<Square> unprobedNeighborSquares = board.getNeighborsOfGivenSquareType(
@@ -128,14 +123,17 @@ public class FastAI extends AI {
 						/* Special case. */
 						if (currentSquare.getValue() != flaggedNeighborSquares.size()) {
 							allUnprobedNeighborSquares.addAll(unprobedNeighborSquares);
+
 							// Find the common elements.
 							previousUnprobedNeighborSquares.retainAll(unprobedNeighborSquares);
+
 							if (previousUnprobedNeighborSquares.size() == 1) {
 								// Return the common neighbor.
 								commonNeighbor = unprobedNeighborSquares.iterator().next();
-								// System.out.println("Special Case (1 remaining flag and this is the common neighbor)");
+
 								// Add the common mine neighbor to KB.
 								addSquareLiteralToKB(board, KB, commonNeighbor, false);
+
 								i = 1000;
 								j = 1000;
 							}
@@ -160,7 +158,7 @@ public class FastAI extends AI {
 				if (unprobedNeighborSquare.getSquareType() == SquareType.UNPROBED
 						&& commonNeighbor.getRow() != unprobedNeighborSquare.getRow()
 						&& commonNeighbor.getColumn() != unprobedNeighborSquare.getColumn()) {
-					// System.out.println("Special Case (1 remaining flag and this is NOT the common neighbor)");
+
 					// Add the UNPROBED square to the KB as a safe square.
 					addSquareLiteralToKB(board, KB, unprobedNeighborSquare, true);
 				}
@@ -227,21 +225,16 @@ public class FastAI extends AI {
 		Literal Xk = new Literal(literalName, negation);
 
 		if (!KB.containsLiteral(Xk)) {
-			/*
-			if (negation) {
-				System.out.println("Adding square to KB as a safe square to probe...");
-			} else {
-				System.out.println("Adding square to KB as a mine square...");
-			}
-			*/
-
 			CNFSubClause subClause = new CNFSubClause();
 			subClause.getLiterals().add(Xk);
 			KB.getSubClauses().add(subClause);
 
-			if (negation) {  // NO MINE
+			// NO MINE
+			if (negation) {
 				board.getMineProbabilities()[row][column] = 0;
-			} else {  // MINE
+			}
+			// MINE
+			else {
 				board.getMineProbabilities()[row][column] = 1;
 			}
 		}

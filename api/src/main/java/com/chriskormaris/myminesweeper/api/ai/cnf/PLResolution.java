@@ -24,18 +24,11 @@ public class PLResolution {
 		XNegationClause.getLiterals().add(XNegation);
 		clauses.getSubClauses().add(XNegationClause);
 
-		// System.out.println("We want to prove...");
-		// X.print();
-
 		boolean stop = false;
-		// int step = 1;
 		// We will try resolution till either we reach a contradiction or cannot produce any new clauses.
 		while (!stop) {
 			List<CNFSubClause> newSubClauses = new ArrayList<>();
 			List<CNFSubClause> subClauses = clauses.getSubClauses();
-
-			// System.out.println("Step: " + step);
-			// step++;
 
 			// For every pair of clauses Ci, Cj...
 			for (int i = 0; i < subClauses.size(); i++) {
@@ -69,7 +62,6 @@ public class PLResolution {
 
 			// If not then Knowledge Base does not logically infer the literal we wanted to prove
 			if (!newClauseFound) {
-				// System.out.println("Not found new clauses");
 				stop = true;
 			}
 		}
@@ -101,21 +93,13 @@ public class PLResolution {
 		clausesWithXNegated.getSubClauses().addAll(KB.getSubClauses());
 		clausesWithXNegated.getSubClauses().add(XNegationClause);
 
-		// System.out.println("We want to prove...");
-		// X.print();
-		// System.out.println("or...");
-		// XNegation.print();
-
 		boolean stopX = false;
 		boolean stopXNegated = false;
-		// int step = 1;
+
 		// We will try resolution till either we reach a contradiction or cannot produce any new clauses.
 		while (!(stopXNegated && stopX)) {
 			List<CNFSubClause> newSubClausesForX = new ArrayList<>();
 			List<CNFSubClause> newSubClausesForXNegated = new ArrayList<>();
-
-			// System.out.println("Step: " + step);
-			// step++;
 
 			// For every pair of clauses Ci, Cj...
 			for (int i = 0; i < KB.getSubClauses().size() + 1; i++) {
@@ -172,7 +156,6 @@ public class PLResolution {
 
 			// If not, then Knowledge Base does not logically infer the literal we wanted to prove
 			if (!newClausesFoundForX) {
-				// System.out.println("New clauses for A were not found.");
 				stopX = true;
 			}
 
@@ -187,7 +170,6 @@ public class PLResolution {
 
 			// If not, then Knowledge Base does not logically infer the literal we wanted to prove
 			if (!newClausesFoundForXNegated) {
-				// System.out.println("New clauses for A negated were not found.");
 				stopXNegated = true;
 			}
 		}
@@ -210,26 +192,13 @@ public class PLResolution {
 			// ...and if an empty sub-clause has been generated we have reached contradiction; 
 			// and the literal has been proven
 			if (resolvent.isEmpty()) {
-            	/*
-                System.out.println("----------------------------------");
-                System.out.println("Resolution produced:");
-                System.out.println("Empty sub-clause!!!");
-                System.out.println("----------------------------------");
-                */
 				return true;
 			}
 
 			// All clauses produced that don't exist already are added
 			if (!newSubClauses.contains(resolvent) && !clauses.contains(resolvent)) {
-            	/*
-                System.out.println("----------------------------------");
-                System.out.println("Resolution produced:");
-                newsubclause.print();
-                */
 				newSubClauses.add(resolvent);
-				// System.out.println("----------------------------------");
 			}
-
 		}
 
 		return false;

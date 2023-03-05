@@ -147,7 +147,6 @@ public class GUI {
 		frame.setLocation((int) (screenSize.getWidth() - frame.getWidth()) / 2, 5);
 
 		frame.setResizable(false);
-		// frame.setFocusable(true);
 
 		BufferedImage icon = null;
 		try {
@@ -156,13 +155,6 @@ public class GUI {
 		} catch (IOException ex) {
 			ex.printStackTrace();
 		}
-
-		// ALTERNATIVELY, use an empty transparent icon as an image
-		/* BufferedImage icon = new BufferedImage(
-				gameParameters.squareSize,
-				gameParameters.squareSize,
-				BufferedImage.TYPE_INT_ARGB
-		);*/
 
 		frame.setIconImage(icon);
 
@@ -303,12 +295,10 @@ public class GUI {
 	private static final KeyListener undoRedoKeyListener = new KeyListener() {
 		@Override
 		public void keyTyped(KeyEvent e) {
-			// System.out.println("keyTyped = " + KeyEvent.getKeyText(e.getKeyCode()));
 		}
 
 		@Override
 		public void keyPressed(KeyEvent e) {
-			// System.out.println("keyPressed = " + KeyEvent.getKeyText(e.getKeyCode()));
 			if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Z) {
 				undo();
 			} else if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Y) {
@@ -318,7 +308,6 @@ public class GUI {
 
 		@Override
 		public void keyReleased(KeyEvent e) {
-			// System.out.println("keyReleased = " + KeyEvent.getKeyText(e.getKeyCode()));
 		}
 	};
 
@@ -744,7 +733,6 @@ public class GUI {
 		}
 
 		int dialogResult = JOptionPane.showConfirmDialog(gui, message, title, JOptionPane.YES_NO_OPTION);
-		// System.out.println("dialogResult:" + dialogResult);
 
 		if (dialogResult == JOptionPane.YES_OPTION) {
 			startNewGame();
@@ -800,17 +788,7 @@ public class GUI {
 		}
 
 		minesweeperBoard.updateMineProbabilities();
-
 		ai.constructKnowledgeBase(minesweeperBoard, KB);
-
-		// Print the Knowledge Base (KB).
-        /*
-        System.out.println("KB.getSubClauses().size(): " + KB.getSubClauses().size());
-    	for (int i = 0; i < KB.getSubClauses().size(); i++) {
-    		KB.getSubClauses().get(i).print();
-        }
-        */
-
 	}
 
 	// It probes and displays the square with the given coordinates, on the Minesweeper board.
@@ -818,9 +796,6 @@ public class GUI {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.UNPROBED) {
 			return;
 		}
-
-		// For debugging
-		// System.out.println("row: " + row + ", column: " + column);
 
 		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
 			SoundUtils.playSound("click.wav");
@@ -863,8 +838,10 @@ public class GUI {
 			}
 		}
 
-		if (!isGameOver) {  // This if-expression fixes a bug!
-			System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
+		// This if-expression fixes a bug!
+		if (!isGameOver) {
+			System.out.println("Turn: " + minesweeperBoard.getTurn());
+			System.out.println("Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 			System.out.println(minesweeperBoard);
 
 			minesweeperBoard.checkForWin();
@@ -885,9 +862,6 @@ public class GUI {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.UNPROBED) {
 			return;
 		}
-
-		// For debugging
-		// System.out.println("row: " + row + ", column: " + column);
 
 		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
 			SoundUtils.playSound("click.wav");
@@ -920,7 +894,8 @@ public class GUI {
 			}
 		}
 
-		System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
+		System.out.println("Turn: " + minesweeperBoard.getTurn());
+		System.out.println("Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
 	}
 
@@ -930,9 +905,6 @@ public class GUI {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.FLAGGED) {
 			return;
 		}
-
-		// For debugging
-		// System.out.println("row: " + row + ", column: " + column);
 
 		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
 			SoundUtils.playSound("click.wav");
@@ -957,7 +929,8 @@ public class GUI {
 		setNumOfRemainingFlagsMessage();
 		setTurnMessage();
 
-		System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
+		System.out.println("Turn: " + minesweeperBoard.getTurn());
+		System.out.println("Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
 	}
 
@@ -967,9 +940,6 @@ public class GUI {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.QUESTION_MARK) {
 			return;
 		}
-
-		// For debugging
-		// System.out.println("row: " + row + ", column: " + column);
 
 		if (gameParameters.isEnableSounds() && gameParameters.getPlayerType() == PlayerType.HUMAN) {
 			SoundUtils.playSound("click.wav");
@@ -994,7 +964,8 @@ public class GUI {
 
 		setTurnMessage();
 
-		System.out.println("Turn: " + minesweeperBoard.getTurn() + ", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
+		System.out.println("Turn: " + minesweeperBoard.getTurn());
+		System.out.println("Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
 	}
 
@@ -1113,17 +1084,7 @@ public class GUI {
 					} else if (minesweeperBoard.getGameBoard()[i][j].getSquareContent() == SquareContent.MINE) {
 						drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
 					}
-
-					// Draw every probed square, immediately when it's probed,
-					// instead of waiting for all the squares to be probed and then draw the board.
-					/*
-					if (gameParameters.getPlayerType() != PlayerType.HUMAN) {
-						frame.paint(frame.getGraphics());
-					}
-					*/
-
 				}
-
 			}
 		}
 	}

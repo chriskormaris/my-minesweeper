@@ -79,10 +79,6 @@ public class MinesweeperBoard {
 		this.numOfColumns = numOfColumns;
 		this.numOfMines = numOfMines;
 
-		// System.out.println("numOfRows: " + numOfRows);
-		// System.out.println("numOfColumns: " + numOfColumns);
-		// System.out.println("numOfMines: " + numOfMines);
-
 		lastMove = new Move();
 
 		gameBoard = new Square[numOfRows][numOfColumns];
@@ -112,7 +108,7 @@ public class MinesweeperBoard {
 			}
 		}
 
-		// Make the Square (1,1) have 8 neighbor mines.
+		// Make the Square (1, 1) have 8 neighbor mines.
         /*
     	gameBoard[0][0] = new Square(0, 0, SquareContent.MINE, -1, SquareType.UNPROBED);
     	gameBoard[0][1] = new Square(0, 1, SquareContent.MINE, -1, SquareType.UNPROBED);
@@ -162,42 +158,6 @@ public class MinesweeperBoard {
 		this.landedOnMine = otherBoard.isLandedOnMine();
 		this.timeUp = otherBoard.isTimeUp();
 		this.win = otherBoard.isWin();
-	}
-
-	// It prints the Minesweeper board on the console.
-	public static void printMinesweeperBoard(Square[][] gameBoard) {
-		System.out.println(getMinesweeperBoardString(gameBoard));
-	}
-
-	public static String getMinesweeperBoardString(Square[][] gameBoard) {
-		int n1 = gameBoard.length;
-		int n2 = gameBoard[0].length;
-
-		StringBuilder output = new StringBuilder();
-
-		StringBuilder header = new StringBuilder("  ");
-		for (int j = 0; j < n2; j++) {
-			String column = String.format("%2d", j);
-			if (j < n2 - 1) {
-				header.append(" ").append(column);
-			} else {
-				header.append(" ").append(column).append("\n");
-			}
-		}
-		output.append(header);
-
-		for (int i = 0; i < n1; i++) {
-			String row = String.format("%2d", i);
-			output.append(row).append("|");
-			for (int j = 0; j < n2; j++) {
-				output.append(" ").append(gameBoard[i][j]).append("|");
-			}
-			output.append(row).append("\n");
-		}
-
-		output.append(header);
-
-		return output.toString();
 	}
 
 	public void addNumbers() {
@@ -572,7 +532,34 @@ public class MinesweeperBoard {
 
 	@Override
 	public String toString() {
-		return getMinesweeperBoardString(gameBoard);
+		int n1 = gameBoard.length;
+		int n2 = gameBoard[0].length;
+
+		StringBuilder output = new StringBuilder();
+
+		StringBuilder header = new StringBuilder("  ");
+		for (int j = 0; j < n2; j++) {
+			String column = String.format("%2d", j);
+			if (j < n2 - 1) {
+				header.append(" ").append(column);
+			} else {
+				header.append(" ").append(column).append("\n");
+			}
+		}
+		output.append(header);
+
+		for (int i = 0; i < n1; i++) {
+			String row = String.format("%2d", i);
+			output.append(row).append("|");
+			for (int j = 0; j < n2; j++) {
+				output.append(" ").append(gameBoard[i][j]).append("|");
+			}
+			output.append(row).append("\n");
+		}
+
+		output.append(header);
+
+		return output.toString();
 	}
 
 }

@@ -15,9 +15,6 @@ import java.awt.event.ActionListener;
 
 public class SettingsWindow extends JFrame {
 
-	public static int width = 480;
-	public static int height = 460;
-
 	private final JComboBox<String> guiStyleDropDown;
 	// private final JComboBox<String> squareColorDropDown;
 	// private final JComboBox<String> probedSquareColorDropDown;
@@ -47,6 +44,9 @@ public class SettingsWindow extends JFrame {
 
 		this.parentComponent = parentComponent;
 		this.newGameParameters = newGameParameters;
+
+		int width = 480;
+		int height = 460;
 
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLayout(null);
