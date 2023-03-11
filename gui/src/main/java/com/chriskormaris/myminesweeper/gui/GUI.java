@@ -246,28 +246,20 @@ public class GUI {
 					+ "© Created by: Christos Kormaris, Athens 2021\n"
 					+ "Version " + GuiConstants.VERSION;
 
-			BufferedImage img = null;
 			try {
-				img = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
+				BufferedImage img = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
+
+				Image dImg = img.getScaledInstance(
+						gameParameters.getSquarePixelSize(),
+						gameParameters.getSquarePixelSize(),
+						Image.SCALE_SMOOTH
+				);
+				ImageIcon imageIcon = new ImageIcon(dImg);
+
+				JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, imageIcon);
 			} catch (IOException ex) {
 				ex.printStackTrace();
 			}
-
-			// ALTERNATIVELY, use an empty transparent icon as an image
-			// BufferedImage img = new BufferedImage(
-			//		gameParameters.squareSize,
-			//		gameParameters.squareSize,
-			//		BufferedImage.TYPE_INT_ARGB
-			// );
-
-			Image dImg = img.getScaledInstance(
-					gameParameters.getSquarePixelSize(),
-					gameParameters.getSquarePixelSize(),
-					Image.SCALE_SMOOTH
-			);
-			ImageIcon imageIcon = new ImageIcon(dImg);
-
-			JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, imageIcon);
 		});
 
 		fileMenu.add(newGameItem);
