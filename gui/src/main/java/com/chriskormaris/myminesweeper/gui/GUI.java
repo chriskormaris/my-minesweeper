@@ -14,6 +14,7 @@ import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 import com.chriskormaris.myminesweeper.api.util.Constants;
+import com.chriskormaris.myminesweeper.gui.settings.SettingsWindow;
 import com.chriskormaris.myminesweeper.gui.util.GameParameters;
 import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
 import com.chriskormaris.myminesweeper.gui.util.ResourceLoader;

@@ -1,4 +1,4 @@
-package com.chriskormaris.myminesweeper.gui;
+package com.chriskormaris.myminesweeper.gui.settings;
 
 
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
