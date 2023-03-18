@@ -36,62 +36,66 @@ import java.util.Random;
 import java.util.Stack;
 
 
-public class GUI {
+public class GUI extends JFrame {
 
-	private static Dimension screenSize;
+	Dimension screenSize;
 
-	private static int width;
-	private static int height;
+	int width;
+	int height;
 
-	private static int wideWidth;
+	int wideWidth;
 
-	public static GameParameters gameParameters;
-	public static GameParameters newGameParameters;
+	GameParameters gameParameters;
+	GameParameters newGameParameters;
 
-	public static JFrame frame;
 
-	private static JPanel gui;
-	private static JPanel minesweeperBoardPanel;
+	JPanel gui;
+	JPanel minesweeperBoardPanel;
 
-	private static JToolBar northTools;
-	private static JToolBar southTools;
+	JToolBar northTools;
+	JToolBar southTools;
 
-	private static JLabel turnLabel;
-	private static JLabel remainingFlagsLabel;
-	private static JLabel remainingSecondsLabel;
+	JLabel turnLabel;
+	JLabel remainingFlagsLabel;
+	JLabel remainingSecondsLabel;
 
 	// The position (0, 0) of the gameBoardSquares,
 	// corresponds to the position (0, 0) of the Minesweeper's gameBoard.
-	private static JButton[][] minesweeperBoardButtons;
+	JButton[][] minesweeperBoardButtons;
 
 	// The position (0, 0) of the "minesweeperBoard.getGameBoard()" is the upper left button
 	// of the JButton array "minesweeperBoardSquares".
 	// The position (numOfRows-1, 0) of the "minesweeperBoard.getGameBoard()" is the lower left button
 	// of the JButton array "minesweeperBoardSquares".
-	public static MinesweeperBoard minesweeperBoard;
+	MinesweeperBoard minesweeperBoard;
 
 	// These stacks of "MinesweeperBoard" objects are used to handle the "undo" and "redo" functionality.
-	private static Stack<MinesweeperBoard> undoMinesweeperBoards;
-	private static Stack<MinesweeperBoard> redoMinesweeperBoards;
+	Stack<MinesweeperBoard> undoMinesweeperBoards;
+	Stack<MinesweeperBoard> redoMinesweeperBoards;
 
-	private static boolean buttonsEnabled;
-	private static MinesweeperBoard savedGameBoard;
-	private static Timer timer;
-	private static int elapsedSeconds;
+	boolean buttonsEnabled;
+	MinesweeperBoard savedGameBoard;
+	Timer timer;
+	int elapsedSeconds;
 
 	// This variable is used to fix a bug about popping up the gameOver window twice,
 	// when winning the game.
-	private static boolean isGameOver;
+	boolean isGameOver;
 
-	private static AI ai;
+	AI ai;
 
-	private static JMenuItem undoItem;
-	private static JMenuItem redoItem;
-	private static JMenuItem saveCheckpointItem;
-	private static JMenuItem loadCheckpointItem;
+	JMenuItem undoItem;
+	JMenuItem redoItem;
+	JMenuItem saveCheckpointItem;
+	JMenuItem loadCheckpointItem;
 
+	public GUI() {
+		this(GuiConstants.TITLE);
+	}
 
-	public static void create(String title) {
+	public GUI(String title) {
+		super(title);
+		
 		screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		height = (int) screenSize.getHeight() - 40;
 		width = height + 40;
@@ -130,33 +134,32 @@ public class GUI {
 			}
 		}
 
-		frame = new JFrame(title);
-		frame.add(gui);
-		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		frame.setLocationByPlatform(true);
+		this.add(gui);
+		this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		this.setLocationByPlatform(true);
 
-		// ensures the frame is the minimum size it needs to be
-		// in order display the components within it
-		frame.pack();
+		// Ensures the frame is the minimum size it needs to be,
+		// in order display the components within it.
+		this.pack();
 
-		frame.setSize(new Dimension(width, height));
+		this.setSize(new Dimension(width, height));
 
-		// ensures the minimum size is enforced.
-		frame.setMinimumSize(frame.getSize());
+		// Ensures the minimum size is enforced.
+		this.setMinimumSize(this.getSize());
 
-		frame.setLocation((int) (screenSize.getWidth() - frame.getWidth()) / 2, 5);
+		this.setLocation((int) (screenSize.getWidth() - this.getWidth()) / 2, 5);
 
-		frame.setResizable(false);
+		this.setResizable(false);
 
 		BufferedImage icon = null;
 		try {
 			icon = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
-			frame.setIconImage(icon);
+			this.setIconImage(icon);
 		} catch (IOException ex) {
 			ex.printStackTrace();
 		}
 
-		frame.setIconImage(icon);
+		this.setIconImage(icon);
 
 		JMenuBar menuBar = new JMenuBar();
 
@@ -192,7 +195,7 @@ public class GUI {
 		exportToGifItem.addActionListener(e -> exportToGif());
 
 		settingsItem.addActionListener(e -> {
-			SettingsWindow settings = new SettingsWindow(frame, gameParameters, newGameParameters);
+			SettingsWindow settings = new SettingsWindow(this, gameParameters, newGameParameters);
 			settings.setVisible(true);
 		});
 
@@ -228,14 +231,14 @@ public class GUI {
 		exitItem.addActionListener(e -> System.exit(0));
 
 		howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(
-				frame,
+				this,
 				GuiConstants.RULES,
 				"How to Play",
 				JOptionPane.INFORMATION_MESSAGE
 		));
 
 		aiItem.addActionListener(e -> JOptionPane.showMessageDialog(
-				frame,
+				this,
 				GuiConstants.AI_DESCRIPTION,
 				"Artificial Intelligence",
 				JOptionPane.INFORMATION_MESSAGE
@@ -256,7 +259,7 @@ public class GUI {
 				);
 				ImageIcon imageIcon = new ImageIcon(dImg);
 
-				JOptionPane.showMessageDialog(frame, message, "About", JOptionPane.PLAIN_MESSAGE, imageIcon);
+				JOptionPane.showMessageDialog(this, message, "About", JOptionPane.PLAIN_MESSAGE, imageIcon);
 			} catch (IOException ex) {
 				ex.printStackTrace();
 			}
@@ -278,13 +281,13 @@ public class GUI {
 		menuBar.add(fileMenu);
 		menuBar.add(helpMenu);
 
-		frame.setJMenuBar(menuBar);
+		this.setJMenuBar(menuBar);
 
-		frame.setVisible(true);
-		frame.addKeyListener(undoRedoKeyListener);
+		this.setVisible(true);
+		this.addKeyListener(undoRedoKeyListener);
 	}
 
-	private static final KeyListener undoRedoKeyListener = new KeyListener() {
+	private final KeyListener undoRedoKeyListener = new KeyListener() {
 		@Override
 		public void keyTyped(KeyEvent e) {
 		}
@@ -303,7 +306,7 @@ public class GUI {
 		}
 	};
 
-	private static void initializeAI() {
+	private void initializeAI() {
 		if (gameParameters.getAiType() == AiType.PL_RESOLUTION_AI) {
 			ai = new PLResolutionAI();
 		} else {
@@ -311,7 +314,7 @@ public class GUI {
 		}
 	}
 
-	private static void configureGuiStyle() {
+	private void configureGuiStyle() {
 		try {
 			// UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM_STYLE) {
@@ -336,12 +339,12 @@ public class GUI {
 	}
 
 
-	private static void setNumOfRemainingFlagsMessage() {
+	private void setNumOfRemainingFlagsMessage() {
 		remainingFlagsLabel.setText(", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 	}
 
 
-	private static void setRemainingSecondsMessage() {
+	private void setRemainingSecondsMessage() {
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
 			int remainingSeconds = gameParameters.getGameOverSeconds() - elapsedSeconds;
 			remainingSecondsLabel.setText("Elapsed seconds: " + elapsedSeconds + ", Remaining seconds: " + remainingSeconds);
@@ -350,12 +353,12 @@ public class GUI {
 		}
 	}
 
-	private static void setTurnMessage() {
+	private void setTurnMessage() {
 		turnLabel.setText("Turn: " + minesweeperBoard.getTurn());
 	}
 
 
-	private static void undo() {
+	private void undo() {
 		if (!undoMinesweeperBoards.isEmpty()) {
 			System.out.println("Undo is pressed!");
 
@@ -398,7 +401,7 @@ public class GUI {
 
 	// NOTE: We are not able to perform a redo,
 	// if we are in a terminal state, because the game has ended.
-	private static void redo() {
+	private void redo() {
 		if (!redoMinesweeperBoards.isEmpty()) {
 			System.out.println("Redo is pressed!");
 
@@ -445,7 +448,7 @@ public class GUI {
 	}
 
 
-	public static void exportToGif() {
+	public void exportToGif() {
 		String gifName = JOptionPane.showInputDialog("Please type the exported \".gif\" file name:", "com.chriskormaris.myminesweeper.minesweeper.gif");
 
 		if (gifName != null) {
@@ -464,7 +467,7 @@ public class GUI {
 	}
 
 
-	private static void initializeGUI() {
+	private void initializeGUI() {
 		initializeNorthToolbar();
 		initializeMinesweeperBoardPanel();
 		initializeMinesweeperBoardButtons();
@@ -472,7 +475,7 @@ public class GUI {
 	}
 
 
-	private static void initializeTimer() {
+	private void initializeTimer() {
 		timer = new Timer(1000, e -> {
 			if (!minesweeperBoard.isTerminalState()) {
 				if (gameParameters.getGameOverSeconds() - elapsedSeconds == 0 && gameParameters.isEnableTimeLimit()) {
@@ -487,7 +490,7 @@ public class GUI {
 	}
 
 
-	private static void initializeNorthToolbar() {
+	private void initializeNorthToolbar() {
 		if (northTools != null) {
 			gui.remove(northTools);
 		}
@@ -505,7 +508,7 @@ public class GUI {
 	}
 
 
-	private static void initializeSouthToolbar() {
+	private void initializeSouthToolbar() {
 		if (southTools != null) {
 			gui.remove(southTools);
 		}
@@ -522,7 +525,7 @@ public class GUI {
 	}
 
 
-	public static void initializeMinesweeperBoardPanel() {
+	public void initializeMinesweeperBoardPanel() {
 		if (minesweeperBoardPanel != null) {
 			gui.remove(minesweeperBoardPanel);
 		}
@@ -533,7 +536,7 @@ public class GUI {
 	}
 
 
-	public static void initializeMinesweeperBoardButtons() {
+	public void initializeMinesweeperBoardButtons() {
 		minesweeperBoardButtons = new JButton[gameParameters.getNumOfRows()][gameParameters.getNumOfColumns()];
 
 		// Create the Minesweeper board square buttons.
@@ -598,7 +601,7 @@ public class GUI {
 	}
 
 
-	protected static void rightClick(int row, int column, MouseEvent e) {
+	protected void rightClick(int row, int column, MouseEvent e) {
 		if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() == 1) {
 			if (minesweeperBoard.getGameBoard()[row][column].getSquareType() == SquareType.UNPROBED) {
 				placeFlag(row, column);
@@ -611,17 +614,17 @@ public class GUI {
 	}
 
 
-	public static void startNewGame() {
+	public void startNewGame() {
 		System.out.println("Starting new game!");
 
 		gameParameters = new GameParameters(newGameParameters);
 
 		if (gameParameters.getNumOfColumns() > gameParameters.getNumOfRows()) {
-			frame.setSize(new Dimension(wideWidth, height));
+			this.setSize(new Dimension(wideWidth, height));
 		} else {
-			frame.setSize(new Dimension(width, height));
+			this.setSize(new Dimension(width, height));
 		}
-		frame.setLocation((int) (screenSize.getWidth() - frame.getWidth()) / 2, 5);
+		this.setLocation((int) (screenSize.getWidth() - this.getWidth()) / 2, 5);
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
@@ -638,7 +641,7 @@ public class GUI {
 		initializeGUI();
 
 		//* IMPORTANT: MUST USE THIS! */
-		frame.revalidate();
+		this.revalidate();
 
 		restoreDefaultValues();
 
@@ -654,7 +657,7 @@ public class GUI {
 	}
 
 
-	public static void playAsAi() {
+	public void playAsAi() {
 		elapsedSeconds = 0;
 		if (timer != null) {
 			timer.stop();
@@ -670,8 +673,8 @@ public class GUI {
 			//&& minesweeperBoard.getSquaresOfGivenSquareType(SquareType.UNPROBED).size() != 0) {
 			aiMove(KB);
 
-			frame.paint(frame.getGraphics());
-			frame.revalidate();
+			this.paint(this.getGraphics());
+			this.revalidate();
 
 			try {
 				Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
@@ -683,7 +686,7 @@ public class GUI {
 
 
 	// Restores all the default values.
-	public static void restoreDefaultValues() {
+	public void restoreDefaultValues() {
 		isGameOver = false;
 
 		minesweeperBoard = new MinesweeperBoard(
@@ -718,7 +721,7 @@ public class GUI {
 	}
 
 
-	public static void gameOver(String message, String title) {
+	public void gameOver(String message, String title) {
 		isGameOver = true;
 		if (timer != null) {
 			timer.stop();
@@ -745,7 +748,7 @@ public class GUI {
 
 	// Gets called after the human player makes a move.
 	// It makes a random or logical AI move, depending on the Knowledge Base.
-	public static void aiMove(CNFClause KB) {
+	public void aiMove(CNFClause KB) {
 		Square squareToProbeOrFlag = new Square();
 		// If there are mines left on the board and it's not the first turn, run the CNF AI algorithm.
 		if (minesweeperBoard.getTurn() > 1) {
@@ -784,7 +787,7 @@ public class GUI {
 	}
 
 	// It probes and displays the square with the given coordinates, on the Minesweeper board.
-	public static void probeSquare(int row, int column) {
+	public void probeSquare(int row, int column) {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.UNPROBED) {
 			return;
 		}
@@ -819,7 +822,7 @@ public class GUI {
 			drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
 
 			if (gameParameters.getPlayerType() != PlayerType.HUMAN) {
-				frame.paint(frame.getGraphics());
+				this.paint(this.getGraphics());
 			}
 
 			probeAllSquares();
@@ -850,7 +853,7 @@ public class GUI {
 
 
 	// Places a flag on the square.
-	public static void placeFlag(int row, int column) {
+	public void placeFlag(int row, int column) {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.UNPROBED) {
 			return;
 		}
@@ -893,7 +896,7 @@ public class GUI {
 
 
 	// Places a question mark on the square.
-	public static void placeQuestionMark(int row, int column) {
+	public void placeQuestionMark(int row, int column) {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.FLAGGED) {
 			return;
 		}
@@ -928,7 +931,7 @@ public class GUI {
 
 
 	// Makes the square UNPROBED.
-	public static void clearSquare(int row, int column) {
+	public void clearSquare(int row, int column) {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.QUESTION_MARK) {
 			return;
 		}
@@ -962,7 +965,7 @@ public class GUI {
 	}
 
 
-	private static String getNumberImagePath(int value) {
+	private String getNumberImagePath(int value) {
 		String imagePath = null;
 		switch (value) {
 			case 1:
@@ -997,7 +1000,7 @@ public class GUI {
 	}
 
 
-	private static void drawProbedSquares() {
+	private void drawProbedSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
 				JButton button = minesweeperBoardButtons[i][j];
@@ -1015,7 +1018,7 @@ public class GUI {
 	}
 
 
-	private static void redrawSquares() {
+	private void redrawSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
 				JButton button = minesweeperBoardButtons[i][j];
@@ -1048,7 +1051,7 @@ public class GUI {
 	}
 
 
-	private static void drawImageOnButton(JButton button, String imagePath) {
+	private void drawImageOnButton(JButton button, String imagePath) {
 		try {
 			BufferedImage img = ImageIO.read(ResourceLoader.load(imagePath));
 			ImageIcon icon = getScaledImage(img);
@@ -1059,7 +1062,7 @@ public class GUI {
 	}
 
 
-	private static void probeAllSquares() {
+	private void probeAllSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
 				JButton button = minesweeperBoardButtons[i][j];
@@ -1082,7 +1085,7 @@ public class GUI {
 	}
 
 
-	private static ImageIcon getScaledImage(BufferedImage img) {
+	private ImageIcon getScaledImage(BufferedImage img) {
 		double width = img.getWidth();
 		double height = img.getHeight();
 
@@ -1096,10 +1099,7 @@ public class GUI {
 	}
 
 	public static void main(String[] args) {
-		create(GuiConstants.TITLE);
-
-		System.out.println("Minesweeper game board\n");
-		System.out.println(minesweeperBoard);
+		new GUI();
 	}
 
 }

@@ -14,13 +14,13 @@ public class PLResolutionAISmallBoardTest {
 	public void testCustomMineSweeper() {
 		String title = "PL Resolution AI Test (10x10 Minesweeper)";
 
-		GUI.create(title);
+		GUI gui = new GUI(title);
 
-		int n1 = GUI.minesweeperBoard.getNumOfRows();
-		int n2 = GUI.minesweeperBoard.getNumOfColumns();
+		int n1 = gui.minesweeperBoard.getNumOfRows();
+		int n2 = gui.minesweeperBoard.getNumOfColumns();
 		for (int i = 0; i < n1; i++) {
 			for (int j = 0; j < n2; j++) {
-				GUI.minesweeperBoard.getGameBoard()[i][j] = new Square(
+				gui.minesweeperBoard.getGameBoard()[i][j] = new Square(
 						i,
 						j,
 						SquareContent.OPEN,
@@ -44,32 +44,32 @@ public class PLResolutionAISmallBoardTest {
 		 *	  9| 0| 0| 1| *| 1| 0| 0| 1| 1| 1| 9
 		 *	     0  1  2  3  4  5  6  7  8  9
 		 */
-		GUI.minesweeperBoard.getGameBoard()[2][1] = new Square(2, 1, SquareContent.MINE, -1, SquareType.UNPROBED);
-		GUI.minesweeperBoard.getGameBoard()[3][4] = new Square(3, 4, SquareContent.MINE, -1, SquareType.UNPROBED);
-		GUI.minesweeperBoard.getGameBoard()[4][3] = new Square(4, 3, SquareContent.MINE, -1, SquareType.UNPROBED);
-		GUI.minesweeperBoard.getGameBoard()[5][6] = new Square(5, 6, SquareContent.MINE, -1, SquareType.UNPROBED);
-		GUI.minesweeperBoard.getGameBoard()[6][7] = new Square(6, 7, SquareContent.MINE, -1, SquareType.UNPROBED);
-		GUI.minesweeperBoard.getGameBoard()[9][3] = new Square(9, 3, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[2][1] = new Square(2, 1, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[3][4] = new Square(3, 4, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[4][3] = new Square(4, 3, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[5][6] = new Square(5, 6, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[6][7] = new Square(6, 7, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[9][3] = new Square(9, 3, SquareContent.MINE, -1, SquareType.UNPROBED);
 
 		// If this is the last mine to be flagged, we will most likely use the common neighbor algorithm to find it.
-		GUI.minesweeperBoard.getGameBoard()[8][8] = new Square(8, 8, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[8][8] = new Square(8, 8, SquareContent.MINE, -1, SquareType.UNPROBED);
 
-		GUI.minesweeperBoard.getGameBoard()[7][7] = new Square(7, 7, SquareContent.MINE, -1, SquareType.UNPROBED);
-		GUI.minesweeperBoard.getGameBoard()[7][9] = new Square(7, 9, SquareContent.MINE, -1, SquareType.UNPROBED);
-		GUI.minesweeperBoard.getGameBoard()[6][9] = new Square(6, 9, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[7][7] = new Square(7, 7, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[7][9] = new Square(7, 9, SquareContent.MINE, -1, SquareType.UNPROBED);
+		gui.minesweeperBoard.getGameBoard()[6][9] = new Square(6, 9, SquareContent.MINE, -1, SquareType.UNPROBED);
 
-		GUI.minesweeperBoard.addNumbers();
+		gui.minesweeperBoard.addNumbers();
 
-		GUI.gameParameters.setPlayerType(PlayerType.CNF_AI);
-		GUI.gameParameters.setAiType(AiType.PL_RESOLUTION_AI);
+		gui.gameParameters.setPlayerType(PlayerType.CNF_AI);
+		gui.gameParameters.setAiType(AiType.PL_RESOLUTION_AI);
 
-		GUI.newGameParameters.setPlayerType(PlayerType.CNF_AI);
-		GUI.newGameParameters.setAiType(AiType.PL_RESOLUTION_AI);
+		gui.newGameParameters.setPlayerType(PlayerType.CNF_AI);
+		gui.newGameParameters.setAiType(AiType.PL_RESOLUTION_AI);
 
-		GUI.playAsAi();
+		gui.playAsAi();
 
 		System.out.println("MineSweeper game board\n");
-		System.out.println(GUI.minesweeperBoard);
+		System.out.println(gui.minesweeperBoard);
 
 		System.out.println("*****************************");
 		System.out.println();

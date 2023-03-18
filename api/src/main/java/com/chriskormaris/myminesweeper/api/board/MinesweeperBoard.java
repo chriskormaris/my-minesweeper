@@ -186,7 +186,7 @@ public class MinesweeperBoard {
 		turn++;
 	}
 
-	// It gets called after the "probeSquare" method, of the class "MinesweeperGUI".
+	// It gets called after the "probeSquare" method, of the class "GUI".
 	public void probeOpenNeighborSquares(int row, int column) {
 		if (gameBoard[row][column].getSquareContent() != SquareContent.OPEN
 				&& gameBoard[row][column].getSquareType() == SquareType.PROBED) {

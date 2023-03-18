@@ -12,20 +12,20 @@ public class PLResolutionAIBigBoardTest {
 	public void testCustomMineSweeper() {
 		String title = "PL Resolution AI Test (16x30 Minesweeper)";
 
-		GUI.create(title);
+		GUI gui = new GUI(title);
 
-		GUI.newGameParameters.setNumOfRows(16);
-		GUI.newGameParameters.setNumOfColumns(30);
-		GUI.newGameParameters.setSquarePixelSize(GuiConstants.SMALL_SQUARE_PIXEL_SIZE);
-		GUI.newGameParameters.setNumOfMines(50);
-		GUI.newGameParameters.setPlayerType(PlayerType.CNF_AI);
-		// MinesweeperGUI.newGameParameters.setAiType(AiType.FAST_AI);
-		GUI.newGameParameters.setAiType(AiType.PL_RESOLUTION_AI);
+		gui.newGameParameters.setNumOfRows(16);
+		gui.newGameParameters.setNumOfColumns(30);
+		gui.newGameParameters.setSquarePixelSize(GuiConstants.SMALL_SQUARE_PIXEL_SIZE);
+		gui.newGameParameters.setNumOfMines(50);
+		gui.newGameParameters.setPlayerType(PlayerType.CNF_AI);
+		// gui.newGameParameters.setAiType(AiType.FAST_AI);
+		gui.newGameParameters.setAiType(AiType.PL_RESOLUTION_AI);
 
-		GUI.startNewGame();
+		gui.startNewGame();
 
 		System.out.println("MineSweeper game board\n");
-		System.out.println(GUI.minesweeperBoard);
+		System.out.println(gui.minesweeperBoard);
 
 		System.out.println("*****************************");
 		System.out.println();
