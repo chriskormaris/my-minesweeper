@@ -50,7 +50,7 @@ public class GUI extends JFrame {
 	GameParameters newGameParameters;
 
 
-	JPanel gui;
+	JPanel guiPanel;
 	JPanel minesweeperBoardPanel;
 
 	JToolBar northTools;
@@ -105,7 +105,7 @@ public class GUI extends JFrame {
 		gameParameters = new GameParameters();
 		newGameParameters = new GameParameters(gameParameters);
 
-		gui = new JPanel();
+		guiPanel = new JPanel();
 
 		northTools = new JToolBar();
 		southTools = new JToolBar();
@@ -124,7 +124,7 @@ public class GUI extends JFrame {
 
 		// Set up the main GUI.
 		// gui.setBorder(new EmptyBorder(0, 0, 0, 0));
-		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
+		guiPanel.setLayout(new BoxLayout(guiPanel, BoxLayout.Y_AXIS));
 
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
 			initializeTimer();
@@ -135,32 +135,32 @@ public class GUI extends JFrame {
 			}
 		}
 
-		this.add(gui);
-		this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		this.setLocationByPlatform(true);
+		super.add(guiPanel);
+		super.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		super.setLocationByPlatform(true);
 
 		// Ensures the frame is the minimum size it needs to be,
 		// in order display the components within it.
-		this.pack();
+		super.pack();
 
-		this.setSize(new Dimension(width, height));
+		super.setSize(new Dimension(width, height));
 
 		// Ensures the minimum size is enforced.
-		this.setMinimumSize(this.getSize());
+		super.setMinimumSize(super.getSize());
 
-		this.setLocation((int) (screenSize.getWidth() - this.getWidth()) / 2, 5);
+		super.setLocation((int) (screenSize.getWidth() - super.getWidth()) / 2, 5);
 
-		this.setResizable(false);
+		super.setResizable(false);
 
 		BufferedImage icon = null;
 		try {
 			icon = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
-			this.setIconImage(icon);
+			super.setIconImage(icon);
 		} catch (IOException ex) {
 			ex.printStackTrace();
 		}
 
-		this.setIconImage(icon);
+		super.setIconImage(icon);
 
 		JMenuBar menuBar = new JMenuBar();
 
@@ -282,10 +282,10 @@ public class GUI extends JFrame {
 		menuBar.add(fileMenu);
 		menuBar.add(helpMenu);
 
-		this.setJMenuBar(menuBar);
+		super.setJMenuBar(menuBar);
 
-		this.setVisible(true);
-		this.addKeyListener(undoRedoKeyListener);
+		super.setVisible(true);
+		super.addKeyListener(undoRedoKeyListener);
 	}
 
 	KeyListener undoRedoKeyListener = new KeyListener() {
@@ -453,12 +453,16 @@ public class GUI extends JFrame {
 		String gifName = JOptionPane.showInputDialog("Please type the exported \".gif\" file name:", "com.chriskormaris.myminesweeper.minesweeper.gif");
 
 		if (gifName != null) {
-			BufferedImage bi = new BufferedImage(gui.getSize().width, gui.getSize().height, BufferedImage.TYPE_INT_ARGB);
-			Graphics g = bi.createGraphics();
-			gui.paint(g);
-			g.dispose();
+			BufferedImage bufferedImage = new BufferedImage(
+					guiPanel.getSize().width,
+					guiPanel.getSize().height,
+					BufferedImage.TYPE_INT_ARGB
+			);
+			Graphics graphics = bufferedImage.createGraphics();
+			guiPanel.paint(graphics);
+			graphics.dispose();
 			try {
-				ImageIO.write(bi, "gif", new File(gifName));
+				ImageIO.write(bufferedImage, "gif", new File(gifName));
 				System.out.println("Exported .gif file!");
 			} catch (Exception ex) {
 				System.err.println("Error exporting .gif file!");
@@ -493,11 +497,11 @@ public class GUI extends JFrame {
 
 	private void initializeNorthToolbar() {
 		if (northTools != null) {
-			gui.remove(northTools);
+			guiPanel.remove(northTools);
 		}
 		northTools = new JToolBar();
 		northTools.setFloatable(false);
-		gui.add(northTools, BorderLayout.NORTH);
+		guiPanel.add(northTools, BorderLayout.NORTH);
 
 		turnLabel = new JLabel();
 		setTurnMessage();
@@ -511,11 +515,11 @@ public class GUI extends JFrame {
 
 	private void initializeSouthToolbar() {
 		if (southTools != null) {
-			gui.remove(southTools);
+			guiPanel.remove(southTools);
 		}
 		southTools = new JToolBar();
 		southTools.setFloatable(false);
-		gui.add(southTools, BorderLayout.SOUTH);
+		guiPanel.add(southTools, BorderLayout.SOUTH);
 		remainingSecondsLabel = new JLabel();
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
 			remainingSecondsLabel.setText("Elapsed seconds: 0, Remaining seconds: " + gameParameters.getGameOverSeconds());
@@ -528,12 +532,12 @@ public class GUI extends JFrame {
 
 	public void initializeMinesweeperBoardPanel() {
 		if (minesweeperBoardPanel != null) {
-			gui.remove(minesweeperBoardPanel);
+			guiPanel.remove(minesweeperBoardPanel);
 		}
 		minesweeperBoardPanel = new JPanel(new GridLayout(gameParameters.getNumOfRows(), gameParameters.getNumOfColumns()));
 		minesweeperBoardPanel.setBorder(new LineBorder(Color.BLACK));
 		minesweeperBoardPanel.setPreferredSize(new Dimension(width, height - 100));
-		gui.add(minesweeperBoardPanel, BorderLayout.CENTER);
+		guiPanel.add(minesweeperBoardPanel, BorderLayout.CENTER);
 	}
 
 
@@ -598,7 +602,6 @@ public class GUI extends JFrame {
 				minesweeperBoardPanel.add(minesweeperBoardButtons[i][j]);
 			}
 		}
-
 	}
 
 
@@ -621,11 +624,11 @@ public class GUI extends JFrame {
 		gameParameters = new GameParameters(newGameParameters);
 
 		if (gameParameters.getNumOfColumns() > gameParameters.getNumOfRows()) {
-			this.setSize(new Dimension(wideWidth, height));
+			super.setSize(new Dimension(wideWidth, height));
 		} else {
-			this.setSize(new Dimension(width, height));
+			super.setSize(new Dimension(width, height));
 		}
-		this.setLocation((int) (screenSize.getWidth() - this.getWidth()) / 2, 5);
+		super.setLocation((int) (screenSize.getWidth() - super.getWidth()) / 2, 5);
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
@@ -642,7 +645,7 @@ public class GUI extends JFrame {
 		initializeGUI();
 
 		//* IMPORTANT: MUST USE THIS! */
-		this.revalidate();
+		super.revalidate();
 
 		restoreDefaultValues();
 
@@ -674,8 +677,8 @@ public class GUI extends JFrame {
 			//&& minesweeperBoard.getSquaresOfGivenSquareType(SquareType.UNPROBED).size() != 0) {
 			aiMove(KB);
 
-			this.paint(this.getGraphics());
-			this.revalidate();
+			super.paint(super.getGraphics());
+			super.revalidate();
 
 			try {
 				Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
@@ -728,7 +731,7 @@ public class GUI extends JFrame {
 			timer.stop();
 		}
 
-		int dialogResult = JOptionPane.showConfirmDialog(gui, message, title, JOptionPane.YES_NO_OPTION);
+		int dialogResult = JOptionPane.showConfirmDialog(guiPanel, message, title, JOptionPane.YES_NO_OPTION);
 
 		if (dialogResult == JOptionPane.YES_OPTION) {
 			startNewGame();
@@ -823,7 +826,7 @@ public class GUI extends JFrame {
 			drawImageOnButton(button, GuiConstants.MINE_IMG_PATH);
 
 			if (gameParameters.getPlayerType() != PlayerType.HUMAN) {
-				this.paint(this.getGraphics());
+				super.paint(super.getGraphics());
 			}
 
 			probeAllSquares();
