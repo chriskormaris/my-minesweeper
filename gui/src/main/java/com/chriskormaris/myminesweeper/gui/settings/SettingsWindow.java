@@ -182,31 +182,39 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 
 		/* Set bounds for labels. */
-		guiStyleLabel.setBounds(25, 25, 205, 25);
-		enableSoundsLabel.setBounds(25, 60, 205, 25);
-		playerTypeLabel.setBounds(25, 95, 205, 25);
-		aiTypeLabel.setBounds(25, 130, 205, 25);
-		// squareColorLabel.setBounds(25, 165, 205, 25);
-		// probedSquareColorLabel.setBounds(205, 165, 205, 25);
-		numOfRowsLabel.setBounds(25, 165, 235, 25);
-		numOfColumnsLabel.setBounds(25, 205, 205, 25);
-		numOfMinesLabel.setBounds(25, 235, 205, 25);
-		enableTimeLimitLabel.setBounds(25, 270, 205, 25);
-		gameOverSecondsLabel.setBounds(25, 305, 205, 25);
+		int x = 25;
+		int y = 25;
+		int distance = 35;
+		int w = 205;
+		int h = 25;
+		guiStyleLabel.setBounds(x, y, w, h);
+		enableSoundsLabel.setBounds(x, y = y + distance, w, h);
+		playerTypeLabel.setBounds(x, y = y + distance, w, h);
+		aiTypeLabel.setBounds(x, y = y + distance, w, h);
+		// squareColorLabel.setBounds(x, y = y + distance, w, h);
+		// probedSquareColorLabel.setBounds(x, y = y + distance, w, h);
+		numOfRowsLabel.setBounds(x, y = y + distance, w, h);
+		numOfColumnsLabel.setBounds(x, y = y + distance, w, h);
+		numOfMinesLabel.setBounds(x, y = y + distance, w, h);
+		enableTimeLimitLabel.setBounds(x, y = y + distance, w, h);
+		gameOverSecondsLabel.setBounds(x, y + distance, w, h);
 		/*----------*/
 
 		/* Set bounds for input items. */
-		guiStyleDropDown.setBounds(225, 25, 180, 25);
-		enableSoundsCheckBox.setBounds(225, 60, 180, 25);
-		playerTypeDropDown.setBounds(225, 95, 180, 25);
-		aiTypeDropDown.setBounds(225, 130, 180, 25);
-		// squareColorDropDown.setBounds(225, 165, 180, 20);
-		// probedSquareColorDropDown.setBounds(225, 200, 180, 25);
-		numOfRowsSpinner.setBounds(225, 165, 180, 25);
-		numOfColumnsSpinner.setBounds(225, 200, 180, 25);
-		numOfMinesSpinner.setBounds(225, 235, 180, 25);
-		enableTimeLimitCheckBox.setBounds(225, 270, 180, 25);
-		gameOverSecondsSpinner.setBounds(225, 305, 180, 25);
+		x = 225;
+		y = 25;
+		w = 180;
+		guiStyleDropDown.setBounds(x, y, w, h);
+		enableSoundsCheckBox.setBounds(x, y = y + distance, w, h);
+		playerTypeDropDown.setBounds(x, y = y + distance, w, h);
+		aiTypeDropDown.setBounds(x, y = y + distance, w, h);
+		// squareColorDropDown.setBounds(x, y = y + distance, w, h);
+		// probedSquareColorDropDown.setBounds(x, y = y + distance, w, h);
+		numOfRowsSpinner.setBounds(x, y = y + distance, w, h);
+		numOfColumnsSpinner.setBounds(x, y = y + distance, w, h);
+		numOfMinesSpinner.setBounds(x, y = y + distance, w, h);
+		enableTimeLimitCheckBox.setBounds(x, y = y + distance, w, h);
+		gameOverSecondsSpinner.setBounds(x, y + distance, w, h);
 		/*----------*/
 
 		apply = new JButton("Apply");
@@ -214,10 +222,13 @@ public class SettingsWindow extends JFrame {
 		add(apply);
 		add(cancel);
 
-		int distance = 10;
-		apply.setBounds((width / 2) - 110 - (distance / 2), 365, 100, 30);
+		distance = 10;
+		y = 365;
+		w = 100;
+		h = 30;
+		apply.setBounds((width / 2) - 110 - (distance / 2), y, w, h);
 		apply.addActionListener(handler);
-		cancel.setBounds((width / 2) - 10 + (distance / 2), 365, 100, 30);
+		cancel.setBounds((width / 2) - 10 + (distance / 2), y, w, h);
 		cancel.addActionListener(handler);
 	}
 
