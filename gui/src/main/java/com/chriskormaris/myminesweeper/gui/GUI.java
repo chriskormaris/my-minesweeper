@@ -9,11 +9,11 @@ import com.chriskormaris.myminesweeper.api.board.MinesweeperBoard;
 import com.chriskormaris.myminesweeper.api.board.Move;
 import com.chriskormaris.myminesweeper.api.board.Square;
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
-import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 import com.chriskormaris.myminesweeper.api.util.Constants;
+import com.chriskormaris.myminesweeper.gui.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.gui.settings.SettingsWindow;
 import com.chriskormaris.myminesweeper.gui.util.GameParameters;
 import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
@@ -24,6 +24,7 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
 import javax.swing.border.LineBorder;
+import javax.swing.plaf.metal.MetalButtonUI;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -90,6 +91,25 @@ public class GUI extends JFrame {
 	JMenuItem saveCheckpointItem;
 	JMenuItem loadCheckpointItem;
 
+	KeyListener undoRedoKeyListener = new KeyListener() {
+		@Override
+		public void keyTyped(KeyEvent e) {
+		}
+
+		@Override
+		public void keyPressed(KeyEvent e) {
+			if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Z) {
+				undo();
+			} else if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Y) {
+				redo();
+			}
+		}
+
+		@Override
+		public void keyReleased(KeyEvent e) {
+		}
+	};
+
 	public GUI() {
 		this(GuiConstants.TITLE);
 	}
@@ -118,7 +138,6 @@ public class GUI extends JFrame {
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
 
-		configureGuiStyle();
 		initializeGUI();
 		initializeAI();
 
@@ -251,9 +270,9 @@ public class GUI extends JFrame {
 					+ "Version " + GuiConstants.VERSION;
 
 			try {
-				BufferedImage img = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
+				BufferedImage bufferedImage = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
 
-				Image dImg = img.getScaledInstance(
+				Image dImg = bufferedImage.getScaledInstance(
 						gameParameters.getSquarePixelSize(),
 						gameParameters.getSquarePixelSize(),
 						Image.SCALE_SMOOTH
@@ -288,25 +307,6 @@ public class GUI extends JFrame {
 		super.addKeyListener(undoRedoKeyListener);
 	}
 
-	KeyListener undoRedoKeyListener = new KeyListener() {
-		@Override
-		public void keyTyped(KeyEvent e) {
-		}
-
-		@Override
-		public void keyPressed(KeyEvent e) {
-			if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Z) {
-				undo();
-			} else if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Y) {
-				redo();
-			}
-		}
-
-		@Override
-		public void keyReleased(KeyEvent e) {
-		}
-	};
-
 	private void initializeAI() {
 		if (gameParameters.getAiType() == AiType.PL_RESOLUTION_AI) {
 			ai = new PLResolutionAI();
@@ -315,35 +315,9 @@ public class GUI extends JFrame {
 		}
 	}
 
-	private void configureGuiStyle() {
-		try {
-			// UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM_STYLE) {
-				// Option 1
-				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-			} else if (gameParameters.getGuiStyle() == GuiStyle.NIMBUS_STYLE) {
-				// Option 2
-				for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
-					if ("Nimbus".equals(info.getName())) {
-						UIManager.setLookAndFeel(info.getClassName());
-						break;
-					}
-				}
-			}
-		} catch (Exception ex1) {
-			try {
-				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-			} catch (Exception ex2) {
-				ex2.printStackTrace();
-			}
-		}
-	}
-
-
 	private void setNumOfRemainingFlagsMessage() {
 		remainingFlagsLabel.setText(", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 	}
-
 
 	private void setRemainingSecondsMessage() {
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
@@ -471,14 +445,39 @@ public class GUI extends JFrame {
 		}
 	}
 
+	private void configureGuiStyle() {
+		try {
+			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM_STYLE) {
+				// Option 1
+				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+			} else if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM_STYLE) {
+				// Option 2
+				UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+			} else if (gameParameters.getGuiStyle() == GuiStyle.NIMBUS_STYLE) {
+				// Option 3
+				for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+					if ("Nimbus".equals(info.getName())) {
+						UIManager.setLookAndFeel(info.getClassName());
+						break;
+					}
+				}
+			}
+		} catch (Exception ex1) {
+			try {
+				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+			} catch (Exception ex2) {
+				ex2.printStackTrace();
+			}
+		}
+	}
 
 	private void initializeGUI() {
+		configureGuiStyle();
 		initializeNorthToolbar();
 		initializeMinesweeperBoardPanel();
 		initializeMinesweeperBoardButtons();
 		initializeSouthToolbar();
 	}
-
 
 	private void initializeTimer() {
 		timer = new Timer(1000, e -> {
@@ -554,7 +553,10 @@ public class GUI extends JFrame {
 				// Our squares will be 64x64 px in size, so we'll
 				// "fill this in" using a transparent icon...
 				ImageIcon icon = new ImageIcon(new BufferedImage(
-						gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), BufferedImage.TYPE_INT_ARGB));
+						gameParameters.getSquarePixelSize(),
+						gameParameters.getSquarePixelSize(),
+						BufferedImage.TYPE_INT_ARGB
+				));
 				button.setIcon(icon);
 
 				button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
@@ -572,6 +574,10 @@ public class GUI extends JFrame {
 				// button.setBorder(BorderFactory.createLineBorder(GuiConstants.SQUARE_BORDER_COLOR));
 				// button.setBorder(BorderFactory.createLineBorder(GuiConstants.SQUARE_BORDER_COLOR, 4));
 				// button.setBorder(BorderFactory.createDashedBorder(null));
+
+				if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM_STYLE) {
+					button.setUI(new MetalButtonUI());
+				}
 
 				int row = i;
 				int column = j;
@@ -636,8 +642,6 @@ public class GUI extends JFrame {
 		if (redoItem != null) {
 			redoItem.setEnabled(false);
 		}
-
-		configureGuiStyle();
 
 		/* This is not necessarily needed! */
 		minesweeperBoardPanel.removeAll();
@@ -952,7 +956,10 @@ public class GUI extends JFrame {
 		button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
 		ImageIcon icon = new ImageIcon(new BufferedImage(
-				gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), BufferedImage.TYPE_INT_ARGB));
+				gameParameters.getSquarePixelSize(),
+				gameParameters.getSquarePixelSize(),
+				BufferedImage.TYPE_INT_ARGB
+		));
 		button.setIcon(icon);
 
 		Move move = new Move(row, column, SquareType.UNPROBED);
@@ -1042,7 +1049,10 @@ public class GUI extends JFrame {
 
 					if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.UNPROBED) {
 						ImageIcon icon = new ImageIcon(new BufferedImage(
-								gameParameters.getSquarePixelSize(), gameParameters.getSquarePixelSize(), BufferedImage.TYPE_INT_ARGB));
+								gameParameters.getSquarePixelSize(),
+								gameParameters.getSquarePixelSize(),
+								BufferedImage.TYPE_INT_ARGB
+						));
 						button.setIcon(icon);
 					} else if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.FLAGGED) {
 						drawImageOnButton(button, GuiConstants.FLAG_IMG_PATH);
@@ -1057,9 +1067,9 @@ public class GUI extends JFrame {
 
 	private void drawImageOnButton(JButton button, String imagePath) {
 		try {
-			BufferedImage img = ImageIO.read(ResourceLoader.load(imagePath));
-			ImageIcon icon = getScaledImage(img);
-			button.setIcon(icon);
+			BufferedImage bufferedImage = ImageIO.read(ResourceLoader.load(imagePath));
+			ImageIcon imageIcon = getScaledImage(bufferedImage);
+			button.setIcon(imageIcon);
 		} catch (IOException ex) {
 			ex.printStackTrace();
 		}
@@ -1089,17 +1099,17 @@ public class GUI extends JFrame {
 	}
 
 
-	private ImageIcon getScaledImage(BufferedImage img) {
-		double width = img.getWidth();
-		double height = img.getHeight();
+	private ImageIcon getScaledImage(BufferedImage bufferedImage) {
+		double width = bufferedImage.getWidth();
+		double height = bufferedImage.getHeight();
 
-		Image dImg = img.getScaledInstance(
+		Image image = bufferedImage.getScaledInstance(
 				(int) (width / (height / gameParameters.getSquarePixelSize())),
 				gameParameters.getSquarePixelSize(),
 				Image.SCALE_SMOOTH
 		);
 
-		return new ImageIcon(dImg);
+		return new ImageIcon(image);
 	}
 
 	public static void main(String[] args) {

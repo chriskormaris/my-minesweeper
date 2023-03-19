@@ -2,8 +2,8 @@ package com.chriskormaris.myminesweeper.gui.settings;
 
 
 import com.chriskormaris.myminesweeper.api.enumeration.AiType;
-import com.chriskormaris.myminesweeper.api.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
+import com.chriskormaris.myminesweeper.gui.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.gui.util.GameParameters;
 import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
 
@@ -101,12 +101,15 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 		guiStyleDropDown = new JComboBox<>();
 		guiStyleDropDown.addItem("Cross-platform style");
+		guiStyleDropDown.addItem("System style");
 		guiStyleDropDown.addItem("Nimbus style");
 
 		if (selectedGuiStyle == GuiStyle.CROSS_PLATFORM_STYLE) {
 			guiStyleDropDown.setSelectedIndex(0);
-		} else if (selectedGuiStyle == GuiStyle.NIMBUS_STYLE) {
+		} else if (selectedGuiStyle == GuiStyle.SYSTEM_STYLE) {
 			guiStyleDropDown.setSelectedIndex(1);
+		} else if (selectedGuiStyle == GuiStyle.NIMBUS_STYLE) {
+			guiStyleDropDown.setSelectedIndex(2);
 		}
 		/*----------*/
 
