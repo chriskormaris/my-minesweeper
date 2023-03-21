@@ -155,7 +155,7 @@ public class GUI extends JFrame {
 		}
 
 		super.add(guiPanel);
-		super.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		super.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		super.setLocationByPlatform(true);
 
 		// Ensures the frame is the minimum size it needs to be,
