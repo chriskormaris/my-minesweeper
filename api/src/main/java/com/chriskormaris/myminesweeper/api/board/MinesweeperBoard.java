@@ -530,17 +530,13 @@ public class MinesweeperBoard {
 		return neighborSquares;
 	}
 
-	@Override
-	public String toString() {
-		int n1 = gameBoard.length;
-		int n2 = gameBoard[0].length;
-
+	private String getGameBoardAsString() {
 		StringBuilder output = new StringBuilder();
 
 		StringBuilder header = new StringBuilder("  ");
-		for (int j = 0; j < n2; j++) {
+		for (int j = 0; j < numOfColumns; j++) {
 			String column = String.format("%2d", j);
-			if (j < n2 - 1) {
+			if (j < numOfColumns - 1) {
 				header.append(" ").append(column);
 			} else {
 				header.append(" ").append(column).append("\n");
@@ -548,10 +544,10 @@ public class MinesweeperBoard {
 		}
 		output.append(header);
 
-		for (int i = 0; i < n1; i++) {
+		for (int i = 0; i < numOfRows; i++) {
 			String row = String.format("%2d", i);
 			output.append(row).append("|");
-			for (int j = 0; j < n2; j++) {
+			for (int j = 0; j < numOfColumns; j++) {
 				output.append(" ").append(gameBoard[i][j]).append("|");
 			}
 			output.append(row).append("\n");
@@ -560,6 +556,11 @@ public class MinesweeperBoard {
 		output.append(header);
 
 		return output.toString();
+	}
+
+	@Override
+	public String toString() {
+		return getGameBoardAsString();
 	}
 
 }
