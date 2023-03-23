@@ -345,7 +345,7 @@ public class GUI extends JFrame {
 
 			// This is true if any terminal state has occurred.
 			// The terminal states are: "land on mine", "out of time" and "win".
-			if (!buttonsEnabled) {
+			if (!buttonsEnabled && gameParameters.getPlayerType() == PlayerType.HUMAN) {
 				buttonsEnabled = true;
 			}
 
