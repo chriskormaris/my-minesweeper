@@ -39,7 +39,7 @@ public class SettingsWindow extends JFrame {
 	private final GameParameters newGameParameters;
 
 
-	public SettingsWindow(Component parentComponent, GameParameters gameParameters, GameParameters newGameParameters) {
+	public SettingsWindow(Component parentComponent, GameParameters newGameParameters) {
 		super("Settings");
 
 		this.parentComponent = parentComponent;
@@ -57,15 +57,15 @@ public class SettingsWindow extends JFrame {
 		EventHandler handler = new EventHandler();
 
 		/* Get selected values. */
-		GuiStyle selectedGuiStyle = gameParameters.getGuiStyle();
-		boolean enableSounds = gameParameters.isEnableSounds();
-		PlayerType selectedPlayerType = gameParameters.getPlayerType();
-		AiType selectedAiType = gameParameters.getAiType();
-		int numOfRows = gameParameters.getNumOfRows();
-		int numOfColumns = gameParameters.getNumOfColumns();
-		int numOfMines = gameParameters.getNumOfMines();
-		boolean enableTimeLimit = gameParameters.isEnableTimeLimit();
-		int gameOverSeconds = gameParameters.getGameOverSeconds();
+		GuiStyle selectedGuiStyle = newGameParameters.getGuiStyle();
+		boolean enableSounds = newGameParameters.isEnableSounds();
+		PlayerType selectedPlayerType = newGameParameters.getPlayerType();
+		AiType selectedAiType = newGameParameters.getAiType();
+		int numOfRows = newGameParameters.getNumOfRows();
+		int numOfColumns = newGameParameters.getNumOfColumns();
+		int numOfMines = newGameParameters.getNumOfMines();
+		boolean enableTimeLimit = newGameParameters.isEnableTimeLimit();
+		int gameOverSeconds = newGameParameters.getGameOverSeconds();
 		/*----------*/
 
 		/* Initialize labels. */
