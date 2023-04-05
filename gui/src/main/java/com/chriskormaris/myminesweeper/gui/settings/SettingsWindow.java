@@ -11,6 +11,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class SettingsWindow extends JFrame {
@@ -48,13 +50,11 @@ public class SettingsWindow extends JFrame {
 		int width = 480;
 		int height = 460;
 
-		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setLayout(null);
-		setSize(width, height);
-		setLocationRelativeTo(parentComponent);
-		setResizable(false);
-
-		EventHandler handler = new EventHandler();
+		super.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		super.setLayout(null);
+		super.setSize(width, height);
+		super.setLocationRelativeTo(parentComponent);
+		super.setResizable(false);
 
 		/* Get selected values. */
 		GuiStyle selectedGuiStyle = newGameParameters.getGuiStyle();
@@ -67,6 +67,9 @@ public class SettingsWindow extends JFrame {
 		boolean enableTimeLimit = newGameParameters.isEnableTimeLimit();
 		int gameOverSeconds = newGameParameters.getGameOverSeconds();
 		/*----------*/
+
+		List<JLabel> labels = new ArrayList<>();
+		List<JComponent> components = new ArrayList<>();
 
 		/* Initialize labels. */
 		JLabel guiStyleLabel = new JLabel("GUI style");
@@ -83,17 +86,17 @@ public class SettingsWindow extends JFrame {
 		/*----------*/
 
 		/* Add labels. */
-		add(guiStyleLabel);
-		add(enableSoundsLabel);
-		add(playerTypeLabel);
-		add(aiTypeLabel);
-		// add(squareColorLabel);
-		// add(probedSquareColorLabel);
-		add(numOfRowsLabel);
-		add(numOfColumnsLabel);
-		add(numOfMinesLabel);
-		add(enableTimeLimitLabel);
-		add(gameOverSecondsLabel);
+		labels.add(guiStyleLabel);
+		labels.add(enableSoundsLabel);
+		labels.add(playerTypeLabel);
+		labels.add(aiTypeLabel);
+		// labels.add(squareColorLabel);
+		// labels.add(probedSquareColorLabel);
+		labels.add(numOfRowsLabel);
+		labels.add(numOfColumnsLabel);
+		labels.add(numOfMinesLabel);
+		labels.add(enableTimeLimitLabel);
+		labels.add(gameOverSecondsLabel);
 		/*----------*/
 
 		/* Initialize input items. */
@@ -171,17 +174,17 @@ public class SettingsWindow extends JFrame {
 		gameOverSecondsSpinnerModel.setValue(gameOverSeconds);
 
 		/* Add input items. */
-		add(guiStyleDropDown);
-		add(enableSoundsCheckBox);
-		add(playerTypeDropDown);
-		add(aiTypeDropDown);
-		// add(squareColorDropDown);
-		// add(probedSquareColorDropDown);
-		add(numOfRowsSpinner);
-		add(numOfColumnsSpinner);
-		add(numOfMinesSpinner);
-		add(enableTimeLimitCheckBox);
-		add(gameOverSecondsSpinner);
+		components.add(guiStyleDropDown);
+		components.add(enableSoundsCheckBox);
+		components.add(playerTypeDropDown);
+		components.add(aiTypeDropDown);
+		// components.add(squareColorDropDown);
+		// components.add(probedSquareColorDropDown);
+		components.add(numOfRowsSpinner);
+		components.add(numOfColumnsSpinner);
+		components.add(numOfMinesSpinner);
+		components.add(enableTimeLimitCheckBox);
+		components.add(gameOverSecondsSpinner);
 		/*----------*/
 
 		/* Set bounds for labels. */
@@ -190,60 +193,50 @@ public class SettingsWindow extends JFrame {
 		int distance = 35;
 		int w = 205;
 		int h = 25;
-		guiStyleLabel.setBounds(x, y, w, h);
-		enableSoundsLabel.setBounds(x, y = y + distance, w, h);
-		playerTypeLabel.setBounds(x, y = y + distance, w, h);
-		aiTypeLabel.setBounds(x, y = y + distance, w, h);
-		// squareColorLabel.setBounds(x, y = y + distance, w, h);
-		// probedSquareColorLabel.setBounds(x, y = y + distance, w, h);
-		numOfRowsLabel.setBounds(x, y = y + distance, w, h);
-		numOfColumnsLabel.setBounds(x, y = y + distance, w, h);
-		numOfMinesLabel.setBounds(x, y = y + distance, w, h);
-		enableTimeLimitLabel.setBounds(x, y = y + distance, w, h);
-		gameOverSecondsLabel.setBounds(x, y + distance, w, h);
+		for (JLabel label : labels) {
+			label.setBounds(x, y, w, h);
+			y = y + distance;
+			super.add(label);
+		}
 		/*----------*/
 
 		/* Set bounds for input items. */
 		x = 225;
 		y = 25;
 		w = 180;
-		guiStyleDropDown.setBounds(x, y, w, h);
-		enableSoundsCheckBox.setBounds(x, y = y + distance, w, h);
-		playerTypeDropDown.setBounds(x, y = y + distance, w, h);
-		aiTypeDropDown.setBounds(x, y = y + distance, w, h);
-		// squareColorDropDown.setBounds(x, y = y + distance, w, h);
-		// probedSquareColorDropDown.setBounds(x, y = y + distance, w, h);
-		numOfRowsSpinner.setBounds(x, y = y + distance, w, h);
-		numOfColumnsSpinner.setBounds(x, y = y + distance, w, h);
-		numOfMinesSpinner.setBounds(x, y = y + distance, w, h);
-		enableTimeLimitCheckBox.setBounds(x, y = y + distance, w, h);
-		gameOverSecondsSpinner.setBounds(x, y + distance, w, h);
+		for (JComponent component : components) {
+			component.setBounds(x, y, w, h);
+			y = y + distance;
+			super.add(component);
+		}
 		/*----------*/
 
 		apply = new JButton("Apply");
 		cancel = new JButton("Cancel");
-		add(apply);
-		add(cancel);
 
 		distance = 10;
 		y = 365;
 		w = 100;
 		h = 30;
+		EventHandler handler = new EventHandler();
 		apply.setBounds((width / 2) - 110 - (distance / 2), y, w, h);
 		apply.addActionListener(handler);
 		cancel.setBounds((width / 2) - 10 + (distance / 2), y, w, h);
 		cancel.addActionListener(handler);
+
+		super.add(apply);
+		super.add(cancel);
 	}
 
 
 	private class EventHandler implements ActionListener {
 
 		@Override
-		public void actionPerformed(ActionEvent ev) {
+		public void actionPerformed(ActionEvent event) {
 
-			if (ev.getSource() == cancel) {
+			if (event.getSource() == cancel) {
 				dispose();
-			} else if (ev.getSource() == apply) {
+			} else if (event.getSource() == apply) {
 				try {
 
 					GuiStyle guiStyle = GuiStyle.valueOf(guiStyleDropDown.getSelectedItem().toString()
