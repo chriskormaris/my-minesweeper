@@ -61,6 +61,9 @@ Thumbs.db
 *.mov
 *.wmv
 
-# Added by user
-errors/
+######################
+# Added by User
+######################
+build/
+.gradle/
 *.zip
