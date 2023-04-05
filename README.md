@@ -1,5 +1,12 @@
 # My MineSweeper #
 
+© Created by: Christos Kormaris, Athens 2021
+
+Programming Language: `Java`
+
+Video for this project:
+- https://www.youtube.com/watch?v=U_sGzbV3Km0
+
 Play the traditional Minesweeper game, on a 10x10, or 16x30 dimension board (or with other dimensions of your choice).
 You goal is to flag only the mine squares and probe all other squares, without making a mistake or running out of time!
 
@@ -10,9 +17,8 @@ Then, if no such sub-clause is found, it applies PL resolution on all the square
 The PL resolution algorithm is slow, thus sometimes the AI may take longer to make a move, but it has high probability
 to win!
 
-© Created by: Christos Kormaris, Athens 2021
 
 ### Screenshot
 
-![10 x 10 Minesweeper](/screenshots/1.png)
-![16 x 30 Minesweeper](/screenshots/2.png)
+![10 x 10 Minesweeper](/screenshots/10x10_minesweeper.png)
+![16 x 30 Minesweeper](/screenshots/16x30_minesweeper.png)
