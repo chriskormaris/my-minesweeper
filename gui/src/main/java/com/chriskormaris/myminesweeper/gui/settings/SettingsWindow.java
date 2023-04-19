@@ -103,15 +103,15 @@ public class SettingsWindow extends JFrame {
 
 		/*----------*/
 		guiStyleDropDown = new JComboBox<>();
-		guiStyleDropDown.addItem("Cross-platform style");
-		guiStyleDropDown.addItem("System style");
-		guiStyleDropDown.addItem("Nimbus style");
+		guiStyleDropDown.addItem("Cross-platform");
+		guiStyleDropDown.addItem("System");
+		guiStyleDropDown.addItem("Nimbus");
 
-		if (selectedGuiStyle == GuiStyle.CROSS_PLATFORM_STYLE) {
+		if (selectedGuiStyle == GuiStyle.CROSS_PLATFORM) {
 			guiStyleDropDown.setSelectedIndex(0);
-		} else if (selectedGuiStyle == GuiStyle.SYSTEM_STYLE) {
+		} else if (selectedGuiStyle == GuiStyle.SYSTEM) {
 			guiStyleDropDown.setSelectedIndex(1);
-		} else if (selectedGuiStyle == GuiStyle.NIMBUS_STYLE) {
+		} else if (selectedGuiStyle == GuiStyle.NIMBUS) {
 			guiStyleDropDown.setSelectedIndex(2);
 		}
 		/*----------*/
@@ -240,7 +240,7 @@ public class SettingsWindow extends JFrame {
 				try {
 
 					GuiStyle guiStyle = GuiStyle.valueOf(guiStyleDropDown.getSelectedItem().toString()
-							.toUpperCase().replace("-", "_").replace(" ", "_"));
+							.toUpperCase().replace("-", "_"));
 					boolean enableSounds = enableSoundsCheckBox.isSelected();
 					PlayerType playerType = PlayerType.valueOf(playerTypeDropDown.getSelectedItem().toString()
 							.toUpperCase().replace(" ", "_"));

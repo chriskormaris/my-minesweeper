@@ -447,13 +447,13 @@ public class GUI extends JFrame {
 
 	private void configureGuiStyle() {
 		try {
-			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM_STYLE) {
+			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM) {
 				// Option 1
 				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-			} else if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM_STYLE) {
+			} else if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM) {
 				// Option 2
 				UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-			} else if (gameParameters.getGuiStyle() == GuiStyle.NIMBUS_STYLE) {
+			} else if (gameParameters.getGuiStyle() == GuiStyle.NIMBUS) {
 				// Option 3
 				for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
 					if ("Nimbus".equals(info.getName())) {
@@ -575,7 +575,7 @@ public class GUI extends JFrame {
 				// button.setBorder(BorderFactory.createLineBorder(GuiConstants.SQUARE_BORDER_COLOR, 4));
 				// button.setBorder(BorderFactory.createDashedBorder(null));
 
-				if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM_STYLE) {
+				if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM) {
 					button.setUI(new MetalButtonUI());
 				}
 

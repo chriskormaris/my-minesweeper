@@ -34,7 +34,7 @@ public class GameParameters {
 	// Default constructor
 	public GameParameters() {
 		/* Default values */
-		this.guiStyle = GuiStyle.CROSS_PLATFORM_STYLE;
+		this.guiStyle = GuiStyle.CROSS_PLATFORM;
 		// this.guiStyle = GuiStyle.NIMBUS_STYLE;
 
 		this.enableSounds = true;
