@@ -265,9 +265,11 @@ public class GUI extends JFrame {
 		));
 
 		aboutItem.addActionListener(e -> {
-			String message = "A traditional minesweeper game.\n"
-					+ "© Created by: Christos Kormaris, Athens 2021\n"
-					+ "Version " + GuiConstants.VERSION;
+			JLabel label = new JLabel(
+					"<html>A traditional minesweeper game.<br>"
+					+ "&copy; Created by: Christos Kormaris, Athens 2021<br>"
+					+ "Version " + GuiConstants.VERSION + "</html>"
+			);
 
 			try {
 				BufferedImage bufferedImage = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
@@ -279,7 +281,7 @@ public class GUI extends JFrame {
 				);
 				ImageIcon imageIcon = new ImageIcon(dImg);
 
-				JOptionPane.showMessageDialog(this, message, "About", JOptionPane.PLAIN_MESSAGE, imageIcon);
+				JOptionPane.showMessageDialog(this, label, "About", JOptionPane.PLAIN_MESSAGE, imageIcon);
 			} catch (IOException ex) {
 				ex.printStackTrace();
 			}
