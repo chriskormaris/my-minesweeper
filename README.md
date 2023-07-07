@@ -7,8 +7,11 @@ Programming Language: `Java`
 Video for this project:
 - https://www.youtube.com/watch?v=U_sGzbV3Km0
 
+Download `.jar` executable:
+- https://drive.google.com/file/d/1YcjcuRR6RwrMMjujnRqvIXgv56RSB4cE
+
 Play the traditional Minesweeper game, on a 10x10, or 16x30 dimension board (or with other dimensions of your choice).
-You goal is to flag only the mine squares and probe all other squares, without making a mistake or running out of time!
+Your goal is to flag only the mine squares and probe all other squares, without making a mistake or running out of time!
 
 The AI does the following process:
 
