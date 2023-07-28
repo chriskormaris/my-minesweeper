@@ -14,7 +14,7 @@ import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
 import com.chriskormaris.myminesweeper.api.util.Constants;
 import com.chriskormaris.myminesweeper.gui.enumeration.GuiStyle;
-import com.chriskormaris.myminesweeper.gui.settings.SettingsWindow;
+import com.chriskormaris.myminesweeper.gui.frame.SettingsFrame;
 import com.chriskormaris.myminesweeper.gui.util.GameParameters;
 import com.chriskormaris.myminesweeper.gui.util.GuiConstants;
 import com.chriskormaris.myminesweeper.gui.util.ResourceLoader;
@@ -215,7 +215,7 @@ public class GUI extends JFrame {
 		exportToGifItem.addActionListener(e -> exportToGif());
 
 		settingsItem.addActionListener(e -> {
-			SettingsWindow settings = new SettingsWindow(this, newGameParameters);
+			SettingsFrame settings = new SettingsFrame(this, newGameParameters);
 			settings.setVisible(true);
 		});
 
