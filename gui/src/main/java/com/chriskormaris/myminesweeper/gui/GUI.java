@@ -760,7 +760,7 @@ public class GUI extends JFrame {
 	// It makes a random or logical AI move, depending on the Knowledge Base.
 	public void aiMove(CNFClause KB) {
 		Square squareToProbeOrFlag = new Square();
-		// If there are mines left on the board and it's not the first turn, run the CNF AI algorithm.
+		// If there are mines left on the board, and it's not the first turn, run the CNF AI algorithm.
 		if (minesweeperBoard.getTurn() > 1) {
 			squareToProbeOrFlag = ai.getSquareToProbeOrFlag(minesweeperBoard, KB);
 		}
