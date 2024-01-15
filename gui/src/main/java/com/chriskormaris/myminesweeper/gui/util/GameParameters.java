@@ -4,9 +4,15 @@ import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.util.Constants;
 import com.chriskormaris.myminesweeper.gui.enumeration.GuiStyle;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.awt.*;
 
+@Getter
+@Setter
+@AllArgsConstructor
 public class GameParameters {
 
 	private GuiStyle guiStyle;
@@ -75,113 +81,6 @@ public class GameParameters {
 		this.enableTimeLimit = otherGameParameters.enableTimeLimit;
 		this.gameOverSeconds = otherGameParameters.gameOverSeconds;
 		this.squarePixelSize = otherGameParameters.squarePixelSize;
-	}
-
-
-	public GameParameters(
-			GuiStyle guiStyle,
-			boolean enableSounds,
-			PlayerType playerType,
-			AiType aiType,
-			int numOfRows,
-			int numOfColumns,
-			int numOfMines,
-			boolean timeLimit,
-			int gameOverSeconds,
-			int squarePixelSize
-	) {
-		this.guiStyle = guiStyle;
-		this.enableSounds = enableSounds;
-		this.playerType = playerType;
-		this.aiType = aiType;
-		// this.squareColor = squareColor;
-		// this.probedSquareColor = probedSquareColor;
-		this.numOfRows = numOfRows;
-		this.numOfColumns = numOfColumns;
-		this.numOfMines = numOfMines;
-		this.enableTimeLimit = timeLimit;
-		this.gameOverSeconds = gameOverSeconds;
-		this.squarePixelSize = squarePixelSize;
-	}
-
-	public GuiStyle getGuiStyle() {
-		return guiStyle;
-	}
-
-	public void setGuiStyle(GuiStyle guiStyle) {
-		this.guiStyle = guiStyle;
-	}
-
-	public boolean isEnableSounds() {
-		return enableSounds;
-	}
-
-	public void setEnableSounds(boolean enableSounds) {
-		this.enableSounds = enableSounds;
-	}
-
-	public PlayerType getPlayerType() {
-		return playerType;
-	}
-
-	public void setPlayerType(PlayerType playerType) {
-		this.playerType = playerType;
-	}
-
-	public AiType getAiType() {
-		return aiType;
-	}
-
-	public void setAiType(AiType aiType) {
-		this.aiType = aiType;
-	}
-
-	public int getNumOfRows() {
-		return numOfRows;
-	}
-
-	public void setNumOfRows(int numOfRows) {
-		this.numOfRows = numOfRows;
-	}
-
-	public int getNumOfColumns() {
-		return numOfColumns;
-	}
-
-	public void setNumOfColumns(int numOfColumns) {
-		this.numOfColumns = numOfColumns;
-	}
-
-	public int getNumOfMines() {
-		return numOfMines;
-	}
-
-	public void setNumOfMines(int numOfMines) {
-		this.numOfMines = numOfMines;
-	}
-
-	public boolean isEnableTimeLimit() {
-		return enableTimeLimit;
-	}
-
-	public void setEnableTimeLimit(boolean enableTimeLimit) {
-		this.enableTimeLimit = enableTimeLimit;
-	}
-
-	public int getGameOverSeconds() {
-		return gameOverSeconds;
-	}
-
-	public void setGameOverSeconds(int gameOverSeconds) {
-		this.gameOverSeconds = gameOverSeconds;
-	}
-
-	public int getSquarePixelSize() {
-		return squarePixelSize;
-	}
-
-	public void setSquarePixelSize(int squarePixelSize) {
-		this.squarePixelSize = squarePixelSize;
 	}
 
 }
