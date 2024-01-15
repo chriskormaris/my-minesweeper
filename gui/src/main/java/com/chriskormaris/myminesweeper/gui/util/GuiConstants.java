@@ -1,7 +1,11 @@
 package com.chriskormaris.myminesweeper.gui.util;
 
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+
 import java.awt.*;
 
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public class GuiConstants {
 
 	public static final String TITLE = "My Minesweeper Game";
@@ -56,8 +60,5 @@ public class GuiConstants {
 			+ "First, just like the \"Fast AI\", it searches the Knowledge Base (KB) for sub-clauses with a single literal,\n"
 			+ "for all the squares of the board.\n"
 			+ "Then, if no such sub-clause is found, it applies PL resolution on all the squares of the board.";
-
-	private GuiConstants() {
-	}  // Prevents instantiation.
 
 }
