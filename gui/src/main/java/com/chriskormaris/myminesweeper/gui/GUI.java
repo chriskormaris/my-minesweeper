@@ -176,7 +176,7 @@ public class GUI extends JFrame {
 			icon = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
 			super.setIconImage(icon);
 		} catch (IOException ex) {
-			ex.printStackTrace();
+			throw new RuntimeException(ex);
 		}
 
 		super.setIconImage(icon);
@@ -283,7 +283,7 @@ public class GUI extends JFrame {
 
 				JOptionPane.showMessageDialog(this, label, "About", JOptionPane.PLAIN_MESSAGE, imageIcon);
 			} catch (IOException ex) {
-				ex.printStackTrace();
+				throw new RuntimeException(ex);
 			}
 		});
 
@@ -468,7 +468,7 @@ public class GUI extends JFrame {
 			try {
 				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
 			} catch (Exception ex2) {
-				ex2.printStackTrace();
+				throw new RuntimeException(ex2);
 			}
 		}
 	}
@@ -495,7 +495,6 @@ public class GUI extends JFrame {
 		timer.start();
 	}
 
-
 	private void initializeNorthToolbar() {
 		if (northTools != null) {
 			guiPanel.remove(northTools);
@@ -513,7 +512,6 @@ public class GUI extends JFrame {
 		northTools.add(remainingFlagsLabel);
 	}
 
-
 	private void initializeSouthToolbar() {
 		if (southTools != null) {
 			guiPanel.remove(southTools);
@@ -530,7 +528,6 @@ public class GUI extends JFrame {
 		southTools.add(remainingSecondsLabel);
 	}
 
-
 	public void initializeMinesweeperBoardPanel() {
 		if (minesweeperBoardPanel != null) {
 			guiPanel.remove(minesweeperBoardPanel);
@@ -540,7 +537,6 @@ public class GUI extends JFrame {
 		minesweeperBoardPanel.setPreferredSize(new Dimension(width, height - 100));
 		guiPanel.add(minesweeperBoardPanel, BorderLayout.CENTER);
 	}
-
 
 	public void initializeMinesweeperBoardButtons() {
 		minesweeperBoardButtons = new JButton[gameParameters.getNumOfRows()][gameParameters.getNumOfColumns()];
@@ -612,7 +608,6 @@ public class GUI extends JFrame {
 		}
 	}
 
-
 	protected void rightClick(int row, int column, MouseEvent e) {
 		if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() == 1) {
 			if (minesweeperBoard.getGameBoard()[row][column].getSquareType() == SquareType.UNPROBED) {
@@ -624,7 +619,6 @@ public class GUI extends JFrame {
 			}
 		}
 	}
-
 
 	public void startNewGame() {
 		System.out.println("Starting new game!");
@@ -666,7 +660,6 @@ public class GUI extends JFrame {
 		}
 	}
 
-
 	public void playAsAi() {
 		elapsedSeconds = 0;
 		if (timer != null) {
@@ -689,11 +682,10 @@ public class GUI extends JFrame {
 			try {
 				Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
 			} catch (InterruptedException ex) {
-				ex.printStackTrace();
+				throw new RuntimeException(ex);
 			}
 		}
 	}
-
 
 	// Restores all the default values.
 	public void restoreDefaultValues() {
@@ -730,7 +722,6 @@ public class GUI extends JFrame {
 		setRemainingSecondsMessage();
 	}
 
-
 	public void gameOver(String message, String title) {
 		isGameOver = true;
 		if (timer != null) {
@@ -754,7 +745,6 @@ public class GUI extends JFrame {
 			buttonsEnabled = false;
 		}
 	}
-
 
 	// Gets called after the human player makes a move.
 	// It makes a random or logical AI move, depending on the Knowledge Base.
@@ -861,7 +851,6 @@ public class GUI extends JFrame {
 
 	}
 
-
 	// Places a flag on the square.
 	public void placeFlag(int row, int column) {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.UNPROBED) {
@@ -904,7 +893,6 @@ public class GUI extends JFrame {
 		System.out.println(minesweeperBoard);
 	}
 
-
 	// Places a question mark on the square.
 	public void placeQuestionMark(int row, int column) {
 		if (minesweeperBoard.getGameBoard()[row][column].getSquareType() != SquareType.FLAGGED) {
@@ -938,7 +926,6 @@ public class GUI extends JFrame {
 		System.out.println("Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 		System.out.println(minesweeperBoard);
 	}
-
 
 	// Makes the square UNPROBED.
 	public void clearSquare(int row, int column) {
@@ -977,7 +964,6 @@ public class GUI extends JFrame {
 		System.out.println(minesweeperBoard);
 	}
 
-
 	private String getNumberImagePath(int value) {
 		String imagePath = null;
 		switch (value) {
@@ -1012,7 +998,6 @@ public class GUI extends JFrame {
 		return imagePath;
 	}
 
-
 	private void drawProbedSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
 			for (int j = 0; j < gameParameters.getNumOfColumns(); j++) {
@@ -1029,7 +1014,6 @@ public class GUI extends JFrame {
 			}
 		}
 	}
-
 
 	private void redrawSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
@@ -1066,17 +1050,15 @@ public class GUI extends JFrame {
 		}
 	}
 
-
 	private void drawImageOnButton(JButton button, String imagePath) {
 		try {
 			BufferedImage bufferedImage = ImageIO.read(ResourceLoader.load(imagePath));
 			ImageIcon imageIcon = getScaledImage(bufferedImage);
 			button.setIcon(imageIcon);
 		} catch (IOException ex) {
-			ex.printStackTrace();
+			throw new RuntimeException(ex);
 		}
 	}
-
 
 	private void probeAllSquares() {
 		for (int i = 0; i < gameParameters.getNumOfRows(); i++) {
@@ -1099,7 +1081,6 @@ public class GUI extends JFrame {
 			}
 		}
 	}
-
 
 	private ImageIcon getScaledImage(BufferedImage bufferedImage) {
 		double width = bufferedImage.getWidth();

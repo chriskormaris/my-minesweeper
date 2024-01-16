@@ -104,7 +104,7 @@ public class MinesweeperBoard {
 				int column = mineIndex % numOfColumns;
 				gameBoard[row][column] = new Square(row, column, SquareContent.MINE, -1, SquareType.UNPROBED);
 			} catch (ArrayIndexOutOfBoundsException ex) {
-				ex.printStackTrace();
+				throw new RuntimeException(ex);
 			}
 		}
 
