@@ -171,7 +171,7 @@ public class GUI extends JFrame {
 
 		super.setResizable(false);
 
-		BufferedImage icon = null;
+		BufferedImage icon;
 		try {
 			icon = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
 			super.setIconImage(icon);
@@ -181,6 +181,13 @@ public class GUI extends JFrame {
 
 		super.setIconImage(icon);
 
+		addMenus();
+
+		super.setVisible(true);
+		super.addKeyListener(undoRedoKeyListener);
+	}
+
+	private void addMenus() {
 		JMenuBar menuBar = new JMenuBar();
 
 		JMenu fileMenu = new JMenu("File");
@@ -267,8 +274,8 @@ public class GUI extends JFrame {
 		aboutItem.addActionListener(e -> {
 			JLabel label = new JLabel(
 					"<html>A traditional minesweeper game.<br>"
-					+ "&copy; Created by: Christos Kormaris, Athens 2021<br>"
-					+ "Version " + GuiConstants.VERSION + "</html>"
+							+ "&copy; Created by: Christos Kormaris, Athens 2021<br>"
+							+ "Version " + GuiConstants.VERSION + "</html>"
 			);
 
 			try {
@@ -304,9 +311,6 @@ public class GUI extends JFrame {
 		menuBar.add(helpMenu);
 
 		super.setJMenuBar(menuBar);
-
-		super.setVisible(true);
-		super.addKeyListener(undoRedoKeyListener);
 	}
 
 	private void initializeAI() {
