@@ -552,14 +552,7 @@ public class GUI extends JFrame {
 				JButton button = new JButton();
 				button.setMargin(buttonMargin);
 
-				// Our squares will be 64x64 px in size, so we'll
-				// "fill this in" using a transparent icon...
-				ImageIcon icon = new ImageIcon(new BufferedImage(
-						gameParameters.getSquarePixelSize(),
-						gameParameters.getSquarePixelSize(),
-						BufferedImage.TYPE_INT_ARGB
-				));
-				button.setIcon(icon);
+				button.setIcon(null);
 
 				button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
@@ -948,12 +941,7 @@ public class GUI extends JFrame {
 
 		button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
-		ImageIcon icon = new ImageIcon(new BufferedImage(
-				gameParameters.getSquarePixelSize(),
-				gameParameters.getSquarePixelSize(),
-				BufferedImage.TYPE_INT_ARGB
-		));
-		button.setIcon(icon);
+		button.setIcon(null);
 
 		Move move = new Move(row, column, SquareType.UNPROBED);
 		minesweeperBoard.makeMove(move);
@@ -1038,12 +1026,7 @@ public class GUI extends JFrame {
 					button.setBackground(GuiConstants.UNPROBED_SQUARE_COLOR);
 
 					if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.UNPROBED) {
-						ImageIcon icon = new ImageIcon(new BufferedImage(
-								gameParameters.getSquarePixelSize(),
-								gameParameters.getSquarePixelSize(),
-								BufferedImage.TYPE_INT_ARGB
-						));
-						button.setIcon(icon);
+						button.setIcon(null);
 					} else if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.FLAGGED) {
 						drawImageOnButton(button, GuiConstants.FLAG_IMG_PATH);
 					} else if (minesweeperBoard.getGameBoard()[i][j].getSquareType() == SquareType.QUESTION_MARK) {
