@@ -488,7 +488,7 @@ public class GUI extends JFrame {
 	private void initializeTimer() {
 		timer = new Timer(1000, e -> {
 			if (!minesweeperBoard.isTerminalState()) {
-				if (gameParameters.getGameOverSeconds() - elapsedSeconds == 0 && gameParameters.isEnableTimeLimit()) {
+				if (gameParameters.getGameOverSeconds() - elapsedSeconds == 0) {
 					minesweeperBoard.setTimeUp(true);
 					gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
 				}
@@ -711,10 +711,12 @@ public class GUI extends JFrame {
 		setTurnMessage();
 
 		elapsedSeconds = 0;
-		if (timer == null) {
-			initializeTimer();
-		} else {
-			timer.restart();
+		if (gameParameters.isEnableTimeLimit()) {
+			if (timer == null) {
+				initializeTimer();
+			} else {
+				timer.restart();
+			}
 		}
 		setRemainingSecondsMessage();
 	}
