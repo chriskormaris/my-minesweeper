@@ -20,8 +20,13 @@ Then, if no such sub-clause is found, it applies PL resolution on all the square
 The PL resolution algorithm is slow, thus sometimes the AI may take longer to make a move, but it has high probability
 to win!
 
+### My Minesweeper on Google Play
 
-### Screenshot
+I am using the `api` module for the implementation of the following Android game, which I've also created:
+- https://play.google.com/store/apps/details?id=com.chriskormaris.myminesweeper
+
+
+### Screenshots
 
 ![10 x 10 Minesweeper](/screenshots/10x10_minesweeper.png)
 ![16 x 30 Minesweeper](/screenshots/16x30_minesweeper.png)
