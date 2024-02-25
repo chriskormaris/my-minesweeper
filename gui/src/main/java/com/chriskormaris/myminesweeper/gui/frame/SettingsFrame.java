@@ -34,8 +34,8 @@ public class SettingsFrame extends JFrame {
 	private final JSpinner numOfColumnsSpinner = new JSpinner(numOfColumnsSpinnerModel);
 	private final SpinnerModel numOfMinesSpinnerModel = new SpinnerNumberModel(10, 0, 100, 1);
 	private final JSpinner numOfMinesSpinner = new JSpinner(numOfMinesSpinnerModel);
-	private final SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 1, 1200, 1);
-	private final JSpinner gameOverSecondsSpinner = new JSpinner(gameOverSecondsSpinnerModel);
+	private final SpinnerModel timeLimitSecondsSpinnerModel = new SpinnerNumberModel(100, 1, 1200, 1);
+	private final JSpinner timeLimitSecondsSpinner = new JSpinner(timeLimitSecondsSpinnerModel);
 
 	private final Component parentComponent;
 	private final GameParameters newGameParameters;
@@ -65,7 +65,7 @@ public class SettingsFrame extends JFrame {
 		int numOfColumns = newGameParameters.getNumOfColumns();
 		int numOfMines = newGameParameters.getNumOfMines();
 		boolean enableTimeLimit = newGameParameters.isEnableTimeLimit();
-		int gameOverSeconds = newGameParameters.getGameOverSeconds();
+		int timeLimitSeconds = newGameParameters.getTimeLimitSeconds();
 		/*----------*/
 
 		List<JLabel> labels = new ArrayList<>();
@@ -81,8 +81,8 @@ public class SettingsFrame extends JFrame {
 		JLabel numOfRowsLabel = new JLabel("Number of rows");
 		JLabel numOfColumnsLabel = new JLabel("Number of columns");
 		JLabel numOfMinesLabel = new JLabel("Number of mines");
-		JLabel enableTimeLimitLabel = new JLabel("Countdown Timer");
-		JLabel gameOverSecondsLabel = new JLabel("Game Over seconds");
+		JLabel enableTimeLimitLabel = new JLabel("Time limit");
+		JLabel timeLimitSecondsLabel = new JLabel("Time limit seconds");
 		/*----------*/
 
 		/* Add labels. */
@@ -96,7 +96,7 @@ public class SettingsFrame extends JFrame {
 		labels.add(numOfColumnsLabel);
 		labels.add(numOfMinesLabel);
 		labels.add(enableTimeLimitLabel);
-		labels.add(gameOverSecondsLabel);
+		labels.add(timeLimitSecondsLabel);
 		/*----------*/
 
 		/* Initialize input items. */
@@ -171,7 +171,7 @@ public class SettingsFrame extends JFrame {
 		enableTimeLimitCheckBox.setSelected(enableTimeLimit);
 		/*----------*/
 
-		gameOverSecondsSpinnerModel.setValue(gameOverSeconds);
+		timeLimitSecondsSpinnerModel.setValue(timeLimitSeconds);
 
 		/* Add input items. */
 		components.add(guiStyleDropDown);
@@ -184,7 +184,7 @@ public class SettingsFrame extends JFrame {
 		components.add(numOfColumnsSpinner);
 		components.add(numOfMinesSpinner);
 		components.add(enableTimeLimitCheckBox);
-		components.add(gameOverSecondsSpinner);
+		components.add(timeLimitSecondsSpinner);
 		/*----------*/
 
 		/* Set bounds for labels. */
@@ -251,7 +251,7 @@ public class SettingsFrame extends JFrame {
 					int numOfMines = (int) numOfMinesSpinner.getValue();
 					numOfMines = Math.min(numOfMines, numOfRows * numOfColumns);
 					boolean enableTimeLimit = enableTimeLimitCheckBox.isSelected();
-					int gameOverSeconds = (int) gameOverSecondsSpinner.getValue();
+					int timeLimitSeconds = (int) timeLimitSecondsSpinner.getValue();
 					int squarePixelSize = (Toolkit.getDefaultToolkit().getScreenSize().getHeight() >= 1080)
 							? GuiConstants.BIG_SCREEN_SQUARE_PIXEL_SIZE : GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
 					squarePixelSize = (numOfRows <= 12 || numOfColumns <= 12)
@@ -267,7 +267,7 @@ public class SettingsFrame extends JFrame {
 					newGameParameters.setNumOfColumns(numOfColumns);
 					newGameParameters.setNumOfMines(numOfMines);
 					newGameParameters.setEnableTimeLimit(enableTimeLimit);
-					newGameParameters.setGameOverSeconds(gameOverSeconds);
+					newGameParameters.setTimeLimitSeconds(timeLimitSeconds);
 					newGameParameters.setSquarePixelSize(squarePixelSize);
 
 					JOptionPane.showMessageDialog(

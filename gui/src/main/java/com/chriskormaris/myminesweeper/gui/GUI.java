@@ -116,7 +116,7 @@ public class GUI extends JFrame {
 
 	public GUI(String title) {
 		super(title);
-		
+
 		screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		height = (int) screenSize.getHeight() - 40;
 		width = height + 40;
@@ -144,15 +144,6 @@ public class GUI extends JFrame {
 		// Set up the main GUI.
 		// gui.setBorder(new EmptyBorder(0, 0, 0, 0));
 		guiPanel.setLayout(new BoxLayout(guiPanel, BoxLayout.Y_AXIS));
-
-		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
-			initializeTimer();
-		} else {
-			if (timer != null) {
-				elapsedSeconds = 0;
-				timer.stop();
-			}
-		}
 
 		super.add(guiPanel);
 		super.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -248,9 +239,11 @@ public class GUI extends JFrame {
 				setNumOfRemainingFlagsMessage();
 				setTurnMessage();
 
-				elapsedSeconds = 0;
-				if (timer != null) {
-					timer.restart();
+				if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
+					elapsedSeconds = 0;
+					if (timer != null) {
+						timer.restart();
+					}
 				}
 			}
 		});
@@ -327,7 +320,7 @@ public class GUI extends JFrame {
 
 	private void setRemainingSecondsMessage() {
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
-			int remainingSeconds = gameParameters.getGameOverSeconds() - elapsedSeconds;
+			int remainingSeconds = gameParameters.getTimeLimitSeconds() - elapsedSeconds;
 			remainingSecondsLabel.setText("Elapsed seconds: " + elapsedSeconds + ", Remaining seconds: " + remainingSeconds);
 		} else {
 			remainingSecondsLabel.setText("");
@@ -363,19 +356,13 @@ public class GUI extends JFrame {
 			setNumOfRemainingFlagsMessage();
 			setTurnMessage();
 
-			if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
-				elapsedSeconds = 0;
-				if (timer != null) {
-					timer.restart();
-				}
-			}
-
 			if (undoMinesweeperBoards.isEmpty()) {
 				undoItem.setEnabled(false);
 			}
 
-			if (redoItem != null)
+			if (redoItem != null) {
 				redoItem.setEnabled(true);
+			}
 		}
 	}
 
@@ -416,15 +403,9 @@ public class GUI extends JFrame {
 			setNumOfRemainingFlagsMessage();
 			setTurnMessage();
 
-			if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
-				elapsedSeconds = 0;
-				if (timer != null) {
-					timer.restart();
-				}
-			}
-
-			if (undoItem != null)
+			if (undoItem != null) {
 				undoItem.setEnabled(true);
+			}
 		}
 	}
 
@@ -488,12 +469,12 @@ public class GUI extends JFrame {
 	private void initializeTimer() {
 		timer = new Timer(1000, e -> {
 			if (!minesweeperBoard.isTerminalState()) {
-				if (gameParameters.getGameOverSeconds() - elapsedSeconds == 0) {
+				if (gameParameters.getTimeLimitSeconds() - elapsedSeconds == 0) {
 					minesweeperBoard.setTimeUp(true);
 					gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
 				}
-				setRemainingSecondsMessage();
 				elapsedSeconds++;
+				setRemainingSecondsMessage();
 			}
 		});
 		timer.start();
@@ -525,7 +506,7 @@ public class GUI extends JFrame {
 		guiPanel.add(southTools, BorderLayout.SOUTH);
 		remainingSecondsLabel = new JLabel();
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
-			remainingSecondsLabel.setText("Elapsed seconds: 0, Remaining seconds: " + gameParameters.getGameOverSeconds());
+			remainingSecondsLabel.setText("Elapsed seconds: 0, Remaining seconds: " + gameParameters.getTimeLimitSeconds());
 		} else {
 			remainingSecondsLabel.setText("");
 		}
@@ -711,13 +692,18 @@ public class GUI extends JFrame {
 		setTurnMessage();
 
 		elapsedSeconds = 0;
-		if (gameParameters.isEnableTimeLimit()) {
+		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
 			if (timer == null) {
 				initializeTimer();
 			} else {
 				timer.restart();
 			}
+		} else {
+			if (timer != null) {
+				timer.stop();
+			}
 		}
+
 		setRemainingSecondsMessage();
 	}
 

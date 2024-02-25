@@ -33,7 +33,7 @@ public class GameParameters {
 
 	private boolean enableTimeLimit;
 
-	private int gameOverSeconds;
+	private int timeLimitSeconds;
 
 	private int squarePixelSize;
 
@@ -58,7 +58,7 @@ public class GameParameters {
 
 		this.enableTimeLimit = false;
 
-		this.gameOverSeconds = Constants.DEFAULT_GAME_OVER_SECONDS;
+		this.timeLimitSeconds = Constants.DEFAULT_GAME_OVER_SECONDS;
 
 		if (Toolkit.getDefaultToolkit().getScreenSize().getHeight() < 1080) {
 			this.squarePixelSize = GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
@@ -79,7 +79,7 @@ public class GameParameters {
 		this.numOfColumns = otherGameParameters.numOfColumns;
 		this.numOfMines = otherGameParameters.numOfMines;
 		this.enableTimeLimit = otherGameParameters.enableTimeLimit;
-		this.gameOverSeconds = otherGameParameters.gameOverSeconds;
+		this.timeLimitSeconds = otherGameParameters.timeLimitSeconds;
 		this.squarePixelSize = otherGameParameters.squarePixelSize;
 	}
 

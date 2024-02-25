@@ -46,7 +46,7 @@ public class GuiConstants {
 
 	public static final String RULES = "Play the traditional Minesweeper game, on a 10x10 or 16x30 dimensions board (or with other dimensions of your choice).\n"
 			+ "Your goal is to flag only the mine squares and probe all other squares, without making a mistake or running out of time!\n"
-			+ "The option to play with a countdown timer is optional.\n"
+			+ "The option to play with time limit is optional.\n"
 			+ "To determine if a square contains a mine, you need to look at the open neighbor squares,\n"
 			+ "which will either be empty or will contain a number, indicating the square's number of neighbor squares with a mine.\n"
 			+ "Do a left click to probe a square. Do a right click to flag, un-flag or place a question mark on a square.";
