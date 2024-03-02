@@ -23,6 +23,10 @@ public class GuiConstants {
 	public static final int SMALL_SCREEN_SQUARE_PIXEL_SIZE = 48;
 	public static final int SMALL_SQUARE_PIXEL_SIZE = 24;
 
+	public static final long AI_MOVE_MILLISECONDS = 100L;
+
+	public static final int DEFAULT_TIME_LIMIT_SECONDS = 100;
+
 	public static final Color UNPROBED_SQUARE_COLOR = Color.GRAY;
 	public static final Color PROBED_SQUARE_COLOR = Color.WHITE;
 	// public static final Color SQUARE_BORDER_COLOR = Color.BLACK;

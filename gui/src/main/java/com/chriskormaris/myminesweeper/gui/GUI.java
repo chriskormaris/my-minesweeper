@@ -12,7 +12,6 @@ import com.chriskormaris.myminesweeper.api.enumeration.AiType;
 import com.chriskormaris.myminesweeper.api.enumeration.PlayerType;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareContent;
 import com.chriskormaris.myminesweeper.api.enumeration.SquareType;
-import com.chriskormaris.myminesweeper.api.util.Constants;
 import com.chriskormaris.myminesweeper.gui.enumeration.GuiStyle;
 import com.chriskormaris.myminesweeper.gui.frame.SettingsFrame;
 import com.chriskormaris.myminesweeper.gui.util.GameParameters;
@@ -658,7 +657,7 @@ public class GUI extends JFrame {
 			super.revalidate();
 
 			try {
-				Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
+				Thread.sleep(GuiConstants.AI_MOVE_MILLISECONDS);
 			} catch (InterruptedException ex) {
 				throw new RuntimeException(ex);
 			}

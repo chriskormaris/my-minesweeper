@@ -58,7 +58,7 @@ public class GameParameters {
 
 		this.enableTimeLimit = false;
 
-		this.timeLimitSeconds = Constants.DEFAULT_GAME_OVER_SECONDS;
+		this.timeLimitSeconds = GuiConstants.DEFAULT_TIME_LIMIT_SECONDS;
 
 		if (Toolkit.getDefaultToolkit().getScreenSize().getHeight() < 1080) {
 			this.squarePixelSize = GuiConstants.SMALL_SCREEN_SQUARE_PIXEL_SIZE;
