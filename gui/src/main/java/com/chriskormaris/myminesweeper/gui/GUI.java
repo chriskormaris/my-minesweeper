@@ -466,17 +466,22 @@ public class GUI extends JFrame {
 	}
 
 	private void initializeTimer() {
-		timer = new Timer(1000, e -> {
-			if (!minesweeperBoard.isTerminalState()) {
-				if (gameParameters.getTimeLimitSeconds() - elapsedSeconds == 0) {
-					minesweeperBoard.setTimeUp(true);
-					gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
+		if (timer == null) {
+			timer = new Timer(1000, e -> {
+				if (!minesweeperBoard.isTerminalState()) {
+					if (gameParameters.getTimeLimitSeconds() - elapsedSeconds == 0) {
+						minesweeperBoard.setTimeUp(true);
+						timer.stop();
+						gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
+					}
+					elapsedSeconds++;
+					setRemainingSecondsMessage();
 				}
-				elapsedSeconds++;
-				setRemainingSecondsMessage();
-			}
-		});
-		timer.start();
+			});
+			timer.start();
+		} else {
+			timer.restart();
+		}
 	}
 
 	private void initializeNorthToolbar() {
@@ -692,11 +697,7 @@ public class GUI extends JFrame {
 
 		elapsedSeconds = 0;
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
-			if (timer == null) {
-				initializeTimer();
-			} else {
-				timer.restart();
-			}
+			initializeTimer();
 		} else {
 			if (timer != null) {
 				timer.stop();
@@ -708,9 +709,6 @@ public class GUI extends JFrame {
 
 	public void gameOver(String message, String title) {
 		isGameOver = true;
-		if (timer != null) {
-			timer.stop();
-		}
 
 		int dialogResult = JOptionPane.showConfirmDialog(guiPanel, message, title, JOptionPane.YES_NO_OPTION);
 
