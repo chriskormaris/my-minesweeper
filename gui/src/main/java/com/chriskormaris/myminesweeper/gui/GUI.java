@@ -235,8 +235,8 @@ public class GUI extends JFrame {
 
 				redrawSquares();
 
-				setNumOfRemainingFlagsMessage();
-				setTurnMessage();
+				setNumOfRemainingFlagsText();
+				setTurnText();
 
 				if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
 					elapsedSeconds = 0;
@@ -313,11 +313,11 @@ public class GUI extends JFrame {
 		}
 	}
 
-	private void setNumOfRemainingFlagsMessage() {
+	private void setNumOfRemainingFlagsText() {
 		remainingFlagsLabel.setText(", Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
 	}
 
-	private void setRemainingSecondsMessage() {
+	private void setRemainingSecondsText() {
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
 			int remainingSeconds = gameParameters.getTimeLimitSeconds() - elapsedSeconds;
 			remainingSecondsLabel.setText("Elapsed seconds: " + elapsedSeconds + ", Remaining seconds: " + remainingSeconds);
@@ -326,7 +326,7 @@ public class GUI extends JFrame {
 		}
 	}
 
-	private void setTurnMessage() {
+	private void setTurnText() {
 		turnLabel.setText("Turn: " + minesweeperBoard.getTurn());
 	}
 
@@ -352,8 +352,8 @@ public class GUI extends JFrame {
 			System.out.println();
 			System.out.println(minesweeperBoard);
 
-			setNumOfRemainingFlagsMessage();
-			setTurnMessage();
+			setNumOfRemainingFlagsText();
+			setTurnText();
 
 			if (undoMinesweeperBoards.isEmpty()) {
 				undoItem.setEnabled(false);
@@ -399,8 +399,8 @@ public class GUI extends JFrame {
 			System.out.println();
 			System.out.println(minesweeperBoard);
 
-			setNumOfRemainingFlagsMessage();
-			setTurnMessage();
+			setNumOfRemainingFlagsText();
+			setTurnText();
 
 			if (undoItem != null) {
 				undoItem.setEnabled(true);
@@ -475,7 +475,7 @@ public class GUI extends JFrame {
 						gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
 					}
 					elapsedSeconds++;
-					setRemainingSecondsMessage();
+					setRemainingSecondsText();
 				}
 			});
 			timer.start();
@@ -493,11 +493,11 @@ public class GUI extends JFrame {
 		guiPanel.add(northTools, BorderLayout.NORTH);
 
 		turnLabel = new JLabel();
-		setTurnMessage();
+		setTurnText();
 		northTools.add(turnLabel);
 
 		remainingFlagsLabel = new JLabel();
-		setNumOfRemainingFlagsMessage();
+		setNumOfRemainingFlagsText();
 		northTools.add(remainingFlagsLabel);
 	}
 
@@ -692,8 +692,8 @@ public class GUI extends JFrame {
 			saveCheckpointItem.setEnabled(true);
 		}
 
-		setNumOfRemainingFlagsMessage();
-		setTurnMessage();
+		setNumOfRemainingFlagsText();
+		setTurnText();
 
 		elapsedSeconds = 0;
 		if (gameParameters.getPlayerType() == PlayerType.HUMAN && gameParameters.isEnableTimeLimit()) {
@@ -704,7 +704,7 @@ public class GUI extends JFrame {
 			}
 		}
 
-		setRemainingSecondsMessage();
+		setRemainingSecondsText();
 	}
 
 	public void gameOver(String message, String title) {
@@ -787,7 +787,7 @@ public class GUI extends JFrame {
 		redoMinesweeperBoards.clear();
 		redoItem.setEnabled(false);
 
-		setTurnMessage();
+		setTurnText();
 
 		JButton button = minesweeperBoardButtons[row][column];
 
@@ -858,8 +858,8 @@ public class GUI extends JFrame {
 		redoMinesweeperBoards.clear();
 		redoItem.setEnabled(false);
 
-		setNumOfRemainingFlagsMessage();
-		setTurnMessage();
+		setNumOfRemainingFlagsText();
+		setTurnText();
 
 		minesweeperBoard.checkForWin();
 		if (minesweeperBoard.isWin()) {
@@ -901,8 +901,8 @@ public class GUI extends JFrame {
 		redoMinesweeperBoards.clear();
 		redoItem.setEnabled(false);
 
-		setNumOfRemainingFlagsMessage();
-		setTurnMessage();
+		setNumOfRemainingFlagsText();
+		setTurnText();
 
 		System.out.println("Turn: " + minesweeperBoard.getTurn());
 		System.out.println("Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
@@ -934,7 +934,7 @@ public class GUI extends JFrame {
 		redoMinesweeperBoards.clear();
 		redoItem.setEnabled(false);
 
-		setTurnMessage();
+		setTurnText();
 
 		System.out.println("Turn: " + minesweeperBoard.getTurn());
 		System.out.println("Remaining flags: " + minesweeperBoard.getNumOfRemainingFlags());
