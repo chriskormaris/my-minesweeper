@@ -662,7 +662,7 @@ public class GUI extends JFrame {
 			super.revalidate();
 
 			try {
-				Thread.sleep(GuiConstants.AI_MOVE_MILLISECONDS);
+				Thread.sleep(GuiConstants.AI_MOVE_DELAY_MILLISECONDS);
 			} catch (InterruptedException ex) {
 				throw new RuntimeException(ex);
 			}
