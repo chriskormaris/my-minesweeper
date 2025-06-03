@@ -10,7 +10,7 @@ public class GuiConstants {
 
 	public static final String TITLE = "My Minesweeper Game";
 
-	public static final String VERSION = "3.7.9";
+	public static final String VERSION = "3.8.0";
 
 	public static final String HUMAN_LANDED_ON_MINE_MESSAGE = "You lose! You landed on a mine! Start a new game?";
 	public static final String AI_LANDED_ON_MINE_MESSAGE = "AI loses! It landed on a mine! Start a new game?";
