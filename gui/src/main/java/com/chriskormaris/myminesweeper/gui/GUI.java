@@ -32,9 +32,10 @@ import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
 import java.util.Random;
-import java.util.Stack;
 
 
 public class GUI extends JFrame {
@@ -48,7 +49,6 @@ public class GUI extends JFrame {
 
 	GameParameters gameParameters;
 	GameParameters newGameParameters;
-
 
 	JPanel guiPanel;
 	JPanel minesweeperBoardPanel;
@@ -70,9 +70,9 @@ public class GUI extends JFrame {
 	// of the JButton array "minesweeperBoardSquares".
 	MinesweeperBoard minesweeperBoard;
 
-	// These stacks of "MinesweeperBoard" objects are used to handle the "undo" and "redo" functionality.
-	Stack<MinesweeperBoard> undoMinesweeperBoards;
-	Stack<MinesweeperBoard> redoMinesweeperBoards;
+	// These deques of "MinesweeperBoard" objects are used to handle the "undo" and "redo" functionality.
+	Deque<MinesweeperBoard> undoMinesweeperBoards;
+	Deque<MinesweeperBoard> redoMinesweeperBoards;
 
 	boolean buttonsEnabled;
 	MinesweeperBoard savedGameBoard;
@@ -131,8 +131,8 @@ public class GUI extends JFrame {
 
 		minesweeperBoard = new MinesweeperBoard();
 
-		undoMinesweeperBoards = new Stack<>();
-		redoMinesweeperBoards = new Stack<>();
+		undoMinesweeperBoards = new ArrayDeque<>();
+		redoMinesweeperBoards = new ArrayDeque<>();
 
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
