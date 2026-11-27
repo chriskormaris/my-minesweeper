@@ -1,5 +1,4 @@
-rootProject.name = 'MyMinesweeper'
+rootProject.name = 'my-minesweeper'
 
 include 'api'
 include 'gui'
-
