@@ -12,9 +12,9 @@ public class GuiConstants {
 
 	public static final String VERSION = "3.8.1";
 
-	public static final String HUMAN_LANDED_ON_MINE_MESSAGE = "You lose! You landed on a mine! Start a new game?";
-	public static final String AI_LANDED_ON_MINE_MESSAGE = "AI loses! It landed on a mine! Start a new game?";
-	public static final String OUT_OF_TIME_MESSAGE = "You lose! You are out of time! Start a new game?";
+	public static final String HUMAN_LANDED_ON_MINE_MESSAGE = "Game over! You landed on a mine! Start a new game?";
+	public static final String AI_LANDED_ON_MINE_MESSAGE = "Game over! It landed on a mine! Start a new game?";
+	public static final String OUT_OF_TIME_MESSAGE = "Game over! You are out of time! Start a new game?";
 	public static final String HUMAN_WINS_MESSAGE = "You win! You have flagged all the correct mines! " +
 			"Start a new game?";
 	public static final String AI_WINS_MESSAGE = "AI wins! All the correct mines have been flagged! Start a new game?";

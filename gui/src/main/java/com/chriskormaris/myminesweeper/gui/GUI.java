@@ -385,13 +385,13 @@ public class GUI extends JFrame {
 
 			if (gameParameters.getPlayerType() == PlayerType.HUMAN) {
 				if (minesweeperBoard.isLandedOnMine()) {
-					gameOver(GuiConstants.HUMAN_LANDED_ON_MINE_MESSAGE, "You Lose");
+					gameOver(GuiConstants.HUMAN_LANDED_ON_MINE_MESSAGE, "Game Over");
 				} else if (minesweeperBoard.isWin()) {
 					gameOver(GuiConstants.HUMAN_WINS_MESSAGE, "You Win");
 				}
 			} else {
 				if (minesweeperBoard.isLandedOnMine()) {
-					gameOver(GuiConstants.AI_LANDED_ON_MINE_MESSAGE, "AI Loses");
+					gameOver(GuiConstants.AI_LANDED_ON_MINE_MESSAGE, "Game Over");
 				} else if (minesweeperBoard.isWin()) {
 					gameOver(GuiConstants.HUMAN_WINS_MESSAGE, "AI Wins");
 				}
